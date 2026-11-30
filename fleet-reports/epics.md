@@ -3,54 +3,64 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state. An **epic** here is a tracking issue: one labelled `epic`, or an open issue with sub-issues and no parent of its own. Progress is GitHub's own sub-issue count plus the issue's checklist, so an epic that is not kept up to date shows as not moving — that is the point. The sibling [fleet report](fleet-report.md) lists every open issue; this one asks what the issues add up to, and how much of the merged work they describe.
 
-**Generated:** 2026-11-30 14:19 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-10-31) · closed epics shown for 90 days.
+**Generated:** 2026-11-30 19:41 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-10-31) · closed epics shown for 90 days.
 
 ## Snapshot
 
 | Open epics | Closed epics (90d) | Open issues under an epic | Merged PRs (30d) | …that trace to an epic | …loose, with an issue | …loose, no issue | …bots |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| **20** | 13 | **107 / 193** (55%) | 474 | **221** (57% of non-bot) | 134 | 30 | 89 |
+| **24** | 13 | **147 / 194** (76%) | 455 | **225** (62% of non-bot) | 111 | 29 | 90 |
 
 The *trace to an epic* share is the headline: how much of the month's merged work the epics describe. The two loose columns are work that happened outside any epic — tracked by a stand-alone issue, or by nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. *Open issues under an epic* counts the issues other than the epics themselves; its complement is the list at the end.
 
+| Open issues, epics aside | Under an epic | Stand-alone, with a type | Stand-alone, untyped | Untyped, every open issue |
+|---:|---:|---:|---:|---:|
+| 194 | 147 (76%) | 25 (13%) | 22 (11%) | **90** |
+
+An issue is described when it sits under an epic or carries a type; stand-alone work is expected, and a defect or a stale page does not need a parent. The first three shares add up to the whole. *Untyped* counts every open issue with no type, epics and their sub-issues included: nobody has triaged it. The number to drive down is that one, to zero, not the stand-alone share.
+
 ---
 
-## Open epics — 20
+## Open epics — 24
 
 | Epic | Opened | Sub-issues closed | Checklist | PRs (30d) | Last activity |
 |------|-------|-------------------|-----------|----------:|---------------|
-| [.github#318](https://github.com/lentago/.github/issues/318) Security review 2026-11-02: fleet follow-through | 2026-11-02 | `████████░░` 20/24 | 12/12 | 60 ⚠︎ 2 known from comments only | 2026-11-29 |
-| [.github#304](https://github.com/lentago/.github/issues/304) External review 2026-11-01: fleet follow-through | 2026-11-01 | `█████████░` 23/27 | 23/30 | 35 | 2026-11-29 |
+| [.github#318](https://github.com/lentago/.github/issues/318) Security review 2026-11-02: fleet follow-through | 2026-11-02 | `████████░░` 20/25 | 12/12 | 60 ⚠︎ 2 known from comments only | 2026-11-30 |
+| [.github#304](https://github.com/lentago/.github/issues/304) External review 2026-11-01: fleet follow-through | 2026-11-01 | `███████░░░` 23/31 | 23/30 | 38 | 2026-11-30 |
 | [claytonia#117](https://github.com/lentago/claytonia/issues/117) Make never-merge a boundary: required check that blocks runner-App PRs without a human approval | 2026-09-17 | `██████████` 2/2 | — | 33 ⚠︎ 10 known from comments only | 2026-11-12 |
-| [claytonia#47](https://github.com/lentago/claytonia/issues/47) Roadmap: platform-agnostic workers — Claude Code as one runtime behind the queue contract | 2026-07-04 | `███████░░░` 14/19 | 1/3 | 31 | 2026-11-29 |
+| [claytonia#47](https://github.com/lentago/claytonia/issues/47) Roadmap: platform-agnostic workers — Claude Code as one runtime behind the queue contract | 2026-07-04 | `███████░░░` 14/21 | 1/3 | 31 | 2026-11-30 |
 | [.github#285](https://github.com/lentago/.github/issues/285) Rename debt: the tier 3–4 renames still open across the fleet | 2026-10-30 | `███░░░░░░░` 4/13 | — | 26 | 2026-11-29 |
-| [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 2026-10-31 | — | 14/15 | 18 | 2026-11-29 |
 | [kalmia#367](https://github.com/lentago/kalmia/issues/367) Guest target profiles: a target configuration per guest class, derived from its purpose, with every guest codified against it | 2026-11-28 | `█████░░░░░` 3/6 | — | 14 ⚠︎ 8 known from comments only | 2026-11-30 |
+| [uvularia#28](https://github.com/lentago/uvularia/issues/28) Template repositories: sync on merge (shipped 2026-10-06), drift, and their upkeep — epic | 2026-10-03 | `███░░░░░░░` 3/10 | — | 13 | 2026-11-30 |
 | [.github#346](https://github.com/lentago/.github/issues/346) Auto-merge green Dependabot patch and minor updates fleet-wide | 2026-11-18 | `██████████` 5/5 | 5/5 | 11 ⚠︎ 2 known from comments only | 2026-11-30 |
-| [betula#74](https://github.com/lentago/betula/issues/74) Roadmap: core/client split — Firewalla and solidago (AWS) as peer collector clients | 2026-07-04 | `██░░░░░░░░` 2/8 | 0/3 | 10 | 2026-11-29 |
-| [uvularia#28](https://github.com/lentago/uvularia/issues/28) Template repositories: sync on merge (shipped 2026-10-06), drift, and their upkeep — epic | 2026-10-03 | `████████░░` 3/4 | — | 10 | 2026-11-29 |
-| [.github#286](https://github.com/lentago/.github/issues/286) Fleet secrets handling (ADR-0011): the follow-through | 2026-10-30 | `████░░░░░░` 4/10 | — | 9 | 2026-11-29 |
-| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 2026-08-16 | `████░░░░░░` 18/50 | 8/8 | 7 ⚠︎ 1 known from comments only | 2026-11-29 |
-| [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 2026-10-30 | `██████░░░░` 5/9 | — | 5 | 2026-11-29 |
+| [betula#74](https://github.com/lentago/betula/issues/74) Roadmap: core/client split — Firewalla and solidago (AWS) as peer collector clients | 2026-07-04 | `██░░░░░░░░` 2/9 | 0/3 | 10 | 2026-11-30 |
+| [.github#286](https://github.com/lentago/.github/issues/286) Fleet secrets handling (ADR-0011): the follow-through | 2026-10-30 | `██░░░░░░░░` 4/16 | — | 9 | 2026-11-30 |
+| [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 2026-10-31 | `░░░░░░░░░░` 0/1 | 14/15 | 9 | 2026-11-30 |
+| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 2026-08-16 | `████░░░░░░` 18/51 | 8/8 | 7 ⚠︎ 1 known from comments only | 2026-11-30 |
+| [kalmia#406](https://github.com/lentago/kalmia/issues/406) Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 2026-11-30 | `░░░░░░░░░░` 0/6 | — | 6 | 2026-11-30 |
+| [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 2026-10-30 | `████░░░░░░` 5/12 | — | 5 | 2026-11-30 |
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 2026-11-13 | `██████████` 1/1 | 3/4 | 5 ⚠︎ 3 known from comments only | 2026-11-29 |
-| [kalmia#20](https://github.com/lentago/kalmia/issues/20) Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 3 | 2026-11-29 |
-| [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 2026-10-30 | `██░░░░░░░░` 2/12 | — | 3 | 2026-11-29 |
-| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2026-11-04 | `░░░░░░░░░░` 0/4 | — | 2 | 2026-11-29 |
-| [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 2026-10-29 | — | 24/25 | 1 | 2026-10-30 |
-| [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 1 ⚠︎ 1 known from comments only | 2026-11-29 |
-| [.github#235](https://github.com/lentago/.github/issues/235) Genus marks for the eight unmarked species | 2026-10-07 | `░░░░░░░░░░` 0/2 | 11/13 | 0 | 2026-11-29 |
+| [epigaea#625](https://github.com/lentago/epigaea/issues/625) SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 | `░░░░░░░░░░` 0/4 | — | 5 | 2026-11-30 |
+| [kalmia#20](https://github.com/lentago/kalmia/issues/20) Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 3 | 2026-11-30 |
+| [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 2026-10-30 | `██░░░░░░░░` 2/12 | — | 3 | 2026-11-30 |
+| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 | `█████░░░░░` 2/4 | 2/5 | 2 | 2026-11-30 |
+| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2026-11-04 | `░░░░░░░░░░` 0/4 | — | 2 | 2026-11-30 |
+| [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 2026-10-29 | — | 24/25 | 1 | 2026-11-30 |
+| [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 1 ⚠︎ 1 known from comments only | 2026-11-30 |
+| [.github#235](https://github.com/lentago/.github/issues/235) Genus marks for the eight unmarked species | 2026-10-07 | `░░░░░░░░░░` 0/2 | 11/13 | 0 | 2026-11-30 |
+| [shared-workflows#117](https://github.com/lentago/shared-workflows/issues/117) Site callers: deploy.yml header comments name a stale site-deploy version | 2026-11-30 | `░░░░░░░░░░` 0/3 | — | 0 | 2026-11-30 |
 
 *Opened* is the day the epic was filed. *Sub-issues closed* is GitHub's native parent/child count (it crosses repos). *Checklist* is the `- [ ]` boxes in the epic's body. Each epic's section below lists both as its work items, in collapsible lists, with the date every sub-issue was opened and closed. ⚠︎ counts merged PRs this report could attribute to the epic only because a comment on the epic cites them: neither the body nor a sub-issue names them, so a reader of the epic's face would miss that work.
 
 ### Offerings roadmap — tracking epic (refreshed 2026-10-06)
 
-[.github#134](https://github.com/lentago/.github/issues/134) · opened 2026-08-16 · last activity 2026-11-29
+[.github#134](https://github.com/lentago/.github/issues/134) · opened 2026-08-16 · last activity 2026-11-30
 
 > Tracking epic for the offerings roadmap: the kits we would build next for the reader ADR-0008 names — the one tech person at an organization that runs on volunteers and donations.
 
-Progress: **18/50** sub-issues closed · checklist **8/8** · **7** PRs merged in the window
+Progress: **18/51** sub-issues closed · checklist **8/8** · **7** PRs merged in the window
 
-<details><summary>Work items — 18 of 50 closed</summary>
+<details><summary>Work items — 18 of 51 closed</summary>
 
 - ⬜ [.github#122](https://github.com/lentago/.github/issues/122) Offering: Good-Standing Kit — registry reconciliation on the uvularia vault (MA pack first) _(opened 2026-08-16)_
 - ⬜ [.github#123](https://github.com/lentago/.github/issues/123) Offering: Liberation Pipeline — SaaS-export collectors + restore drills — 0/1 sub-issues closed _(opened 2026-08-16)_
@@ -102,6 +112,7 @@ Progress: **18/50** sub-issues closed · checklist **8/8** · **7** PRs merged i
 - ⬜ [drosera#272](https://github.com/lentago/drosera/issues/272) Notification-sink contract: one event shape, four sinks, "who gets the call" as a file _(opened 2026-10-12)_
 - ⬜ [kalmia#107](https://github.com/lentago/kalmia/issues/107) Donated-hardware refresh profiles (new client class) — 0/1 sub-issues closed _(opened 2026-08-16)_
   - ⬜ [kalmia#151](https://github.com/lentago/kalmia/issues/151) OS stance for a nonprofit fleet; ChromeOS Flex as the first donated-hardware profile _(opened 2026-10-12)_
+- ⬜ [monarda#17](https://github.com/lentago/monarda/issues/17) Processor presets in the donate block, each with a sandbox walkthrough; one of them is the #5 receipt _(opened 2026-10-12)_
 
 </details>
 
@@ -125,14 +136,14 @@ Progress: **18/50** sub-issues closed · checklist **8/8** · **7** PRs merged i
 - 2026-11-29 · [solidago#288](https://github.com/lentago/solidago/pull/288) — feat(dns): no-mail SPF and DMARC for icecreamtofightwith.com
 - 2026-11-23 · [.github#367](https://github.com/lentago/.github/pull/367) — Simplify the org profile for a nonprofit director
 - 2026-11-04 · [epigaea#577](https://github.com/lentago/epigaea/pull/577) — feat(signage): one shared stylesheet, copied into every piece and checked in CI
+- 2026-11-04 · [monarda#43](https://github.com/lentago/monarda/pull/43) — Rung-2 drill: switch the rung-1 drill site to rung 2, time it, and record its receipt
 - 2026-11-01 · [site-lentago-dev#113](https://github.com/lentago/site-lentago-dev/pull/113) — Copy: response-time and migration promises match the support page; form labels lead with the task
-- 2026-10-31 · [epigaea#547](https://github.com/lentago/epigaea/pull/547) — feat(cards): adopt printable instruction cards; first card is the Kitchen Speaker Dial
 
 </details>
 
 ### Genus marks for the eight unmarked species
 
-[.github#235](https://github.com/lentago/.github/issues/235) · opened 2026-10-07 · last activity 2026-11-29
+[.github#235](https://github.com/lentago/.github/issues/235) · opened 2026-10-07 · last activity 2026-11-30
 
 > Six of the fourteen in-org species carry a genus mark (lentago, solidago, drosera, kalmia, claytonia, betula).
 
@@ -165,7 +176,7 @@ Progress: **0/2** sub-issues closed · checklist **11/13** · **0** PRs merged i
 
 ### Haiku replaces CodeRabbit as the fleet's PR reviewer
 
-[.github#276](https://github.com/lentago/.github/issues/276) · opened 2026-10-29 · last activity 2026-10-30
+[.github#276](https://github.com/lentago/.github/issues/276) · opened 2026-10-29 · last activity 2026-11-30
 
 > Replace CodeRabbit with the fleet's own Haiku reviewer (lentago/shared-workflows claude-review.yml) on every org repo except the kits and the uvularia demo repos.
 
@@ -268,20 +279,26 @@ Progress: **4/13** sub-issues closed · **26** PRs merged in the window
 
 ### Fleet secrets handling (ADR-0011): the follow-through
 
-[.github#286](https://github.com/lentago/.github/issues/286) · opened 2026-10-30 · last activity 2026-11-29
+[.github#286](https://github.com/lentago/.github/issues/286) · opened 2026-10-30 · last activity 2026-11-30
 
 > Tracking issue for the work ADR-0011 (how the fleet handles secrets, accepted 2026-10-07) left open: identity before secrets, values only in approved stores, Terraform holds slots not values, out-of-band values verified, scanning and push protection on every repo, leaks rotated not scrubbed.
 
-Progress: **4/10** sub-issues closed · **9** PRs merged in the window
+Progress: **4/16** sub-issues closed · **9** PRs merged in the window
 
-<details><summary>Work items — 4 of 10 closed</summary>
+<details><summary>Work items — 4 of 16 closed</summary>
 
 - ⬜ [.github#242](https://github.com/lentago/.github/issues/242) Re-mint two over-broad GitHub tokens: FLEET_REPORTS_TOKEN and the workstation PAT _(opened 2026-10-07)_
 - ⬜ [.github#243](https://github.com/lentago/.github/issues/243) Credential register: every fleet credential's store, scope, issuer and expiry (names only) _(opened 2026-10-07)_
+- ⬜ [.github#359](https://github.com/lentago/.github/issues/359) Merge gate: enforce_admins so org owners can't pass the push allowlist unnamed _(opened 2026-11-18)_
+- ⬜ [betula#159](https://github.com/lentago/betula/issues/159) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
+- ⬜ [claytonia#251](https://github.com/lentago/claytonia/issues/251) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
+- ⬜ [drosera#334](https://github.com/lentago/drosera/issues/334) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
+- ⬜ [kalmia#329](https://github.com/lentago/kalmia/issues/329) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
 - ⬜ [osmunda#12](https://github.com/lentago/osmunda/issues/12) Decide how Flux-managed workloads receive secrets, before the n8n cutover _(opened 2026-10-07)_
 - ⬜ [solidago#149](https://github.com/lentago/solidago/issues/149) Rotating a Lambda's Axiom token requires an unrelated apply to take effect _(opened 2026-07-25)_
 - ⬜ [solidago#220](https://github.com/lentago/solidago/issues/220) iam: give the cross-repo Terraform pipeline roles a read-only plan path _(opened 2026-10-30)_
 - ⬜ [solidago#222](https://github.com/lentago/solidago/issues/222) monitoring: pass the alert recipient as a sensitive variable, out of committed config and public plan output _(opened 2026-10-30)_
+- ⬜ [solidago#285](https://github.com/lentago/solidago/issues/285) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
 - ✅ [.github#225](https://github.com/lentago/.github/issues/225) FLEET_ADMIN_TOKEN cannot resolve GitHub App node ids: merge-gate App allowances are unmanageable by Terraform _(opened 2026-10-04, closed 2026-11-30)_
 - ✅ [.github#271](https://github.com/lentago/.github/issues/271) [renewal] FLEET_REPORTS_TOKEN — fine-grained PAT expiry — due 2026-10-30 _(opened 2026-10-16, closed 2026-11-12)_
 - ✅ [solidago#156](https://github.com/lentago/solidago/issues/156) Split plan/apply OIDC environments so the terraform environment can carry a branch policy _(opened 2026-07-25, closed 2026-11-02)_
@@ -305,18 +322,22 @@ Progress: **4/10** sub-issues closed · **9** PRs merged in the window
 
 ### External review 2026-11-01: fleet follow-through
 
-[.github#304](https://github.com/lentago/.github/issues/304) · opened 2026-11-01 · last activity 2026-11-29
+[.github#304](https://github.com/lentago/.github/issues/304) · opened 2026-11-01 · last activity 2026-11-30
 
 > On 2026-11-01 an outside-style review of the public organization, the website, selected implementation paths and commit history reached the maintainer: 12 findings and 6 product and marketing critiques.
 
-Progress: **23/27** sub-issues closed · checklist **23/30** · **35** PRs merged in the window
+Progress: **23/31** sub-issues closed · checklist **23/30** · **38** PRs merged in the window
 
-<details><summary>Work items — 23 of 27 closed</summary>
+<details><summary>Work items — 23 of 31 closed</summary>
 
 - ⬜ [.github#307](https://github.com/lentago/.github/issues/307) Immutable releases for shared-workflows once the provider supports it _(opened 2026-11-01)_
 - ⬜ [.github#313](https://github.com/lentago/.github/issues/313) Voice guide: the pull-request definition says "someone else reviews", which the solo-operator merge promise doesn't keep _(opened 2026-11-02)_
 - ⬜ [solidago#233](https://github.com/lentago/solidago/issues/233) Adoption receipt: one supervised cold run in a fresh AWS account _(opened 2026-11-01)_
 - ⬜ [solidago#237](https://github.com/lentago/solidago/issues/237) iam: one shared deploy role and task role span every site, so a trusted site repo can roll any service _(opened 2026-11-01)_
+- ⬜ [solidago#239](https://github.com/lentago/solidago/issues/239) uvularia-demo SSM slots use the aws/ssm key, which any ReadOnlyAccess principal can decrypt _(opened 2026-11-01)_
+- ⬜ [solidago#240](https://github.com/lentago/solidago/issues/240) Terraform CI roles can read every stack's state in the shared tfstate bucket (Bucket Key blocks per-object KMS scoping) _(opened 2026-11-02)_
+- ⬜ [uvularia#123](https://github.com/lentago/uvularia/issues/123) Ask: make the unsourced-answer fallback reply a rules-side setting _(opened 2026-11-02)_
+- ⬜ [uvularia#126](https://github.com/lentago/uvularia/issues/126) demo: carry the public-at-once wording (#114) into the demo's own templates _(opened 2026-11-02)_
 - ✅ [.github#305](https://github.com/lentago/.github/issues/305) Tag ruleset for shared-workflows: forbid deleting or moving v* tags _(opened 2026-11-01, closed 2026-11-01)_
 - ✅ [.github#306](https://github.com/lentago/.github/issues/306) ADR: the merge promise, humans approve agent PRs, policy-owned merges for routines and session-armed PRs _(opened 2026-11-01, closed 2026-11-02)_
 - ✅ [.github#310](https://github.com/lentago/.github/issues/310) uvularia repo description and banner alt still say "grounded Ask"; align with the source-linked wording _(opened 2026-11-02, closed 2026-11-02)_
@@ -385,7 +406,10 @@ Progress: **23/27** sub-issues closed · checklist **23/30** · **35** PRs merge
 - 2026-11-29 · [lupinus#44](https://github.com/lentago/lupinus/pull/44) — Define "rung" once in the guide; correct three tier registry facts
 - 2026-11-29 · [.github#373](https://github.com/lentago/.github/pull/373) — ADR-0009: add an amendment note that the Ask box is now called source-linked, not grounded
 - 2026-11-29 · [.github#372](https://github.com/lentago/.github/pull/372) — fleet-reports.yml: arm the refresh PR on its pushed head and drop the immediate-merge fallback
+- 2026-11-04 · [solidago#270](https://github.com/lentago/solidago/pull/270) — iam: let drosera's Terraform role read betula's state key (betula#119)
+- 2026-11-04 · [betula#154](https://github.com/lentago/betula/pull/154) — Export the Axiom token values for consumers to read from betula's state (#119 step 2)
 - 2026-11-04 · [shared-workflows#91](https://github.com/lentago/shared-workflows/pull/91) — PR-workflow text: arm the checked head; a runner-App PR needs a human approval (.github ADR-0014)
+- 2026-11-04 · [uvularia#136](https://github.com/lentago/uvularia/pull/136) — Template upgrade path: an update door that opens a pull request in the client's repository (ADR-0003)
 - 2026-11-02 · [solidago#249](https://github.com/lentago/solidago/pull/249) — iam: remove the shared ECS roles' database secret grants (no service uses the RDS secret)
 - 2026-11-02 · [solidago#248](https://github.com/lentago/solidago/pull/248) — ask-lambda: harden the public Ask endpoint (durable cap, Turnstile, concurrency, timeout, alarms)
 - 2026-11-02 · [drosera#302](https://github.com/lentago/drosera/pull/302) — docs(readme): replace merge-ownership sentence with ADR-0014 wording
@@ -420,18 +444,19 @@ Progress: **23/27** sub-issues closed · checklist **23/30** · **35** PRs merge
 
 ### Security review 2026-11-02: fleet follow-through
 
-[.github#318](https://github.com/lentago/.github/issues/318) · opened 2026-11-02 · last activity 2026-11-29
+[.github#318](https://github.com/lentago/.github/issues/318) · opened 2026-11-02 · last activity 2026-11-30
 
 > Follow-on to lentago/.github#304.
 
-Progress: **20/24** sub-issues closed · checklist **12/12** · **60** PRs merged in the window
+Progress: **20/25** sub-issues closed · checklist **12/12** · **60** PRs merged in the window
 
-<details><summary>Work items — 20 of 24 closed</summary>
+<details><summary>Work items — 20 of 25 closed</summary>
 
 - ⬜ [.github#319](https://github.com/lentago/.github/issues/319) agent-pr-gate verdict: a per-check source in rulesets.tf and a main-only agent-pr-gate environment per gated repo (shared-workflows#97) _(opened 2026-11-02)_
 - ⬜ [kalmia#262](https://github.com/lentago/kalmia/issues/262) Downloads, part 2: rpm_key fingerprints, the forge substrate's installers, and fzf _(opened 2026-11-02)_
 - ⬜ [osmunda#22](https://github.com/lentago/osmunda/issues/22) ci: run kube-linter on apps/ and clusters/, with the n8n securityContext as its baseline _(opened 2026-11-02)_
 - ⬜ [site-pondviewlane-com#100](https://github.com/lentago/site-pondviewlane-com/issues/100) Ask widget: send a Cloudflare Turnstile token (enables solidago#241's bot check) _(opened 2026-11-02)_
+- ⬜ [solidago#261](https://github.com/lentago/solidago/issues/261) terraform: bump the AWS provider past 5.100.0 so GuardDuty's newer plans and sub-settings can be declared _(opened 2026-11-02)_
 - ✅ [claytonia#176](https://github.com/lentago/claytonia/issues/176) gh-token: scope installation tokens to the job's repository and minimum permissions _(opened 2026-11-02, closed 2026-11-02)_
 - ✅ [claytonia#177](https://github.com/lentago/claytonia/issues/177) Keep the App private key out of the agent's reach: root-owned token broker _(opened 2026-11-02, closed 2026-11-02)_
 - ✅ [claytonia#178](https://github.com/lentago/claytonia/issues/178) cr-automerge: pin the reviewed head commit and re-check after later pushes (ADR-0014) _(opened 2026-11-02, closed 2026-11-02)_
@@ -579,21 +604,56 @@ Progress: **5/5** sub-issues closed · checklist **5/5** · **11** PRs merged in
 
 </details>
 
+### Issue types by kind: every issue is a Bug, Feature, Risk or Debt
+
+[.github#390](https://github.com/lentago/.github/issues/390) · opened 2026-11-30 · last activity 2026-11-30
+
+> As the Lentago operator, I want every issue to say what kind of work it is, so that the work no epic describes is still sorted, and the fleet reports can show how much of the backlog is defects, new capability, exposure or upkeep.
+
+Progress: **2/4** sub-issues closed · checklist **2/5** · **2** PRs merged in the window
+
+<details><summary>Work items — 2 of 4 closed</summary>
+
+- ⬜ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30)_
+- ⬜ [kalmia#407](https://github.com/lentago/kalmia/issues/407) gh-issue: accept an issue type _(opened 2026-11-30)_
+- ✅ [.github#391](https://github.com/lentago/.github/issues/391) Fleet reports: show each issue's type and count the untyped ones _(opened 2026-11-30, closed 2026-11-30)_
+- ✅ [shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118) Fleet rules: every issue gets an issue type when it is filed _(opened 2026-11-30, closed 2026-11-30)_
+
+</details>
+
+<details><summary>Checklist — 2 of 5 done</summary>
+
+- ⬜ Org types: add Risk and Debt, turn Task off (live, recorded in a comment here)
+- ⬜ Every open issue in the fleet given a type (live, with the table posted here for review). Bug and Feature are set on 129 issues…
+- ✅ The fleet reports show each issue's type and count the untyped ones ([#391](https://github.com/lentago/.github/issues/391), merged as PR [#394](https://github.com/lentago/.github/issues/394) on 2026-11-30; the published reports change at…
+- ✅ The filing rule in the canonical fleet rules and its mirror: every issue gets a type when it is filed ([shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118), merged…
+- ⬜ The fleet's own automation that files issues sets a type ([#393](https://github.com/lentago/.github/issues/393), which must wait for Risk to exist or the reminder step fails…
+
+</details>
+
+<details><summary>Merged PRs attributed (30d)</summary>
+
+- 2026-11-30 · [.github#394](https://github.com/lentago/.github/pull/394) — Fleet reports: show each issue's type and count the untyped ones
+- 2026-11-30 · [shared-workflows#119](https://github.com/lentago/shared-workflows/pull/119) — Fleet rules: every issue gets an issue type when it is filed
+
+</details>
+
 ### Roadmap: core/client split — Firewalla and solidago (AWS) as peer collector clients
 
-[betula#74](https://github.com/lentago/betula/issues/74) · opened 2026-07-04 · last activity 2026-11-29
+[betula#74](https://github.com/lentago/betula/issues/74) · opened 2026-07-04 · last activity 2026-11-30
 
 > Roadmap for betula's shape: a source-agnostic core and self-contained collector clients, so a new log source lands without touching an existing one.
 
-Progress: **2/8** sub-issues closed · checklist **0/3** · **10** PRs merged in the window
+Progress: **2/9** sub-issues closed · checklist **0/3** · **10** PRs merged in the window
 
-<details><summary>Work items — 2 of 8 closed</summary>
+<details><summary>Work items — 2 of 9 closed</summary>
 
 - ⬜ [betula#106](https://github.com/lentago/betula/issues/106) Third AWS emitter: CloudTrail → archive + weekly access digest _(opened 2026-08-16)_
 - ⬜ [betula#130](https://github.com/lentago/betula/issues/130) GitHub collector: first-tick backfill ran 7.5 min against a 10 min TimeoutStartSec; checkpoint per repo and reuse connections _(opened 2026-10-07)_
 - ⬜ [betula#133](https://github.com/lentago/betula/issues/133) GitHub Actions feed: carry the PR number so PR head SHAs join to merge commits (drosera ADR-0010) _(opened 2026-10-07)_
 - ⬜ [betula#147](https://github.com/lentago/betula/issues/147) Cover the pe-publish runner (LXC 123) in the queued-jobs feed _(opened 2026-10-30)_
 - ⬜ [betula#148](https://github.com/lentago/betula/issues/148) GitHub collector README: dry-run example puts secrets in argv _(opened 2026-10-30)_
+- ⬜ [betula#164](https://github.com/lentago/betula/issues/164) start_log_shipping.sh: two starts can overlap when the Zeek wait outlasts a healthcheck tick _(opened 2026-11-29)_
 - ⬜ [solidago#144](https://github.com/lentago/solidago/issues/144) Ask Lambda logs land in CloudWatch with no path to Axiom _(opened 2026-07-24)_
 - ✅ [betula#107](https://github.com/lentago/betula/issues/107) Device drift self-report: deployed conf hash vs main _(opened 2026-08-16, closed 2026-11-29)_
 - ✅ [betula#119](https://github.com/lentago/betula/issues/119) Terraform the Axiom tokens (exact import + rotation handoff) _(opened 2026-10-06, closed 2026-11-04)_
@@ -625,17 +685,20 @@ Progress: **2/8** sub-issues closed · checklist **0/3** · **10** PRs merged in
 
 ### Phase 3: the fleet on the display, and what stays open after ADR-0020
 
-[brasenia#130](https://github.com/lentago/brasenia/issues/130) · opened 2026-10-30 · last activity 2026-11-29
+[brasenia#130](https://github.com/lentago/brasenia/issues/130) · opened 2026-10-30 · last activity 2026-11-30
 
 > Tracking issue for the display's third phase (docs/concept.md, Phase 3: the governance snippet reaches every local Claude and the fleet, and panes arrive from real activity) and for the items left open after October's wall work.
 
-Progress: **5/9** sub-issues closed · **5** PRs merged in the window
+Progress: **5/12** sub-issues closed · **5** PRs merged in the window
 
-<details><summary>Work items — 5 of 9 closed</summary>
+<details><summary>Work items — 5 of 12 closed</summary>
 
 - ⬜ [brasenia#15](https://github.com/lentago/brasenia/issues/15) Adopt the display guest (LXC 118) capacity from kalmia _(opened 2026-08-14)_
 - ⬜ [brasenia#31](https://github.com/lentago/brasenia/issues/31) Focus producer: unauthenticated 304s spend the GitHub budget, so focus panes refresh every few minutes, not every minute _(opened 2026-10-07)_
 - ⬜ [brasenia#123](https://github.com/lentago/brasenia/issues/123) Close out the 1280×720 pane contract once the external search panes move (ADR-0019) _(opened 2026-10-30)_
+- ⬜ [brasenia#139](https://github.com/lentago/brasenia/issues/139) Compositor: a burst of new focus panes flips the wall 8–10 times in under a minute _(opened 2026-11-04)_
+- ⬜ [brasenia#142](https://github.com/lentago/brasenia/issues/142) README: the Roadmap and the "How it works today (Phase 1)" heading still describe Phase 2 as in progress _(opened 2026-11-04)_
+- ⬜ [brasenia#145](https://github.com/lentago/brasenia/issues/145) Producers: hold the eight copies of the bus helpers to one hash in a test _(opened 2026-11-04)_
 - ⬜ [claytonia#137](https://github.com/lentago/claytonia/issues/137) brasenia on the fleet: share mount on the workers, pane command in the worker prompt, fleet beacons _(opened 2026-10-07)_
 - ✅ [brasenia#17](https://github.com/lentago/brasenia/issues/17) Live-ingest pane: concept + ADR, acceptance spec, and VideoScene repoint to `live` with board fallback _(opened 2026-08-15, closed 2026-10-30)_
 - ✅ [brasenia#43](https://github.com/lentago/brasenia/issues/43) README intro still calls the pane bus and compositor "the roadmap"; ADR-0008 says they run _(opened 2026-10-12, closed 2026-11-04)_
@@ -657,17 +720,19 @@ Progress: **5/9** sub-issues closed · **5** PRs merged in the window
 
 ### Roadmap: platform-agnostic workers — Claude Code as one runtime behind the queue contract
 
-[claytonia#47](https://github.com/lentago/claytonia/issues/47) · opened 2026-07-04 · last activity 2026-11-29
+[claytonia#47](https://github.com/lentago/claytonia/issues/47) · opened 2026-07-04 · last activity 2026-11-30
 
 > Roadmap for claytonia's thesis: the queue contract (plain-file inbox, atomic claim, branch-and-PR-never-merge, per-project context, at-least-once delivery) is the product; Claude Code headless is today's only worker runtime, and another agent CLI should slot in as a peer runtime without changing the dispatch spec, the…
 
-Progress: **14/19** sub-issues closed · checklist **1/3** · **31** PRs merged in the window
+Progress: **14/21** sub-issues closed · checklist **1/3** · **31** PRs merged in the window
 
-<details><summary>Work items — 14 of 19 closed</summary>
+<details><summary>Work items — 14 of 21 closed</summary>
 
 - ⬜ [claytonia#115](https://github.com/lentago/claytonia/issues/115) An eval set for the fleet: replayable tasks, deterministic graders, and outcome measures _(opened 2026-09-17)_
 - ⬜ [claytonia#116](https://github.com/lentago/claytonia/issues/116) Close the loop after the PR opens: a capped follow-up job for failing checks and review comments _(opened 2026-09-17)_
-- ⬜ [claytonia#166](https://github.com/lentago/claytonia/issues/166) Peer worker runtimes: Gemini CLI and Codex CLI behind the queue contract — 13/15 sub-issues closed _(opened 2026-11-02)_
+- ⬜ [claytonia#166](https://github.com/lentago/claytonia/issues/166) Peer worker runtimes: Gemini CLI and Codex CLI behind the queue contract — 13/17 sub-issues closed _(opened 2026-11-02)_
+  - ⬜ [claytonia#222](https://github.com/lentago/claytonia/issues/222) n8n submit form and transcript-shipper comment still carry pre-rename and stale fleet facts _(opened 2026-11-04)_
+  - ⬜ [claytonia#233](https://github.com/lentago/claytonia/issues/233) README § Auth still says installation tokens inherit the full App grant _(opened 2026-11-04)_
   - ⬜ [drosera#305](https://github.com/lentago/drosera/issues/305) Live transcript for Gemini and Codex runner jobs (runner-transcript.alloy) _(opened 2026-11-02)_
   - ⬜ [kalmia#256](https://github.com/lentago/kalmia/issues/256) standing: `standing up <repo> --runtime gemini\|codex` — an Engineering Manager on another CLI _(opened 2026-11-02)_
   - ✅ [.github#317](https://github.com/lentago/.github/issues/317) Peer worker runtimes, fleet half: an ADR, disclosure wording for non-Claude agents, and the runtime-label question (claytonia#166) _(opened 2026-11-02, closed 2026-11-13)_
@@ -786,7 +851,7 @@ Progress: **2/2** sub-issues closed · **33** PRs merged in the window
 
 ### Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources
 
-[drosera#131](https://github.com/lentago/drosera/issues/131) · opened 2026-07-04 · last activity 2026-11-29
+[drosera#131](https://github.com/lentago/drosera/issues/131) · opened 2026-07-04 · last activity 2026-11-30
 
 > Roadmap for drosera's shape: one live pane with every telemetry source as a peer client, the on-prem estate first and solidago (AWS) second, structured so that adding a source touches no other source's dashboards or Alloy config.
 
@@ -853,13 +918,17 @@ Progress: **1/1** sub-issues closed · checklist **3/4** · **5** PRs merged in 
 
 ### Signage: cards, labels and sheets posted at the point of use
 
-[epigaea#548](https://github.com/lentago/epigaea/issues/548) · opened 2026-10-31 · last activity 2026-11-29
+[epigaea#548](https://github.com/lentago/epigaea/issues/548) · opened 2026-10-31 · last activity 2026-11-30
 
 > Make the paper half of every automation a first-class, versioned surface.
 
-Progress: checklist **14/15** · **18** PRs merged in the window
+Progress: **0/1** sub-issues closed · checklist **14/15** · **9** PRs merged in the window
 
-_No sub-issues linked — progress is visible only through the checklist and cited PRs._
+<details><summary>Work items — 0 of 1 closed</summary>
+
+- ⬜ [epigaea#596](https://github.com/lentago/epigaea/issues/596) Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books _(opened 2026-11-20)_
+
+</details>
 
 <details><summary>Checklist — 14 of 15 done</summary>
 
@@ -892,21 +961,39 @@ _No sub-issues linked — progress is visible only through the checklist and cit
 - 2026-11-04 · [epigaea#573](https://github.com/lentago/epigaea/pull/573) — feat(signage): an index page listing every piece by room
 - 2026-11-04 · [epigaea#572](https://github.com/lentago/epigaea/pull/572) — feat(signage): check signage meta tags against the files they name
 - 2026-11-04 · [epigaea#570](https://github.com/lentago/epigaea/pull/570) — feat(signage): add the sheet type with the hallway meeting-light placard; move cards under signage/
-- 2026-10-31 · [epigaea#563](https://github.com/lentago/epigaea/pull/563) — fix(cards): fit every card in 7 by 5 inches and check it in CI
-- 2026-10-31 · [epigaea#558](https://github.com/lentago/epigaea/pull/558) — feat(cards): instruction card for the meeting button
-- 2026-10-31 · [epigaea#555](https://github.com/lentago/epigaea/pull/555) — feat(cards): instruction card for the downstairs lights button (Sonoff Button 1)
-- 2026-10-31 · [epigaea#557](https://github.com/lentago/epigaea/pull/557) — fix(gitops-sync): route cards/ and other non-runtime paths to no reload
-- 2026-10-31 · [epigaea#554](https://github.com/lentago/epigaea/pull/554) — feat(cards): instruction card for the office scene button (Sonoff Button 2)
-- 2026-10-31 · [epigaea#553](https://github.com/lentago/epigaea/pull/553) — feat(cards): instruction card for the office wall switch (ZEN77)
-- 2026-10-31 · [epigaea#549](https://github.com/lentago/epigaea/pull/549) — docs(roadmap): replace § Instruction cards with § Signage
-- 2026-10-31 · [epigaea#547](https://github.com/lentago/epigaea/pull/547) — feat(cards): adopt printable instruction cards; first card is the Kitchen Speaker Dial
-- 2026-10-31 · [epigaea#545](https://github.com/lentago/epigaea/pull/545) — feat(tap-dial): long and multi-presses group the Kitchen Sonos
+
+</details>
+
+### SMS awareness: a near-real-time two-way copy of the phone's messages
+
+[epigaea#625](https://github.com/lentago/epigaea/issues/625) · opened 2026-11-30 · last activity 2026-11-30
+
+> As the Lentago operator, I want a near-real-time, two-way copy of the phone's text messages (received and sent, SMS, MMS and RCS), so that the texts-to-answer list clears itself when a reply goes out and nothing depends on one notification at a time.
+
+Progress: **0/4** sub-issues closed · **5** PRs merged in the window
+
+<details><summary>Work items — 0 of 4 closed</summary>
+
+- ⬜ [epigaea#598](https://github.com/lentago/epigaea/issues/598) sms_answered is stale: replies are not being recorded _(opened 2026-11-23)_
+- ⬜ [epigaea#601](https://github.com/lentago/epigaea/issues/601) SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy _(opened 2026-11-24)_
+- ⬜ [epigaea#607](https://github.com/lentago/epigaea/issues/607) SMS awareness: spike Android's official RCS archival interface with a non-partner app _(opened 2026-11-28)_
+- ⬜ [epigaea#608](https://github.com/lentago/epigaea/issues/608) SMS awareness: spike a two-way SMS/MMS copy with RCS turned off _(opened 2026-11-28)_
+
+</details>
+
+<details><summary>Merged PRs attributed (30d)</summary>
+
+- 2026-11-29 · [kalmia#388](https://github.com/lentago/kalmia/pull/388) — terraform: workstation VMs (102, 104) to the workstation profile (#371)
+- 2026-11-29 · [kalmia#394](https://github.com/lentago/kalmia/pull/394) — terraform: retire android-bench (CT 129) (#381)
+- 2026-11-29 · [kalmia#380](https://github.com/lentago/kalmia/pull/380) — terraform: android-bench (CT 129), a disposable Android emulator bench for the SMS spikes
+- 2026-11-29 · [kalmia#369](https://github.com/lentago/kalmia/pull/369) — docs: per-class guest profiles (ADR-0007), profiles reference and gap table
+- 2026-11-23 · [epigaea#599](https://github.com/lentago/epigaea/pull/599) — SMS flags: staleness guard for the reply signal
 
 </details>
 
 ### Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets
 
-[kalmia#20](https://github.com/lentago/kalmia/issues/20) · opened 2026-07-04 · last activity 2026-11-29
+[kalmia#20](https://github.com/lentago/kalmia/issues/20) · opened 2026-07-04 · last activity 2026-11-30
 
 > Roadmap for kalmia's shape: a provisioning system whose target classes are peer clients sharing conventions (the idempotency contract, the profile and toggle model, the secrets posture) without sharing implementation, so adding a target class touches no existing one.
 
@@ -978,9 +1065,39 @@ Progress: **3/6** sub-issues closed · **14** PRs merged in the window
 
 </details>
 
+### Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps
+
+[kalmia#406](https://github.com/lentago/kalmia/issues/406) · opened 2026-11-30 · last activity 2026-11-30
+
+> As the Lentago operator, I want the session launchers (standing, director) to start, name and re-point sessions reliably on the session host, so that the Director and the Engineering Managers can be run from one hosted workstation without hand repair.
+
+Progress: **0/6** sub-issues closed · **6** PRs merged in the window
+
+<details><summary>Work items — 0 of 6 closed</summary>
+
+- ⬜ [kalmia#247](https://github.com/lentago/kalmia/issues/247) standing: concurrent first launches race on new-session; one EM silently not started _(opened 2026-10-31)_
+- ⬜ [kalmia#258](https://github.com/lentago/kalmia/issues/258) standing: a running EM can't find a replacement Director; add a fallback order and `standing redirect` _(opened 2026-11-02)_
+- ⬜ [kalmia#277](https://github.com/lentago/kalmia/issues/277) docs: record that standing and director start sessions with Remote Control by default, and the opt-out _(opened 2026-11-02)_
+- ⬜ [kalmia#286](https://github.com/lentago/kalmia/issues/286) Host the Director and standing EMs on xubuntu-ws: resize VM 102 and provision it as the session host _(opened 2026-11-04)_
+- ⬜ [kalmia#290](https://github.com/lentago/kalmia/issues/290) standing: repeatable test for the model-selection helpers (effective_model / claude_argv) _(opened 2026-11-05)_
+- ⬜ [kalmia#332](https://github.com/lentago/kalmia/issues/332) Host-qualify names of ad-hoc claude sessions _(opened 2026-11-19)_
+
+</details>
+
+<details><summary>Merged PRs attributed (30d)</summary>
+
+- 2026-11-19 · [kalmia#336](https://github.com/lentago/kalmia/pull/336) — common: retire legacy one-line Docker and VS Code apt sources
+- 2026-11-19 · [kalmia#334](https://github.com/lentago/kalmia/pull/334) — dev_host and viewer_host roles: codify the xubuntu-ws extras, guard the ThinkPad
+- 2026-11-19 · [kalmia#333](https://github.com/lentago/kalmia/pull/333) — terraform: grow xubuntu-ws (VM 102) disk 64 -> 96 GiB
+- 2026-11-12 · [kalmia#317](https://github.com/lentago/kalmia/pull/317) — common: manage the global git ignore file
+- 2026-11-05 · [kalmia#287](https://github.com/lentago/kalmia/pull/287) — Resize xubuntu-ws (VM 102) to 16 GiB and 6 vCPU (#286, step 1)
+- 2026-11-02 · [kalmia#273](https://github.com/lentago/kalmia/pull/273) — standing: color each session by level and repo for at-a-glance switching
+
+</details>
+
 ### Epic: adoption guide — Phase 3 (receipts for the four near-Kits)
 
-[lupinus#40](https://github.com/lentago/lupinus/issues/40) · opened 2026-11-04 · last activity 2026-11-29
+[lupinus#40](https://github.com/lentago/lupinus/issues/40) · opened 2026-11-04 · last activity 2026-11-30
 
 > Phase 2 (#33) closed on 2026-11-04 when #9 landed, with the four near-Kit rows in guide/tiers.md marked provisional instead of receipted.
 
@@ -1004,7 +1121,7 @@ Progress: **0/4** sub-issues closed · **2** PRs merged in the window
 
 ### Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended
 
-[mitchella#31](https://github.com/lentago/mitchella/issues/31) · opened 2026-10-30 · last activity 2026-11-29
+[mitchella#31](https://github.com/lentago/mitchella/issues/31) · opened 2026-10-30 · last activity 2026-11-30
 
 > Tracking issue for ROADMAP.md, so the three milestones show their progress as sub-issues.
 
@@ -1035,17 +1152,39 @@ Progress: **2/12** sub-issues closed · **3** PRs merged in the window
 
 </details>
 
+### Site callers: deploy.yml header comments name a stale site-deploy version
+
+[shared-workflows#117](https://github.com/lentago/shared-workflows/issues/117) · opened 2026-11-30 · last activity 2026-11-30
+
+> As a maintainer reading a site repo's deploy.yml, I want its header comment to stay true when the site-deploy.yml pin moves, so that the comment never names a version the caller no longer uses.
+
+Progress: **0/3** sub-issues closed · **0** PRs merged in the window
+
+<details><summary>Work items — 0 of 3 closed</summary>
+
+- ⬜ [site-icecreamtofightwith-com#217](https://github.com/lentago/site-icecreamtofightwith-com/issues/217) deploy.yml header comment names site-deploy @ v1.2.3; the pin is @v1.5.1 _(opened 2026-11-02)_
+- ⬜ [site-lentago-dev#121](https://github.com/lentago/site-lentago-dev/issues/121) deploy.yml header names a stale site-deploy version _(opened 2026-11-02)_
+- ⬜ [site-pondviewlane-com#104](https://github.com/lentago/site-pondviewlane-com/issues/104) deploy.yml header comment names site-deploy @ v1.2.3; the pin is @v1.5.1 _(opened 2026-11-02)_
+
+</details>
+
 ### Template repositories: sync on merge (shipped 2026-10-06), drift, and their upkeep — epic
 
-[uvularia#28](https://github.com/lentago/uvularia/issues/28) · opened 2026-10-03 · last activity 2026-11-29
+[uvularia#28](https://github.com/lentago/uvularia/issues/28) · opened 2026-10-03 · last activity 2026-11-30
 
 > The App's push-allowlist entry on the three template repositories is still live-only; that is lentago/.github#225, under the secrets epic lentago/.github#286.
 
-Progress: **3/4** sub-issues closed · **10** PRs merged in the window
+Progress: **3/10** sub-issues closed · **13** PRs merged in the window
 
-<details><summary>Work items — 3 of 4 closed</summary>
+<details><summary>Work items — 3 of 10 closed</summary>
 
 - ⬜ [uvularia#85](https://github.com/lentago/uvularia/issues/85) Template workflow action pins have no automated updater _(opened 2026-10-07)_
+- ⬜ [uvularia#125](https://github.com/lentago/uvularia/issues/125) template-sync: drift on push compares origin/main, so back-to-back merges fail the earlier run _(opened 2026-11-02)_
+- ⬜ [uvularia#129](https://github.com/lentago/uvularia/issues/129) Site template: scope the Pages and OIDC write permissions to the deploy job _(opened 2026-11-02)_
+- ⬜ [uvularia#139](https://github.com/lentago/uvularia/issues/139) template-update.yml: "merge or close it and the next run opens a fresh one" is wrong for a closed update _(opened 2026-11-04)_
+- ⬜ [uvularia#140](https://github.com/lentago/uvularia/issues/140) Update door: close the "Template update waiting" issue once the pull request opens _(opened 2026-11-04)_
+- ⬜ [uvularia#141](https://github.com/lentago/uvularia/issues/141) Intake hint: name every source kind, and test the whole block it tells you to paste _(opened 2026-11-04)_
+- ⬜ [uvularia#142](https://github.com/lentago/uvularia/issues/142) Template READMEs carry no co-authorship disclosure _(opened 2026-11-04)_
 - ✅ [uvularia#91](https://github.com/lentago/uvularia/issues/91) templates/site: tsconfig extends astro/tsconfigs/base and names no strictness _(opened 2026-10-07, closed 2026-11-29)_
 - ✅ [uvularia#98](https://github.com/lentago/uvularia/issues/98) Intake hint says "under library/" but validate resolves source.file from the repo root; first record fails the PR _(opened 2026-10-12, closed 2026-11-04)_
 - ✅ [uvularia#112](https://github.com/lentago/uvularia/issues/112) Upgrade path: how a repository created from a template receives later template changes _(opened 2026-10-30, closed 2026-11-04)_
@@ -1055,6 +1194,9 @@ Progress: **3/4** sub-issues closed · **10** PRs merged in the window
 <details><summary>Merged PRs attributed (30d)</summary>
 
 - 2026-11-29 · [uvularia#152](https://github.com/lentago/uvularia/pull/152) — build(site): extend astro strict tsconfig in templates/site
+- 2026-11-04 · [uvularia-demo-site#10](https://github.com/lentago/uvularia-demo-site/pull/10) — Template update: lentago/uvularia-site-template@f72f21f
+- 2026-11-04 · [uvularia-demo-ask-rules#19](https://github.com/lentago/uvularia-demo-ask-rules/pull/19) — Template update: lentago/uvularia-rules-template@a4ac573
+- 2026-11-04 · [uvularia-demo-records#25](https://github.com/lentago/uvularia-demo-records/pull/25) — Template update: lentago/uvularia-records-template@0d38258
 - 2026-11-04 · [uvularia#138](https://github.com/lentago/uvularia/pull/138) — Intake hint and validator: source.file is a path from the repository root, library/ included
 - 2026-11-04 · [uvularia-demo-site#8](https://github.com/lentago/uvularia-demo-site/pull/8) — Install the template update door (lentago/uvularia ADR-0003)
 - 2026-11-04 · [uvularia-demo-ask-rules#17](https://github.com/lentago/uvularia-demo-ask-rules/pull/17) — Install the template update door (lentago/uvularia ADR-0003)
@@ -1250,22 +1392,24 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 
 ## Where the last 30 days went
 
-**474 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
+**455 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
 
 | Destination | PRs | Share |
 |-------------|----:|------:|
 | [.github#318](https://github.com/lentago/.github/issues/318) Security review 2026-11-02: fleet follow-through | 60 | 13% |
-| [.github#304](https://github.com/lentago/.github/issues/304) External review 2026-11-01: fleet follow-through | 35 | 7% |
+| [.github#304](https://github.com/lentago/.github/issues/304) External review 2026-11-01: fleet follow-through | 38 | 8% |
 | [claytonia#117](https://github.com/lentago/claytonia/issues/117) Make never-merge a boundary: required check that blocks runner-App PRs without a human approval | 33 | 7% |
 | [claytonia#47](https://github.com/lentago/claytonia/issues/47) Roadmap: platform-agnostic workers — Claude Code as one runtime behind the queue contract | 31 | 7% |
-| [.github#285](https://github.com/lentago/.github/issues/285) Rename debt: the tier 3–4 renames still open across the fleet | 26 | 5% |
-| [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 18 | 4% |
+| [.github#285](https://github.com/lentago/.github/issues/285) Rename debt: the tier 3–4 renames still open across the fleet | 26 | 6% |
 | [kalmia#367](https://github.com/lentago/kalmia/issues/367) Guest target profiles: a target configuration per guest class, derived from its purpose, with every guest codified against it | 14 | 3% |
+| [uvularia#28](https://github.com/lentago/uvularia/issues/28) Template repositories: sync on merge (shipped 2026-10-06), drift, and their upkeep — epic | 13 | 3% |
 | [.github#346](https://github.com/lentago/.github/issues/346) Auto-merge green Dependabot patch and minor updates fleet-wide | 11 | 2% |
-| [uvularia#28](https://github.com/lentago/uvularia/issues/28) Template repositories: sync on merge (shipped 2026-10-06), drift, and their upkeep — epic | 10 | 2% |
 | [betula#74](https://github.com/lentago/betula/issues/74) Roadmap: core/client split — Firewalla and solidago (AWS) as peer collector clients | 10 | 2% |
+| [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 9 | 2% |
 | [.github#286](https://github.com/lentago/.github/issues/286) Fleet secrets handling (ADR-0011): the follow-through | 9 | 2% |
-| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 7 | 1% |
+| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 7 | 2% |
+| [kalmia#406](https://github.com/lentago/kalmia/issues/406) Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 6 | 1% |
+| [epigaea#625](https://github.com/lentago/epigaea/issues/625) SMS awareness: a near-real-time two-way copy of the phone's messages | 5 | 1% |
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 5 | 1% |
 | [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 5 | 1% |
 | [solidago#180](https://github.com/lentago/solidago/issues/180) Hardening backlog from tf-lint's first trivy run (ECR immutability, CI-role least-privilege, SNS encryption) _(closed)_ | 5 | 1% |
@@ -1273,16 +1417,17 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 3 | 1% |
 | [monarda#18](https://github.com/lentago/monarda/issues/18) Rung 2: the plain organization site, with a rescue import and editing without git — epic _(closed)_ | 3 | 1% |
 | [lupinus#33](https://github.com/lentago/lupinus/issues/33) Epic: adoption guide — Phase 2 (receipts for the near-Kits, and the template reconciled) _(closed)_ | 3 | 1% |
-| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2 | 0% |
+| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2 | 0% |
 | [kalmia#63](https://github.com/lentago/kalmia/issues/63) Complete the lunaria → brasenia rename through runtime _(closed)_ | 2 | 0% |
+| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2 | 0% |
 | [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 1 | 0% |
 | [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 1 | 0% |
 | [.github#234](https://github.com/lentago/.github/issues/234) Enable Dependabot security updates fleet-wide (codified in terraform) _(closed)_ | 1 | 0% |
-| **All epics** | **221** | **47%** |
-| Loose — closes or cites an issue outside any epic | 134 | 28% |
-| Loose — no issue reference at all | 30 | 6% |
-| Dependabot | 59 | 12% |
-| Fleet automation (report refreshes, template sync) | 30 | 6% |
+| **All epics** | **225** | **49%** |
+| Loose — closes or cites an issue outside any epic | 111 | 24% |
+| Loose — no issue reference at all | 29 | 6% |
+| Dependabot | 59 | 13% |
+| Fleet automation (report refreshes, template sync) | 31 | 7% |
 
 ### De-facto epics
 
@@ -1292,7 +1437,6 @@ Issues outside any epic that at least 4 merged PRs reference. Each is a campaign
 |-------|----:|--------------:|-------|
 | [.github#380](https://github.com/lentago/.github/issues/380) Dependabot cooldown: let a release age before the sweeper can merge it | 19 | 19 | closed |
 | [solidago#271](https://github.com/lentago/solidago/issues/271) cost: one NAT gateway, Container Insights off, Single-AZ RDS, and a budget that matches the bill | 6 | 1 | closed |
-| [kalmia#286](https://github.com/lentago/kalmia/issues/286) Host the Director and standing EMs on xubuntu-ws: resize VM 102 and provision it as the session host | 5 | 1 | open |
 | [claytonia#242](https://github.com/lentago/claytonia/issues/242) Runner image: make and python3-venv are missing, so a project's setup hook and make targets can't run | 5 | 1 | closed |
 | [epigaea#546](https://github.com/lentago/epigaea/issues/546) HA-side GitHub PAT returns 403 since the org transfer: version sync and context snapshot pipelines silent since 2026-06-24 | 4 | 1 | closed |
 | [solidago#277](https://github.com/lentago/solidago/issues/277) cost: app service to one task on ARM64, Fargate Spot for the site tasks, WAF to two rule groups | 4 | 1 | closed |
@@ -1303,11 +1447,11 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 
 | Repo | With an issue | No issue | Total |
 |------|--------------:|---------:|------:|
-| kalmia | 49 | 1 | **50** |
-| epigaea | 18 | 22 | **40** |
-| claytonia | 12 | 0 | **12** |
-| .github | 12 | 0 | **12** |
+| kalmia | 39 | 1 | **40** |
+| epigaea | 14 | 21 | **35** |
 | solidago | 11 | 0 | **11** |
+| claytonia | 11 | 0 | **11** |
+| .github | 7 | 0 | **7** |
 | drosera | 4 | 1 | **5** |
 | brasenia | 3 | 2 | **5** |
 | monarda | 3 | 1 | **4** |
@@ -1317,157 +1461,80 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 | betula | 3 | 0 | **3** |
 | site-icecreamtofightwith-com | 1 | 1 | **2** |
 | lupinus | 2 | 0 | **2** |
-| uvularia-demo-site | 1 | 1 | **2** |
 | site-pondviewlane-com | 1 | 0 | **1** |
 | repo-template | 1 | 0 | **1** |
 | osmunda | 1 | 0 | **1** |
 | mitchella | 1 | 0 | **1** |
 | asclepias | 1 | 0 | **1** |
-| uvularia-demo-ask-rules | 1 | 0 | **1** |
-| uvularia-demo-records | 1 | 0 | **1** |
+| uvularia-demo-site | 0 | 1 | **1** |
 
 ---
 
-## Open issues outside any epic — 86
+## Open issues outside any epic — 47
 
-The backlog the epics do not describe. Some of it is deliberately small and stand-alone; the rest is either a program without a parent or an issue that should be linked under one.
+The backlog the epics do not describe, sorted by kind. Stand-alone work is normal. What to look for here is an untyped issue (nobody has triaged it), several issues about one thing (a program without a parent), or an issue an epic already names (it should be linked under it).
 
-**epigaea** — 12
+| Type | Open | Epics | Under an epic | Stand-alone |
+|------|-----:|------:|--------------:|------------:|
+| Bug | 29 | 0 | 14 | 15 |
+| Feature | 99 | 15 | 74 | 10 |
+| Untyped | 90 | 9 | 59 | 22 |
 
-- [epigaea#622](https://github.com/lentago/epigaea/issues/622) CLAUDE.md and README describe a review and merge process the repo no longer has _(opened 2026-11-29)_
-- [epigaea#621](https://github.com/lentago/epigaea/issues/621) gitops-sync: the pre-reload config check passes config Home Assistant refuses to load _(opened 2026-11-29)_
-- [epigaea#619](https://github.com/lentago/epigaea/issues/619) gitops-sync saved copies: notify, prune, and decide whether the context dump should capture UI-made scripts _(opened 2026-11-29)_
-- [epigaea#608](https://github.com/lentago/epigaea/issues/608) SMS awareness: spike a two-way SMS/MMS copy with RCS turned off _(opened 2026-11-28)_
-- [epigaea#607](https://github.com/lentago/epigaea/issues/607) SMS awareness: spike Android's official RCS archival interface with a non-partner app _(opened 2026-11-28)_
-- [epigaea#601](https://github.com/lentago/epigaea/issues/601) SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy _(opened 2026-11-24)_
-- [epigaea#598](https://github.com/lentago/epigaea/issues/598) sms_answered is stale: replies are not being recorded _(opened 2026-11-23)_
-- [epigaea#596](https://github.com/lentago/epigaea/issues/596) Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books _(opened 2026-11-20)_
-- [epigaea#552](https://github.com/lentago/epigaea/issues/552) Retired RDM001 office remote still registered in ZHA _(opened 2026-10-31)_
-- [epigaea#551](https://github.com/lentago/epigaea/issues/551) Meeting button ESPHome config is not in git _(opened 2026-10-31)_
-- [epigaea#544](https://github.com/lentago/epigaea/issues/544) Sonos entity ids inverted: media_player.office is the Basement Arc, media_player.office_office is the Office Playbar _(opened 2026-10-31)_
-- [epigaea#542](https://github.com/lentago/epigaea/issues/542) Proxmox VE integration no longer creates button entities (113 restored orphans; #376 regressed) _(opened 2026-10-31)_
+**Untyped** — 22
 
-**kalmia** — 12
-
-- [kalmia#393](https://github.com/lentago/kalmia/issues/393) android-bench (CT 129) retired: two optional operator leftovers _(opened 2026-11-29)_
-- [kalmia#332](https://github.com/lentago/kalmia/issues/332) Host-qualify names of ad-hoc claude sessions _(opened 2026-11-19)_
-- [kalmia#329](https://github.com/lentago/kalmia/issues/329) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
-- [kalmia#325](https://github.com/lentago/kalmia/issues/325) pve3: the NVMe stops answering writes for seconds during a Home Assistant write burst, and the whole host stalls _(opened 2026-11-17)_
-- [kalmia#309](https://github.com/lentago/kalmia/issues/309) minecraft-lan (LXC 125): three Bedrock instances, one per world slot _(opened 2026-11-12)_
-- [kalmia#290](https://github.com/lentago/kalmia/issues/290) standing: repeatable test for the model-selection helpers (effective_model / claude_argv) _(opened 2026-11-05)_
-- [kalmia#286](https://github.com/lentago/kalmia/issues/286) Host the Director and standing EMs on xubuntu-ws: resize VM 102 and provision it as the session host _(opened 2026-11-04)_
-- [kalmia#277](https://github.com/lentago/kalmia/issues/277) docs: record that standing and director start sessions with Remote Control by default, and the opt-out _(opened 2026-11-02)_
-- [kalmia#258](https://github.com/lentago/kalmia/issues/258) standing: a running EM can't find a replacement Director; add a fallback order and `standing redirect` _(opened 2026-11-02)_
-- [kalmia#247](https://github.com/lentago/kalmia/issues/247) standing: concurrent first launches race on new-session; one EM silently not started _(opened 2026-10-31)_
-- [kalmia#198](https://github.com/lentago/kalmia/issues/198) pe-publish: close the job guard's cancellation window with a publish the runner can't trigger alone _(opened 2026-10-29)_
-- [kalmia#14](https://github.com/lentago/kalmia/issues/14) Live-test the ubuntu_laptop profile on real ThinkPad hardware _(opened 2026-07-01)_
-
-**uvularia** — 10
-
-- [uvularia#151](https://github.com/lentago/uvularia/issues/151) core/evaluate: a record published after the evaluation time can satisfy an obligation _(opened 2026-11-29)_
-- [uvularia#150](https://github.com/lentago/uvularia/issues/150) Ask box answered during a live breach and did not surface the red obligation (receipt 2026-11-29) _(opened 2026-11-29)_
-- [uvularia#142](https://github.com/lentago/uvularia/issues/142) Template READMEs carry no co-authorship disclosure _(opened 2026-11-04)_
-- [uvularia#141](https://github.com/lentago/uvularia/issues/141) Intake hint: name every source kind, and test the whole block it tells you to paste _(opened 2026-11-04)_
-- [uvularia#140](https://github.com/lentago/uvularia/issues/140) Update door: close the "Template update waiting" issue once the pull request opens _(opened 2026-11-04)_
-- [uvularia#139](https://github.com/lentago/uvularia/issues/139) template-update.yml: "merge or close it and the next run opens a fresh one" is wrong for a closed update _(opened 2026-11-04)_
-- [uvularia#129](https://github.com/lentago/uvularia/issues/129) Site template: scope the Pages and OIDC write permissions to the deploy job _(opened 2026-11-02)_
-- [uvularia#126](https://github.com/lentago/uvularia/issues/126) demo: carry the public-at-once wording (#114) into the demo's own templates _(opened 2026-11-02)_
-- [uvularia#125](https://github.com/lentago/uvularia/issues/125) template-sync: drift on push compares origin/main, so back-to-back merges fail the earlier run _(opened 2026-11-02)_
-- [uvularia#123](https://github.com/lentago/uvularia/issues/123) Ask: make the unsourced-answer fallback reply a rules-side setting _(opened 2026-11-02)_
-
-**solidago** — 9
-
-- [solidago#290](https://github.com/lentago/solidago/issues/290) CI: nothing runs tests/ci/*.test.sh _(opened 2026-11-29)_
-- [solidago#285](https://github.com/lentago/solidago/issues/285) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
-- [solidago#278](https://github.com/lentago/solidago/issues/278) docs/reference-notes.md: the resource-ID table predates the rebuild _(opened 2026-11-05)_
-- [solidago#276](https://github.com/lentago/solidago/issues/276) teardown: targets still use pre-#82 resource addresses and miss site_pondview _(opened 2026-11-05)_
-- [solidago#269](https://github.com/lentago/solidago/issues/269) Source the two Axiom ingest secrets from betula's state at their next planned rotation (betula#119) _(opened 2026-11-04)_
-- [solidago#261](https://github.com/lentago/solidago/issues/261) terraform: bump the AWS provider past 5.100.0 so GuardDuty's newer plans and sub-settings can be declared _(opened 2026-11-02)_
-- [solidago#255](https://github.com/lentago/solidago/issues/255) docs: ADOPTION.md line references into environments/dev/main.tf have drifted again _(opened 2026-11-02)_
-- [solidago#240](https://github.com/lentago/solidago/issues/240) Terraform CI roles can read every stack's state in the shared tfstate bucket (Bucket Key blocks per-object KMS scoping) _(opened 2026-11-02)_
-- [solidago#239](https://github.com/lentago/solidago/issues/239) uvularia-demo SSM slots use the aws/ssm key, which any ReadOnlyAccess principal can decrypt _(opened 2026-11-01)_
-
-**.github** — 8
-
-- [.github#386](https://github.com/lentago/.github/issues/386) Fleet report: the open-issue listing is cut at 200 rows (212 open), with no warning _(opened 2026-11-30)_
 - [.github#384](https://github.com/lentago/.github/issues/384) Local agent sessions act under the operator's login, so login-based holds cannot tell them apart _(opened 2026-11-30)_
 - [.github#375](https://github.com/lentago/.github/issues/375) Fleet report: the header promises no on-prem-internal detail, but titles carry host names and guest IDs _(opened 2026-11-30)_
 - [.github#368](https://github.com/lentago/.github/issues/368) voice.md: name the org profile's reader, and drop em-dashes from canonical blocks _(opened 2026-11-23)_
-- [.github#359](https://github.com/lentago/.github/issues/359) Merge gate: enforce_admins so org owners can't pass the push allowlist unnamed _(opened 2026-11-18)_
 - [.github#343](https://github.com/lentago/.github/issues/343) Disclosure surfaces that name only Claude, after ADR-0015 (peer worker runtimes) _(opened 2026-11-13)_
-- [.github#329](https://github.com/lentago/.github/issues/329) Census: surface a failed cloc run instead of skipping the repo; add --timeout 0 to the hand-run language-census recipe _(opened 2026-11-04)_
-- [.github#201](https://github.com/lentago/.github/issues/201) terraform: adding a repo from repos.json — default labels (422), no first commit without a template, labels on first apply _(opened 2026-10-03)_
-
-**claytonia** — 7
-
-- [claytonia#251](https://github.com/lentago/claytonia/issues/251) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
-- [claytonia#237](https://github.com/lentago/claytonia/issues/237) Scheduled jobs: a per-job background-task ceiling; a run with no PR and no file is not a success _(opened 2026-11-13)_
-- [claytonia#236](https://github.com/lentago/claytonia/issues/236) google-read: a daily check with a shipped log line; ADR-0010 operational note (published client, mint date) _(opened 2026-11-13)_
-- [claytonia#233](https://github.com/lentago/claytonia/issues/233) README § Auth still says installation tokens inherit the full App grant _(opened 2026-11-04)_
-- [claytonia#222](https://github.com/lentago/claytonia/issues/222) n8n submit form and transcript-shipper comment still carry pre-rename and stale fleet facts _(opened 2026-11-04)_
-- [claytonia#181](https://github.com/lentago/claytonia/issues/181) Pre-run failures (failed checkout, refused runtime) post nothing on the job's issue _(opened 2026-11-02)_
-- [claytonia#164](https://github.com/lentago/claytonia/issues/164) A failed cr-update is visible only in the worker's journal _(opened 2026-10-31)_
-
-**drosera** — 6
-
-- [drosera#338](https://github.com/lentago/drosera/issues/338) Two alerts the 2026-11-29 backup failure showed are missing: thin pool past its refusal threshold, and a failed vzdump job _(opened 2026-11-29)_
-- [drosera#334](https://github.com/lentago/drosera/issues/334) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
-- [drosera#329](https://github.com/lentago/drosera/issues/329) Alert when a worker's google-read check line is missing or non-zero for 24 hours _(opened 2026-11-13)_
 - [drosera#319](https://github.com/lentago/drosera/issues/319) Pick up a betula token rotation without depending on a Terraform-touching merge _(opened 2026-11-04)_
-- [drosera#295](https://github.com/lentago/drosera/issues/295) Map-keyed dynamic rule blocks rewrite every later rule when a new key sorts mid-list _(opened 2026-10-30)_
-- [drosera#199](https://github.com/lentago/drosera/issues/199) Error-budget monthly section in the fleet report _(opened 2026-08-16)_
-
-**shared-workflows** — 6
-
+- [epigaea#622](https://github.com/lentago/epigaea/issues/622) CLAUDE.md and README describe a review and merge process the repo no longer has _(opened 2026-11-29)_
+- [epigaea#552](https://github.com/lentago/epigaea/issues/552) Retired RDM001 office remote still registered in ZHA _(opened 2026-10-31)_
+- [epigaea#551](https://github.com/lentago/epigaea/issues/551) Meeting button ESPHome config is not in git _(opened 2026-10-31)_
+- [kalmia#393](https://github.com/lentago/kalmia/issues/393) android-bench (CT 129) retired: two optional operator leftovers _(opened 2026-11-29)_
+- [kalmia#14](https://github.com/lentago/kalmia/issues/14) Live-test the ubuntu_laptop profile on real ThinkPad hardware _(opened 2026-07-01)_
+- [mitchella#37](https://github.com/lentago/mitchella/issues/37) StandingProvider tests: lapsed valid_until with no evaluated_at, and a stale no-data row _(opened 2026-11-29)_
+- [monarda#65](https://github.com/lentago/monarda/issues/65) dependabot.yml: hold the two majors the kit cannot take (typescript 7, @types/node above the Node runtime) _(opened 2026-11-29)_
 - [shared-workflows#115](https://github.com/lentago/shared-workflows/issues/115) PR-workflow rule 1: say what a fleet-wide change under one tracking issue does about Closes _(opened 2026-11-30)_
-- [shared-workflows#109](https://github.com/lentago/shared-workflows/issues/109) claude-review soft-fail notice drops the reported error text _(opened 2026-11-09)_
-- [shared-workflows#108](https://github.com/lentago/shared-workflows/issues/108) site-deploy: optional platforms input so a caller can build linux/arm64 (or multi-arch) images _(opened 2026-11-05)_
 - [shared-workflows#104](https://github.com/lentago/shared-workflows/issues/104) Arming rule: does a head that differs from the reviewed commit only by a rebase onto main count as checked? _(opened 2026-11-04)_
 - [shared-workflows#87](https://github.com/lentago/shared-workflows/issues/87) Add `timeout-minutes` to every reusable workflow job (8 of 9 have none) _(opened 2026-11-01)_
-- [shared-workflows#57](https://github.com/lentago/shared-workflows/issues/57) Rapid successive merges cancel site deploys, and `:latest`-pinned task defs make the survivor non-deterministic _(opened 2026-08-30)_
-
-**brasenia** — 3
-
-- [brasenia#145](https://github.com/lentago/brasenia/issues/145) Producers: hold the eight copies of the bus helpers to one hash in a test _(opened 2026-11-04)_
-- [brasenia#142](https://github.com/lentago/brasenia/issues/142) README: the Roadmap and the "How it works today (Phase 1)" heading still describe Phase 2 as in progress _(opened 2026-11-04)_
-- [brasenia#139](https://github.com/lentago/brasenia/issues/139) Compositor: a burst of new focus panes flips the wall 8–10 times in under a minute _(opened 2026-11-04)_
-
-**betula** — 2
-
-- [betula#164](https://github.com/lentago/betula/issues/164) start_log_shipping.sh: two starts can overlap when the Zeek wait outlasts a healthcheck tick _(opened 2026-11-29)_
-- [betula#159](https://github.com/lentago/betula/issues/159) terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) _(opened 2026-11-18)_
-
-**monarda** — 2
-
-- [monarda#65](https://github.com/lentago/monarda/issues/65) dependabot.yml: hold the two majors the kit cannot take (typescript 7, @types/node above the Node runtime) _(opened 2026-11-29)_
-- [monarda#17](https://github.com/lentago/monarda/issues/17) Processor presets in the donate block, each with a sandbox walkthrough; one of them is the #5 receipt _(opened 2026-10-12)_
-
-**site-icecreamtofightwith-com** — 2
-
-- [site-icecreamtofightwith-com#223](https://github.com/lentago/site-icecreamtofightwith-com/issues/223) deploy: build the app image for ARM64 (multi-arch) so solidago can run it on Graviton Fargate _(opened 2026-11-05)_
-- [site-icecreamtofightwith-com#217](https://github.com/lentago/site-icecreamtofightwith-com/issues/217) deploy.yml header comment names site-deploy @ v1.2.3; the pin is @v1.5.1 _(opened 2026-11-02)_
-
-**site-lentago-dev** — 2
-
 - [site-lentago-dev#131](https://github.com/lentago/site-lentago-dev/issues/131) CLAUDE.md still says CodeRabbit reviews and only Build is required _(opened 2026-11-29)_
-- [site-lentago-dev#121](https://github.com/lentago/site-lentago-dev/issues/121) deploy.yml header names a stale site-deploy version _(opened 2026-11-02)_
-
-**site-pondviewlane-com** — 2
-
-- [site-pondviewlane-com#104](https://github.com/lentago/site-pondviewlane-com/issues/104) deploy.yml header comment names site-deploy @ v1.2.3; the pin is @v1.5.1 _(opened 2026-11-02)_
 - [site-pondviewlane-com#46](https://github.com/lentago/site-pondviewlane-com/issues/46) Flip Content-Security-Policy from Report-Only to enforcing _(opened 2026-08-16)_
-
-**mitchella** — 1
-
-- [mitchella#37](https://github.com/lentago/mitchella/issues/37) StandingProvider tests: lapsed valid_until with no evaluated_at, and a stale no-data row _(opened 2026-11-29)_
-
-**osmunda** — 1
-
-- [osmunda#27](https://github.com/lentago/osmunda/issues/27) n8n: music-curator's workflows fail on every run — Redis and their env were left in CT 113 _(opened 2026-11-04)_
-
-**uvularia-demo-records** — 1
-
+- [solidago#290](https://github.com/lentago/solidago/issues/290) CI: nothing runs tests/ci/*.test.sh _(opened 2026-11-29)_
+- [solidago#278](https://github.com/lentago/solidago/issues/278) docs/reference-notes.md: the resource-ID table predates the rebuild _(opened 2026-11-05)_
+- [solidago#269](https://github.com/lentago/solidago/issues/269) Source the two Axiom ingest secrets from betula's state at their next planned rotation (betula#119) _(opened 2026-11-04)_
+- [solidago#255](https://github.com/lentago/solidago/issues/255) docs: ADOPTION.md line references into environments/dev/main.tf have drifted again _(opened 2026-11-02)_
 - [uvularia-demo-records#22](https://github.com/lentago/uvularia-demo-records/issues/22) Obligation ma-corp-annual-report is red: the deadline passed _(opened 2026-11-02)_
+
+**Bug** — 15
+
+- [.github#329](https://github.com/lentago/.github/issues/329) Census: surface a failed cloc run instead of skipping the repo; add --timeout 0 to the hand-run language-census recipe _(opened 2026-11-04)_
+- [.github#201](https://github.com/lentago/.github/issues/201) terraform: adding a repo from repos.json — default labels (422), no first commit without a template, labels on first apply _(opened 2026-10-03)_
+- [claytonia#237](https://github.com/lentago/claytonia/issues/237) Scheduled jobs: a per-job background-task ceiling; a run with no PR and no file is not a success _(opened 2026-11-13)_
+- [drosera#295](https://github.com/lentago/drosera/issues/295) Map-keyed dynamic rule blocks rewrite every later rule when a new key sorts mid-list _(opened 2026-10-30)_
+- [epigaea#621](https://github.com/lentago/epigaea/issues/621) gitops-sync: the pre-reload config check passes config Home Assistant refuses to load _(opened 2026-11-29)_
+- [epigaea#544](https://github.com/lentago/epigaea/issues/544) Sonos entity ids inverted: media_player.office is the Basement Arc, media_player.office_office is the Office Playbar _(opened 2026-10-31)_
+- [epigaea#542](https://github.com/lentago/epigaea/issues/542) Proxmox VE integration no longer creates button entities (113 restored orphans; #376 regressed) _(opened 2026-10-31)_
+- [kalmia#325](https://github.com/lentago/kalmia/issues/325) pve3: the NVMe stops answering writes for seconds during a Home Assistant write burst, and the whole host stalls _(opened 2026-11-17)_
+- [kalmia#198](https://github.com/lentago/kalmia/issues/198) pe-publish: close the job guard's cancellation window with a publish the runner can't trigger alone _(opened 2026-10-29)_
+- [osmunda#27](https://github.com/lentago/osmunda/issues/27) n8n: music-curator's workflows fail on every run — Redis and their env were left in CT 113 _(opened 2026-11-04)_
+- [shared-workflows#109](https://github.com/lentago/shared-workflows/issues/109) claude-review soft-fail notice drops the reported error text _(opened 2026-11-09)_
+- [shared-workflows#57](https://github.com/lentago/shared-workflows/issues/57) Rapid successive merges cancel site deploys, and `:latest`-pinned task defs make the survivor non-deterministic _(opened 2026-08-30)_
+- [solidago#276](https://github.com/lentago/solidago/issues/276) teardown: targets still use pre-#82 resource addresses and miss site_pondview _(opened 2026-11-05)_
+- [uvularia#151](https://github.com/lentago/uvularia/issues/151) core/evaluate: a record published after the evaluation time can satisfy an obligation _(opened 2026-11-29)_
+- [uvularia#150](https://github.com/lentago/uvularia/issues/150) Ask box answered during a live breach and did not surface the red obligation (receipt 2026-11-29) _(opened 2026-11-29)_
+
+**Feature** — 10
+
+- [claytonia#236](https://github.com/lentago/claytonia/issues/236) google-read: a daily check with a shipped log line; ADR-0010 operational note (published client, mint date) _(opened 2026-11-13)_
+- [claytonia#181](https://github.com/lentago/claytonia/issues/181) Pre-run failures (failed checkout, refused runtime) post nothing on the job's issue _(opened 2026-11-02)_
+- [claytonia#164](https://github.com/lentago/claytonia/issues/164) A failed cr-update is visible only in the worker's journal _(opened 2026-10-31)_
+- [drosera#338](https://github.com/lentago/drosera/issues/338) Two alerts the 2026-11-29 backup failure showed are missing: thin pool past its refusal threshold, and a failed vzdump job _(opened 2026-11-29)_
+- [drosera#329](https://github.com/lentago/drosera/issues/329) Alert when a worker's google-read check line is missing or non-zero for 24 hours _(opened 2026-11-13)_
+- [drosera#199](https://github.com/lentago/drosera/issues/199) Error-budget monthly section in the fleet report _(opened 2026-08-16)_
+- [epigaea#619](https://github.com/lentago/epigaea/issues/619) gitops-sync saved copies: notify, prune, and decide whether the context dump should capture UI-made scripts _(opened 2026-11-29)_
+- [kalmia#309](https://github.com/lentago/kalmia/issues/309) minecraft-lan (LXC 125): three Bedrock instances, one per world slot _(opened 2026-11-12)_
+- [shared-workflows#108](https://github.com/lentago/shared-workflows/issues/108) site-deploy: optional platforms input so a caller can build linux/arm64 (or multi-arch) images _(opened 2026-11-05)_
+- [site-icecreamtofightwith-com#223](https://github.com/lentago/site-icecreamtofightwith-com/issues/223) deploy: build the app image for ARM64 (multi-arch) so solidago can run it on Graviton Fargate _(opened 2026-11-05)_
 
 ---
 
@@ -1476,6 +1543,7 @@ The backlog the epics do not describe. Some of it is deliberately small and stan
 - **Epics:** `gh search issues --owner lentago --label epic` (open, plus closed within 90 days) ∪ every issue with sub-issues and no parent that is open or closed within those 90 days. A labelled open epic that sits under a parent renders there, not at top level; a closed one is taken at top level, since the closed listing carries no parent field this report reads.
 - **Work items:** an epic's sub-issues and its checklist items. Each sub-issue shows the date it was opened and, once closed, the date it closed. A checklist item is the body's own text, shortened to 140 characters, with nesting shown 2 levels below a top-level box; it carries no date, because GitHub records none for a checkbox.
 - **Sub-issues:** GitHub's native parent/child links, read through the REST `sub_issues` endpoint and followed 3 levels deep. They cross repos inside the org; one in a repo outside the public fleet is left out, so a count here can be lower than GitHub's own. Link one with `gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.
+- **Types:** each open issue's GitHub issue type, an org-level field with one value per issue. The fleet uses 4: Bug, Feature, Risk, Debt. An issue filed without one is untyped, shown as a dash, until someone triages it. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works.
 - **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: with an issue, or without one. Dependabot and the fleet's own bots are set aside.
 - **Limits:** a citation is a citation — an epic that mentions a PR as an example counts it as work. An issue cannot have two parents, so a piece of work that serves two programs sits under one; the other may still cite it.
 - **Regenerating:** `python3 metrics/generate-fleet-reports.py --out-dir . --epics-only` (needs `gh`, not `cloc`).
