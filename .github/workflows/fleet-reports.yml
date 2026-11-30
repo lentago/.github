@@ -117,6 +117,8 @@ jobs:
           gh pr create --base main --head "$BR" \
             --title "Weekly fleet reports refresh — $D" \
             --body "Automated weekly regeneration of \`fleet-reports/fleet-report.md\` (combined issue report + code census, from public GitHub metadata + \`cloc\`), \`fleet-reports/epics.md\` (tracking issues, sub-issue progress, and the merged PRs attributed to each) and \`fleet-reports/incidents.md\` (the incident register, from the report files under \`fleet-reports/incidents/\`). Produced by \`.github/workflows/fleet-reports.yml\`."
-          # Arm auto-merge; fall back to an immediate squash if auto-merge can't arm.
+          # Arm auto-merge on the commit this step just pushed, and no other
+          # (ADR-0014 point 5). If arming fails, the step fails: it never
+          # merges directly.
           gh pr merge "$BR" --auto --squash --delete-branch \
-            || gh pr merge "$BR" --squash --delete-branch
+            --match-head-commit "$(git rev-parse HEAD)"

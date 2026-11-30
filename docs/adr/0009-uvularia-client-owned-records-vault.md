@@ -1,6 +1,6 @@
 # ADR-0009: uvularia — a client-owned records vault with a grounded Ask box and a live compliance board, as three repos and three pipelines
 
-**Status:** Accepted (2026-10-03; amended 2026-10-04 — see [Amendment (2026-10-04)](#amendment-2026-10-04))
+**Status:** Accepted (2026-10-03; amended 2026-10-04 — see [Amendment (2026-10-04)](#amendment-2026-10-04); terminology note 2026-11-01: the Ask box is now called *source-linked*, not *grounded*. See [Terminology note (2026-11-01)](#terminology-note-2026-11-01))
 
 ## Context
 
@@ -200,3 +200,12 @@ publishes its own plain board page), a proper site, the Ask box with its AWS
 account, and the operator pane. The Kit tier is earned on the first rung, and
 the demonstration client shows all four. Decision 5's "Phase 0" is that first
 rung. Nothing in decisions 1, 3, 4 or 6 to 8 changes.
+
+## Terminology note (2026-11-01)
+
+Since 2026-11-01 uvularia's Ask box is called **source-linked**, not
+*grounded* ([lentago/uvularia#117](https://github.com/lentago/uvularia/issues/117),
+[lentago/uvularia#122](https://github.com/lentago/uvularia/pull/122)): every
+answer cites at least one real record, and the reader is asked to check those
+records. The decision above is unchanged. Its title and text keep the word
+that was in use when it was made; read "grounded" there as "source-linked".
