@@ -1,7 +1,7 @@
 # Lentago Labs Fleet Report
 
 > [!NOTE]
-> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public repo contents) and the public sites' availability probes — no personal, security, or on-prem-internal detail is included (on-prem: the machines in our own building). A prettier, editorialised copy renders on the on-prem LAN.
+> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public repo contents) and the public sites' availability probes — drawn only from public state, with issue and pull-request titles printed as written (a title may name a host or guest; on-prem: the machines in our own building). No personal data, credentials, or secrets. A prettier, editorialised copy renders on the on-prem LAN.
 
 **Generated:** 2026-11-30 03:43 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-10-31).
 
@@ -1109,7 +1109,7 @@ The fleet carries **62,438 lines of Markdown across 827 files**; only 4.2% is in
 
 ## Method
 
-- **Issues:** open issues via `gh search issues --owner lentago --state open`; activity from `gh search prs --owner lentago --merged` and closed issues filtered to the 30-day window. Public metadata only — no transcript harvest, ops items, or on-prem detail (those live in the LAN copy).
+- **Issues:** open issues via `gh search issues --owner lentago --state open`; activity from `gh search prs --owner lentago --merged` and closed issues filtered to the 30-day window. Public metadata only, titles as written — no transcript harvest or ops items (those live in the LAN copy).
 - **Error budgets:** drosera's SLO-board and burn-rule PromQL over `probe_success`, sent to the Grafana Cloud stack's Prometheus data source through Grafana's data-source proxy with a read-only Viewer token (`FLEET_REPORTS_GRAFANA_TOKEN`). Without the token the section says so and the rest of the report is unchanged.
 - **Census tool:** `cloc`, run per-repo as `cloc --by-file --vcs=git` so only git-tracked files count (build output, `node_modules`, `.terraform`, venvs never enter). Lines are cloc *code* lines.
 - **Scope:** the active repos owned by the `lentago` org, derived at runtime — personal repos and third-party clones are out of scope; archived repos are frozen and excluded.

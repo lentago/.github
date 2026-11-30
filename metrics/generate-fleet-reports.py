@@ -561,7 +561,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("> [!NOTE]")
     L.append("> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). "
              "Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public repo "
-             "contents) and the public sites' availability probes — no personal, security, or on-prem-internal detail is included (on-prem: the machines in our own building). A prettier, editorialised "
+             "contents) and the public sites' availability probes — drawn only from public state, with issue and pull-request titles printed as written (a title may name a host or guest; on-prem: the machines in our own building). No personal data, credentials, or secrets. A prettier, editorialised "
              "copy renders on the on-prem LAN.")
     L.append("")
     L.append(f"**Generated:** {ts} · Scope: the **{len(repos)} active** `lentago` repos "
@@ -594,7 +594,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("- **Issues:** open issues via `gh search issues --owner lentago --state open`; activity from "
              f"`gh search prs --owner lentago --merged` and closed issues filtered to the {ACTIVITY_WINDOW_DAYS}-day "
-             "window. Public metadata only — no transcript harvest, ops items, or on-prem detail (those live in "
+             "window. Public metadata only, titles as written — no transcript harvest or ops items (those live in "
              "the LAN copy).")
     L.append("- **Error budgets:** drosera's SLO-board and burn-rule PromQL over `probe_success`, sent to the "
              "Grafana Cloud stack's Prometheus data source through Grafana's data-source proxy with a read-only "

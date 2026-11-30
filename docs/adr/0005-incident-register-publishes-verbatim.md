@@ -8,8 +8,8 @@
 under `fleet-reports/incidents/`. Those write-ups carry **homelab-internal architecture
 detail** — container IDs, Proxmox / `pct` / `root@pam` / `vzdump` mechanics, hostnames.
 This repo is **public**. The obvious instinct is to sanitize before publishing, the way
-the weekly `fleet-report.md` is scoped to public metadata only ("no homelab-internal
-detail").
+the weekly `fleet-report.md` is scoped to public metadata only (issue and PR titles
+printed as written, so a title may name a host or guest).
 
 The question is whether the incident reports should follow the same sanitize-first rule
 or keep their detail.
@@ -19,7 +19,7 @@ or keep their detail.
 **Publish the incident reports verbatim.** Owner call (Chris, 2026-07-13): the
 homelab-internal specificity *is* the CTO-methodology value the register exists to
 demonstrate, and stripping it would gut the reports. The register and the weekly report
-partition by purpose — `fleet-report.md` is the sanitized public-metadata sibling;
+partition by purpose — `fleet-report.md` is the public-metadata sibling;
 `incidents.md` is the detailed one.
 
 The one **hard line**: never a credential, key, private IP-plus-purpose map, or secret.
