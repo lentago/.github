@@ -87,7 +87,7 @@ CI does: `python3 ci/validate.py`):
 | `census` | `metrics/generate-fleet-reports.py` imports; its data/code and markdown classifiers route known paths correctly |
 | `budget` | the fleet report's site error-budget section sends its pinned copy of drosera's SLO PromQL (CI does not read drosera, so upstream drift is not caught here), counts burn stretches right, and degrades to one "Unavailable" line, never an exception, on a missing token, a failed query or an unexpected response |
 | `sweeper` | `fleet-ops/dependabot-sweeper.py`'s gate (ADR-0016) still decides known cases right: majors, 0.x minors, missing metadata, foreign or unverified commits and the sweeper's own files are refused, and a green patch/minor group passes. A wrong pass here is a merge. Its audit recognises exactly the trailer the sweeper writes, not a quoted one, and flags a marked merge Dependabot didn't author. Its dry-run write probe never reads an unknown status, or an unrefused control, as permission |
-| `reports` | the weekly reports render issues and epics as documented, on fixed data: every open issue carries its opened date, each epic's work items (dated sub-issues, and in the epics report its checklist) sit in a collapsible list that is closed again, checklist text is made safe to print, the fleet report prints no checklist text, and a search that fills its cap stops the run instead of publishing a short listing |
+| `reports` | the weekly reports render issues and epics as documented, on fixed data: every open issue carries its type and opened date, an issue with no type is counted as untyped, each epic's work items (dated sub-issues, and in the epics report its checklist) sit in a collapsible list that is closed again, checklist text is made safe to print, the fleet report prints no checklist text, and a search that fills its cap stops the run instead of publishing a short listing |
 | `register` | `fleet-reports/incidents.md` is reproducible from `fleet-reports/incidents/` — it is generated, never hand-edited |
 
 **Relative markdown links are not checked here.** That check lived in `validate.py`
@@ -194,8 +194,9 @@ section. When refreshing, update **all three** together: the table, the
 **`fleet-reports/fleet-report.md`**, linked from the org profile's **Why you can trust it**
 section. It has three parts:
 
-- **Issues** — open issues by repo, each with the date it was opened, and a 30-day
-  merge/close activity snapshot. Every open epic is marked, and one that has sub-issues
+- **Issues** — open issues by repo, each with its issue type and the date it was
+  opened, and a 30-day merge/close activity snapshot. A dash in the Type column is an
+  issue nobody has triaged. Every open epic is marked, and one that has sub-issues
   lists them, dated, in a collapsible block under its repo's table. From public GitHub
   metadata only. The public, auto-generated sibling of the LAN-only
   editorial report (the older `fleet-reports/2026-07-01-*.md` archive is the
@@ -255,6 +256,21 @@ its cap does the same.
   `gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child's numeric id>`
   (`gh api repos/lentago/<repo>/issues/<n> --jq .id`). An issue has one parent;
   nesting is fine (an offering under the offerings epic, its rows under it).
+- **Every issue has a type; an epic is not required.** (2026-11-30, #390.) The org
+  has four issue types, one per issue: **Bug** (behaves differently from what was
+  intended), **Feature** (adds something that does not exist yet; spikes and new alerts
+  included), **Risk** (reduces an exposure: security, privacy, access scope, compliance,
+  data loss) and **Debt** (upkeep owed on something that works: stale docs, cleanup,
+  renames, tests, upgrades). When two fit, that order decides, except that an exposure
+  is a Risk even when the fix is small. An epic takes the kind of the outcome it
+  delivers. Set it at filing (`gh issue create --type Risk`) or later
+  (`gh issue edit <n> --type Debt`). The report splits the open issues into under an
+  epic, stand-alone with a type, and stand-alone untyped, and counts every untyped open
+  issue. Stand-alone work is expected: the number to hold at zero is the untyped count,
+  not the stand-alone share. The types are an org setting (Settings → Planning → Issue
+  types) that the Terraform provider cannot manage, so they are not enforced from
+  `terraform/`; GitHub's default `Task` type is turned off there. No per-repo
+  "maintenance" epic (declined 2026-10-30): an epic has a finish line.
 - **Coverage.** Every PR merged in the 30-day window is attributed to an epic when
   the epic's body or comments cite it, or when the PR references an issue in the
   epic's tree; otherwise it is loose (with an issue, or with none). The *trace to an
