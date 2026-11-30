@@ -264,9 +264,10 @@ def issue_section(open_issues, recent_closed, merged_prs, recent_open, epics=())
         L.append("_No open issues across the fleet._"); L.append("")
     elif epic_of:
         L.append(f"*Opened* is the day the issue was filed. The **{len(epic_of)}** rows marked **Epic** are "
-                 "tracking issues. Each epic's work items (its sub-issues, which can sit in other repos) are "
-                 "in a collapsible list under its repo's table, with the date each was opened and closed. The "
-                 "[epics report](epics.md) adds progress, checklists and the merged work.")
+                 "tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in "
+                 "a collapsible list under its repo's table, with the date each was opened and closed. An epic "
+                 "with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along "
+                 "with progress and the merged work.")
         L.append("")
     for repo in sorted(by_repo, key=lambda r:(-len(by_repo[r]), r)):
         items = sorted(by_repo[repo], key=lambda i:-i["number"])
