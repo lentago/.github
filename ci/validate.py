@@ -1070,6 +1070,35 @@ def check_report_rendering():
         fail("reports", "_render_tree no longer prints open items first with opened/closed dates — "
                         f"got {lines}")
 
+    # --- a sub-issue outside the public fleet never reaches a report, nor does its subtree
+    def child(repo, number, kids=0):
+        return {"repository_url": f"https://api.github.com/repos/lentago/{repo}", "number": number,
+                "title": f"{repo} {number}", "state": "open", "created_at": "2026-11-01T00:00:00Z",
+                "closed_at": None, "html_url": f"https://github.com/lentago/{repo}/issues/{number}",
+                "sub_issues_summary": {"total": kids}}
+    answers = {
+        "repos/lentago/kalmia/issues/2/sub_issues?per_page=100":
+            [child("kalmia", 30, kids=1), child("private-repo", 31, kids=1)],
+        "repos/lentago/kalmia/issues/30/sub_issues?per_page=100":
+            [child("drosera", 32), child("private-repo", 33)],
+    }
+    asked = []
+    real_api = gen.gh_api
+    gen.gh_api = lambda path: (asked.append(path), answers[path])[1]
+    try:
+        fetched = gen.fetch_tree("kalmia", 2, names)
+    except KeyError as exc:
+        fail("reports", f"fetch_tree followed a sub-issue outside the fleet into {exc}")
+        fetched = []
+    finally:
+        gen.gh_api = real_api
+    seen = [(n["repo"], n["number"]) for n in gen.flatten(fetched)]
+    if seen != [("kalmia", 30), ("drosera", 32)]:
+        fail("reports", "fetch_tree must keep fleet sub-issues and drop those in other repos — "
+                        f"got {seen}")
+    if fetched and fetched[0].get("created") != "2026-11-01":
+        fail("reports", f"fetch_tree must record each sub-issue's opened date — got {fetched[0]}")
+
     # --- fleet report: an Opened date per row, epics marked, one list per epic with sub-issues
     section = "\n".join(gen.issue_section(open_issues, [], [], [], epics))
     _details_balanced("fleet report", section)

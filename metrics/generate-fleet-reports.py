@@ -3,8 +3,8 @@
 
 Produces one file under the output tree:
   fleet-reports/fleet-report.md — a single combined report: open issues by repo, each
-                                  with its opened date, and each open epic's work items
-                                  in a collapsible list, + a 30-day activity snapshot,
+                                  with its opened date, each open epic's sub-issues
+                                  in a collapsible list, and a 30-day activity snapshot,
                                   followed by a code census
                                   in which CLAUDE.md-family instruction markdown is
                                   counted as natural-language code (docs / content /
@@ -864,16 +864,21 @@ def list_open_issues(repos):
             out.append(i)
     return out
 
-def fetch_tree(repo, number, depth=0):
+def fetch_tree(repo, number, names, depth=0):
+    """An issue's sub-issue tree, kept to the public fleet (`names`). A sub-issue can
+    sit in any repo of the org, and a local run's token may read private ones; these
+    reports are public, so a child outside the fleet is dropped, with its subtree."""
     kids = gh_api(f"repos/lentago/{repo}/issues/{number}/sub_issues?per_page=100")
     nodes = []
     for k in kids:
         kr = _repo_of(k["repository_url"])
+        if kr not in names:
+            continue
         node = {"repo": kr, "number": k["number"], "title": k["title"], "state": k["state"],
                 "url": k["html_url"], "created": (k.get("created_at") or "")[:10],
                 "closed_at": (k.get("closed_at") or "")[:10], "children": []}
         if (k.get("sub_issues_summary") or {}).get("total", 0) and depth < TREE_DEPTH:
-            node["children"] = fetch_tree(kr, k["number"], depth + 1)
+            node["children"] = fetch_tree(kr, k["number"], names, depth + 1)
         nodes.append(node)
     return nodes
 
@@ -918,12 +923,12 @@ def discover_epics(repos, open_issues, cutoff_closed):
     # under a parent would still surface at top level — acceptable for a hand-off view.
     return sorted(k for k in found if k not in has_parent)
 
-def build_epic(repo, number):
+def build_epic(repo, number, names):
     iss = gh_api(f"repos/lentago/{repo}/issues/{number}")
     body = iss.get("body") or ""
     comments = sh(["gh", "api", f"repos/lentago/{repo}/issues/{number}/comments",
                    "--paginate", "--jq", ".[].body"], check=False)
-    tree = fetch_tree(repo, number)
+    tree = fetch_tree(repo, number, names)
     kids = list(flatten(tree))
     items = checklist_items(body)
     done, total = sum(1 for _, d, _ in items if d), len(items)
@@ -1262,7 +1267,8 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              f"shortened to {ITEM_LIMIT} characters, with nesting shown {CHECK_DEPTH} levels below a top-level "
              "box; it carries no date, because GitHub records none for a checkbox.")
     L.append(f"- **Sub-issues:** GitHub's native parent/child links, read through the REST `sub_issues` endpoint "
-             f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org. Link one with "
+             f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org; one in a repo outside "
+             "the public fleet is left out, so a count here can be lower than GitHub's own. Link one with "
              "`gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.")
     L.append("- **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or "
              "when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: "
@@ -1283,7 +1289,7 @@ def gather_epics(cutoff, repos):
     names = {r["name"] for r in repos}
     open_issues = list_open_issues(repos)
     keys = discover_epics(repos, open_issues, cutoff_closed)
-    epics = [build_epic(r, n) for r, n in keys]
+    epics = [build_epic(r, n, names) for r, n in keys]
     prs = get_merged_prs(cutoff, names)
     return open_issues, epics, prs
 

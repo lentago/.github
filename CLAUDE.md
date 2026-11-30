@@ -194,9 +194,9 @@ section. When refreshing, update **all three** together: the table, the
 **`fleet-reports/fleet-report.md`**, linked from the org profile's **Why you can trust it**
 section. It has three parts:
 
-- **Issues** — open issues by repo, each with the date it was opened; every open epic
-  is marked and its work items (its sub-issues, dated) sit in a collapsible list under
-  its repo's table; + a 30-day merge/close activity snapshot. From public GitHub
+- **Issues** — open issues by repo, each with the date it was opened, and a 30-day
+  merge/close activity snapshot. Every open epic is marked, and one that has sub-issues
+  lists them, dated, in a collapsible block under its repo's table. From public GitHub
   metadata only. The public, auto-generated sibling of the LAN-only
   editorial report (the older `fleet-reports/2026-07-01-*.md` archive is the
   hand-written kind).
