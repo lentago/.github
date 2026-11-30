@@ -200,12 +200,41 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Measure the secret before blaming its permissions (ADR-0011 rule 2), as
+      # the Dependabot sweeper does: a truncated or padded paste reads as "Bad
+      # credentials" on the provider's first call. Only the length and shape are
+      # printed, never the value. Then two probes: the token authenticates, and
+      # it can read the org the provider is about to look up.
       - name: Verify FLEET_ADMIN_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.FLEET_ADMIN_TOKEN }}
         run: |
-          if [ -z "${GITHUB_TOKEN:-}" ]; then
+          if [ -z "${GH_TOKEN:-}" ]; then
             echo "::error::Set repository secret FLEET_ADMIN_TOKEN (see terraform/README.md § Auth). It was empty in this run."
             exit 1
           fi
+          shape="length ${#GH_TOKEN}"
+          case "$GH_TOKEN" in
+            ghp_*) shape="$shape, ghp_ prefix (classic)" ;;
+            github_pat_*) shape="$shape, github_pat_ prefix (fine-grained)" ;;
+            *) shape="$shape, no ghp_ or github_pat_ prefix" ;;
+          esac
+          case "$GH_TOKEN" in *[[:space:]]*) shape="$shape, contains whitespace" ;; esac
+          echo "FLEET_ADMIN_TOKEN: $shape (a classic token is 40 characters and starts ghp_)"
+          if ! login=$(gh api user --jq .login 2>/tmp/probe.err); then
+            err=$(tail -n 1 /tmp/probe.err)
+            case "$err" in
+              *"HTTP 401"*) echo "::error::FLEET_ADMIN_TOKEN is not accepted by GitHub ($shape): $err. Re-store the full value: gh secret set FLEET_ADMIN_TOKEN --repo lentago/.github" ;;
+              *) echo "::error::Could not check FLEET_ADMIN_TOKEN ($shape): $err. Not a 401, so the stored value may be fine; re-run before re-storing." ;;
+            esac
+            exit 1
+          fi
+          echo "authenticates as $login"
+          if ! gh api orgs/lentago --silent 2>/tmp/probe.err; then
+            echo "::error::FLEET_ADMIN_TOKEN authenticates as $login but cannot read the lentago org: $(tail -n 1 /tmp/probe.err). Check the token's scopes (repo, admin:org) and that $login is an org owner."
+            exit 1
+          fi
+          echo "reads the lentago org"
 
       - name: Configure AWS credentials (OIDC → S3 state)
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
@@ -287,12 +316,41 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Measure the secret before blaming its permissions (ADR-0011 rule 2), as
+      # the Dependabot sweeper does: a truncated or padded paste reads as "Bad
+      # credentials" on the provider's first call. Only the length and shape are
+      # printed, never the value. Then two probes: the token authenticates, and
+      # it can read the org the provider is about to look up.
       - name: Verify FLEET_ADMIN_TOKEN
+        env:
+          GH_TOKEN: ${{ secrets.FLEET_ADMIN_TOKEN }}
         run: |
-          if [ -z "${GITHUB_TOKEN:-}" ]; then
+          if [ -z "${GH_TOKEN:-}" ]; then
             echo "::error::Set repository secret FLEET_ADMIN_TOKEN (see terraform/README.md § Auth). It was empty in this run."
             exit 1
           fi
+          shape="length ${#GH_TOKEN}"
+          case "$GH_TOKEN" in
+            ghp_*) shape="$shape, ghp_ prefix (classic)" ;;
+            github_pat_*) shape="$shape, github_pat_ prefix (fine-grained)" ;;
+            *) shape="$shape, no ghp_ or github_pat_ prefix" ;;
+          esac
+          case "$GH_TOKEN" in *[[:space:]]*) shape="$shape, contains whitespace" ;; esac
+          echo "FLEET_ADMIN_TOKEN: $shape (a classic token is 40 characters and starts ghp_)"
+          if ! login=$(gh api user --jq .login 2>/tmp/probe.err); then
+            err=$(tail -n 1 /tmp/probe.err)
+            case "$err" in
+              *"HTTP 401"*) echo "::error::FLEET_ADMIN_TOKEN is not accepted by GitHub ($shape): $err. Re-store the full value: gh secret set FLEET_ADMIN_TOKEN --repo lentago/.github" ;;
+              *) echo "::error::Could not check FLEET_ADMIN_TOKEN ($shape): $err. Not a 401, so the stored value may be fine; re-run before re-storing." ;;
+            esac
+            exit 1
+          fi
+          echo "authenticates as $login"
+          if ! gh api orgs/lentago --silent 2>/tmp/probe.err; then
+            echo "::error::FLEET_ADMIN_TOKEN authenticates as $login but cannot read the lentago org: $(tail -n 1 /tmp/probe.err). Check the token's scopes (repo, admin:org) and that $login is an org owner."
+            exit 1
+          fi
+          echo "reads the lentago org"
 
       - name: Configure AWS credentials (OIDC → S3 state)
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
