@@ -56,7 +56,8 @@ jobs:
       # probes: `gh api user` proves the token authenticates, and a read of this
       # repo's pull requests proves it reaches the org (a fine-grained token
       # still pending org approval, or scoped elsewhere, fails there). Neither
-      # proves write access; a missing write permission shows at the first merge.
+      # proves write access. A dry run's write probe does that, repository by
+      # repository (see the Sweep step); in merge mode the first comment shows it.
       - name: Verify DEPENDABOT_MERGE_TOKEN
         env:
           GH_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN }}
@@ -84,9 +85,14 @@ jobs:
           fi
           echo "reads lentago/.github"
 
+      # SWEEPER_CONTROL_TOKEN is this job's own GITHUB_TOKEN, which the
+      # `permissions` block above limits to reading contents. A dry run's write
+      # probe sends it the same two requests as the PAT; it must be refused, which
+      # shows the probe still tells a permitted write from a refused one.
       - name: Sweep
         env:
           GH_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN }}
+          SWEEPER_CONTROL_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'dry-run' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 fleet-ops/dependabot-sweeper.py --mode "$MODE" --run-url "$RUN_URL"

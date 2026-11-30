@@ -30,6 +30,9 @@ org landing page. Those have real failure modes, and this asserts against them:
             passes a green patch/minor group. A wrong "pass" here is a merge. Its
             audit matches the trailer only where the sweeper writes it, never a
             quoted copy, and flags a marked merge that Dependabot didn't author.
+            Its dry-run write probe reads a refused request as permission and a
+            permission refusal as a failure, and never passes on a status it
+            does not know or on a control that was not refused.
   register  fleet-reports/incidents.md is reproducible from fleet-reports/incidents/.
             It is generated, not hand-authored; a hand-edit here is a change that the
             next weekly refresh silently reverts.
@@ -720,6 +723,7 @@ def check_sweeper_gate():
     if not entries or [e["dependency-name"] for e in entries] != ["actions/checkout", "lentago/sw/x.yml"]:
         fail("sweeper", f"parse_updated_dependencies() misread a two-entry block: {entries!r}")
     check_sweeper_audit(mod)
+    check_sweeper_probe(mod)
     for label, pr, commits, files, repo, passes in SWEEPER_CASES:
         try:
             problem = mod.pr_problem(pr, commits, files, repo)
@@ -730,6 +734,44 @@ def check_sweeper_gate():
             fail("sweeper", f"{label}: expected to pass, refused with {problem!r}")
         elif not passes and problem is None:
             fail("sweeper", f"{label}: expected a refusal, but it passed (that would be a merge)")
+
+
+def check_sweeper_probe(mod):
+    """The dry run's write probe (issue #376). A wrong "permitted" here tells the
+    operator a token works when its first merge run will fail."""
+    for kind in mod.PROBES:
+        for status, permitted in [(422, True), (409, True),          # refused on the request itself
+                                  (403, False), (404, False), (401, False),   # refused on permission
+                                  (200, False), (201, False),        # accepted: the probe is broken
+                                  (0, False), (500, False), (405, False)]:    # unknown: never a pass
+            problem = mod.probe_problem(kind, status)
+            if permitted and problem is not None:
+                fail("sweeper", f"probe_problem({kind!r}, {status}): expected permitted, got {problem!r}")
+            elif not permitted and problem is None:
+                fail("sweeper", f"probe_problem({kind!r}, {status}): expected a problem, but it passed")
+    refused = {"comment": 403, "contents": 403}
+    for label, control, fine in [("both refused", refused, True),
+                                 ("no control (a local run)", {}, True),
+                                 ("comment validated before permission", {**refused, "comment": 422}, False),
+                                 ("contents validated before permission", {**refused, "contents": 422}, False),
+                                 ("control got no status", {**refused, "contents": 0}, False)]:
+        problem = mod.control_problem(control)
+        if fine and problem is not None:
+            fail("sweeper", f"control_problem() on {label}: expected none, got {problem!r}")
+        elif not fine and problem is None:
+            fail("sweeper", f"control_problem() on {label}: expected a problem, but it passed")
+    sent = []
+    real = mod.http_status
+    mod.http_status = lambda method, path, payload, token=None: sent.append((method, path, payload)) or 422
+    try:
+        mod.probe_statuses("x", 7)
+    finally:
+        mod.http_status = real
+    want = [("POST", "repos/lentago/x/issues/7/comments", {"body": ""}),
+            ("POST", "repos/lentago/x/git/refs", {"ref": mod.PROBE_REF, "sha": "0" * 40})]
+    if sent != want:
+        fail("sweeper", f"probe_statuses() sent {sent!r}; the probe must send only an empty comment "
+                        f"and a branch at the null commit, which GitHub cannot perform")
 
 
 def check_sweeper_audit(mod):
