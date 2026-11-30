@@ -816,6 +816,25 @@ def check_sweeper_audit(mod):
         if got != want:
             fail("sweeper", f"audit_findings() on {label}: {got} findings, expected {want}")
 
+    # The fallback for a merge commit GitHub has not linked to its PR yet (#382).
+    for label, msg, want in [("squash subject", "chore(deps): Bump a (#116)", 116),
+                             ("subject with trailing space", "bump a (#7) ", 7),
+                             ("no number", "chore(deps): Bump a", None),
+                             ("number not at the end", "Revert (#116) for now", None),
+                             ("number only in the body", "bump a\n\nSee (#116)", None)]:
+        got = mod.subject_pr_number(msg)
+        if got != want:
+            fail("sweeper", f"subject_pr_number() on {label}: got {got!r}, expected {want!r}")
+    sha = "c" * 40
+    merged = {"number": 1, "merged_at": "2026-11-30T05:43:10Z", "merge_commit_sha": sha}
+    for label, pr, want in [("its own merge commit", merged, True),
+                            ("another PR's merge commit", {**merged, "merge_commit_sha": "d" * 40}, False),
+                            ("a PR that is not merged", {**merged, "merged_at": None}, False),
+                            ("no PR", None, False)]:
+        if mod.is_merge_commit_of(pr, sha) != want:
+            fail("sweeper", f"is_merge_commit_of() on {label}: expected {want}; a wrong True here lets a "
+                            f"trailer-marked commit borrow a Dependabot PR's number")
+
     me, since = "cpitzi", "2026-11-18T00:00:00Z"
     rebase = lambda b: b.strip() == "@dependabot rebase"                    # noqa: E731
     for label, comments, want in [
