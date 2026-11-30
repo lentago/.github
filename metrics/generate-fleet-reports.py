@@ -36,8 +36,9 @@ import argparse, html, json, math, os, re, subprocess, sys, tempfile, shutil
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 
-# Activity window for the merged-PRs / closed-issues snapshot. The search limits in
-# get_issue_data() are sized for this window — widen them if you widen it further.
+# Activity window for the merged-PRs / closed-issues snapshot. The searches in
+# get_issue_data() run to gh's 1,000-row maximum and stop the run if they fill it; a
+# busier fleet or a wider window than that needs the listing split, not a higher number.
 ACTIVITY_WINDOW_DAYS = 30
 
 # ---------------------------------------------------------------- helpers
@@ -231,10 +232,14 @@ def get_issue_data(cutoff_iso, fleet_names, open_issues):
     """The window's closed issues and merged PRs. Open issues are passed in: the
     per-repo listing (list_open_issues) that the epics report reads, so both reports
     count the same rows and each row carries its parent and sub-issue summary."""
+    # Both searches run to gh's maximum and stop the run if they fill it: a listing cut
+    # at its cap would publish a thinner month with no sign that rows were missing (#386).
     closed = gh_json(["search","issues","--owner","lentago","--state","closed","--closed",f">={cutoff_iso[:10]}",
-                      "--limit","500","--json","repository,number,title,closedAt"])
+                      "--limit",str(SEARCH_CAP),"--json","repository,number,title,closedAt"])
+    _check_cap(closed, SEARCH_CAP, "closed issues in the window")
     prs = gh_json(["search","prs","--owner","lentago","--merged","--merged-at",f">={cutoff_iso[:10]}",
-                   "--limit","500","--json","repository,number,title,closedAt"])
+                   "--limit",str(SEARCH_CAP),"--json","repository,number,title,closedAt"])
+    _check_cap(prs, SEARCH_CAP, "merged PRs in the window")
     # The org-wide search sees whatever the running token sees — CI's scoped PAT
     # can't read private repos, but a local regen with an account-wide token can,
     # and this report is public. Clamp to the public fleet.

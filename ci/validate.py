@@ -36,8 +36,9 @@ org landing page. Those have real failure modes, and this asserts against them:
   reports   the weekly reports render issues and epics as documented, on fixed data:
             every open issue carries its opened date, each epic's work items (dated
             sub-issues, and in the epics report its checklist) sit in a collapsible
-            list that is closed again, checklist text is made safe to print, and the
-            fleet report prints no checklist text.
+            list that is closed again, checklist text is made safe to print, the
+            fleet report prints no checklist text, and a search that fills its cap
+            stops the run instead of publishing a short listing.
   register  fleet-reports/incidents.md is reproducible from fleet-reports/incidents/.
             It is generated, not hand-authored; a hand-edit here is a change that the
             next weekly refresh silently reverts.
@@ -1144,6 +1145,34 @@ def check_report_rendering():
             fail("reports", f"epics report: {why} — missing {needle!r}")
     if "Too deep to show" in report:
         fail("reports", f"epics report printed a checklist item nested deeper than {gen.CHECK_DEPTH}")
+
+    # --- the window's searches run to gh's maximum and never publish a cut listing (#386)
+    def row(n):
+        return {"repository": {"name": "kalmia"}, "number": n, "title": "t",
+                "closedAt": "2026-11-15T00:00:00Z"}
+    calls = []
+    real_json = gen.gh_json
+    # Each search is filled on its own: one guard must not stand in for the other.
+    for full in (None, "issues", "prs"):
+        def fake(args, full=full):
+            calls.append(args)
+            return [row(n) for n in range(gen.SEARCH_CAP if args[1] == full else 3)]
+        gen.gh_json = fake
+        try:
+            _, closed, prs, _ = gen.get_issue_data("2026-10-31T00:00:00Z", {"kalmia"}, open_issues)
+            if full:
+                fail("reports", f"get_issue_data published a `gh search {full}` listing that filled its cap")
+            elif (len(closed), len(prs)) != (3, 3):
+                fail("reports", f"get_issue_data dropped rows under the cap — got {len(closed)}, {len(prs)}")
+        except RuntimeError as exc:
+            if not full:
+                fail("reports", f"get_issue_data stopped on a listing under its cap — {exc}")
+        finally:
+            gen.gh_json = real_json
+    short = sorted({args[1] for args in calls if args[args.index("--limit") + 1] != str(gen.SEARCH_CAP)})
+    if short:
+        fail("reports", "a window search asks for a different number of rows than the cap it is checked "
+                        f"against: gh search {', '.join(short)}")
 
 
 # ------------------------------------------------------------------ main
