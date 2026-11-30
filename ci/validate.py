@@ -816,6 +816,59 @@ def check_sweeper_audit(mod):
         if got != want:
             fail("sweeper", f"audit_findings() on {label}: {got} findings, expected {want}")
 
+    # The fallback for a merge commit GitHub has not linked to its PR yet (#382).
+    for label, msg, want in [("squash subject", "chore(deps): Bump a (#116)", 116),
+                             ("subject with trailing space", "bump a (#7) ", 7),
+                             ("no number", "chore(deps): Bump a", None),
+                             ("number not at the end", "Revert (#116) for now", None),
+                             ("number only in the body", "bump a\n\nSee (#116)", None)]:
+        got = mod.subject_pr_number(msg)
+        if got != want:
+            fail("sweeper", f"subject_pr_number() on {label}: got {got!r}, expected {want!r}")
+    sha = "c" * 40
+    merged = {"number": 1, "merged_at": "2026-11-30T05:43:10Z", "merge_commit_sha": sha}
+    for label, pr, want in [("its own merge commit", merged, True),
+                            ("another PR's merge commit", {**merged, "merge_commit_sha": "d" * 40}, False),
+                            ("a PR that is not merged", {**merged, "merged_at": None}, False),
+                            ("no PR", None, False)]:
+        if mod.is_merge_commit_of(pr, sha) != want:
+            fail("sweeper", f"is_merge_commit_of() on {label}: expected {want}; a wrong True here lets a "
+                            f"trailer-marked commit borrow a Dependabot PR's number")
+
+    # commit_pulls() is where the fallback is wired in (review of #383). `api` is
+    # replaced for these cases, so nothing here touches the network.
+    commit = {"sha": sha, "commit": {"message": "chore(deps): Bump a (#1)\n\nBumps a."}}
+    linked = {**merged, "user": {"login": "dependabot[bot]"}}
+
+    def fake_api(link, named):
+        def api(path, paginate=False):
+            if path.endswith(f"/commits/{sha}/pulls"):
+                return link
+            if path.endswith("/pulls/1"):
+                if named is None:
+                    raise mod.ApiError("gh: Not Found (HTTP 404)")
+                return named
+            raise AssertionError(f"commit_pulls() asked for {path}")
+        return api
+
+    real_api = mod.api
+    try:
+        for label, link, named, want in [
+                ("already linked", [linked], None, [1]),
+                ("not linked yet; the subject names its own PR", [], linked, [1]),
+                ("not linked; the subject names another PR's merge", [], {**linked, "merge_commit_sha": "d" * 40}, []),
+                ("not linked; the named PR is not merged", [], {**linked, "merged_at": None}, []),
+                ("not linked; the named PR does not exist", [], None, [])]:
+            mod.api = fake_api(link, named)
+            got = [p["number"] for p in mod.commit_pulls("x", commit)]
+            if got != want:
+                fail("sweeper", f"commit_pulls() when {label}: returned {got}, expected {want}")
+        mod.api = fake_api([], linked)
+        if mod.commit_pulls("x", {"sha": sha, "commit": {"message": "Bump a, no number"}}):
+            fail("sweeper", "commit_pulls() found a PR for an unlinked commit whose subject names none")
+    finally:
+        mod.api = real_api
+
     me, since = "cpitzi", "2026-11-18T00:00:00Z"
     rebase = lambda b: b.strip() == "@dependabot rebase"                    # noqa: E731
     for label, comments, want in [

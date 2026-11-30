@@ -164,6 +164,18 @@ def audit_findings(repo, marked):
     return bad
 
 
+def subject_pr_number(message):
+    """The pull request number GitHub appends to a squash commit's subject,
+    `... (#N)`, or None. Only the end of the first line counts."""
+    found = re.search(r"\(#(\d+)\)\s*$", message.split("\n", 1)[0])
+    return int(found.group(1)) if found else None
+
+
+def is_merge_commit_of(pr, sha):
+    """Is `sha` the commit that merging `pr` put on its base branch?"""
+    return bool(pr) and pr.get("merged_at") is not None and pr.get("merge_commit_sha") == sha
+
+
 def commented_since(comments, login, since, match):
     """Has `login` posted a comment matching `match` at or after `since`?"""
     return any(c["user"]["login"] == login and c["created_at"] >= since and match(c["body"])
@@ -350,11 +362,30 @@ def probe_repo(repo):
             problems, "comment" not in got)
 
 
+def commit_pulls(repo, commit):
+    """The pull requests a commit on main belongs to. GitHub links a merge
+    commit to its pull request a few seconds after the merge, so a commit this
+    very run made can come back with none (issue #382). Then fall back to the
+    pull request the squash subject names, and accept it only if that pull
+    request's merge commit is this commit. A marked commit that names no pull
+    request, or names someone else's, is still returned with none."""
+    pulls = api(f"repos/{OWNER}/{repo}/commits/{commit['sha']}/pulls")
+    if pulls:
+        return pulls
+    number = subject_pr_number(commit["commit"]["message"])
+    if number is None:
+        return []
+    try:
+        pr = api(f"repos/{OWNER}/{repo}/pulls/{number}")
+    except ApiError:
+        return []
+    return [pr] if is_merge_commit_of(pr, commit["sha"]) else []
+
+
 def audit(repo, since):
     """Trailer-marked merges on main whose PR Dependabot did not author."""
     commits = api(f"repos/{OWNER}/{repo}/commits?sha=main&since={since}&per_page=100", paginate=True)
-    marked = [(c, api(f"repos/{OWNER}/{repo}/commits/{c['sha']}/pulls"))
-              for c in commits if has_trailer(c["commit"]["message"])]
+    marked = [(c, commit_pulls(repo, c)) for c in commits if has_trailer(c["commit"]["message"])]
     return audit_findings(repo, marked)
 
 
