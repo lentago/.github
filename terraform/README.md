@@ -74,9 +74,8 @@ reason, and the provider could not read the allowance back either (#225). On
 
 - every `lentago` repository, with `repo` as full control rather than the four
   permissions listed before;
-- `cjpitzi`'s own repositories (publicly, three archived ones), which a token
-  from the operator's main account would have reached as well, along with his
-  personal private repositories.
+- `cjpitzi`'s own repositories. A token from the operator's main account would
+  have reached that account's personal private repositories instead.
 
 The token is a repository secret, so a workflow on any branch of this repository
 can read it. #352 closes the plan-on-PR path to it.

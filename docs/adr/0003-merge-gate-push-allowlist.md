@@ -162,19 +162,23 @@ recorded in the repo's own ADR, so this is where it goes.
     settings permissions the fine-grained token held;
   - the organisation's settings, through `admin:org`, which this tree still
     never writes (#176);
-  - `cjpitzi`'s own repositories (publicly, three archived ones).
+  - `cjpitzi`'s own repositories.
 
-  A token from the operator's main account would have reached his personal
-  private repositories as well. It is a repository secret, so a workflow on any
+  A token from the operator's main account would have reached the operator's
+  personal private repositories as well. It is a repository secret, so a workflow on any
   branch of this repository can read it; #352 closes the plan-on-PR path.
 
 **Owners and the gate.** `cjpitzi` was already an org owner, so this change adds
 no owner. This gate's classic protection leaves `enforce_admins` off, so any
 owner can pass the push allowlist without being named on it. The `main` ruleset
-still requires a pull request and green checks of everyone. The token adds no
-path to `main` that it lacked before, because it manages this gate. That every
-merge lands through `cpitzi` therefore rests on a convention, not on anything
-this tree enforces: no other owner merges, and this token is used only by the
+still requires a pull request and green checks of everyone. The classic token
+does add a path to `main` that the fine-grained one lacked. That token held no
+Contents permission, so it could not push a branch or merge anything. This one
+can do both as an owner: open a pull request and merge it once its checks are
+green, without being named on the allowlist, until `enforce_admins` is on
+(#359). It cannot push to `main` directly or skip the checks. That every merge
+lands through `cpitzi` therefore rests on a convention, not on anything this
+tree enforces: no other owner merges, and this token is used only by the
 `terraform` workflow. `cjpitzi`'s membership and role are live org settings that
 this tree doesn't manage (#176).
 
