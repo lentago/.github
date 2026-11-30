@@ -124,9 +124,19 @@ The hold has one known limit. It releases on the login that triggered the run,
 not on a reviewed diff. `cpitzi` is also the login local agent sessions push as,
 so a session's push plans with no hold and no person reading the diff first. And
 a push by a trusted login onto someone else's held branch releases the whole
-head, earlier commits included, so read the branch before pushing to it. The hold stops every other identity, above all the runner App, whose
-pull requests nobody has read. Telling a session from the operator needs more
-than a login (#384).
+head, earlier commits included, so read the branch before pushing to it. The hold stops every other identity,
+above all the runner App, whose pull requests nobody has read. Telling a
+session from the operator needs more than a login.
+
+**Decided 2026-11-30 (#384): accept the limit and leave it to session
+discipline,** as ADR-0014 does for the merge gate. The alternatives were a
+separate identity for sessions (every session's git and `gh` credentials change,
+and the merge gate's allowlist with them) and a human-only environment approval
+on `plan` (a second sign-in for every held plan). Neither is built. Anything a
+login can release through the API, a session holding that login's token can
+release, so the only identity a session cannot act as is a human-only account
+it holds no token for. Revisit if sessions gain their own identity for another
+reason; the hold and the gate could then name the operator alone.
 
 Operator applies remain possible for surgery (targeted applies, state moves) —
 but this repo is now an **enforced surface**: whatever is on `main` is the live
