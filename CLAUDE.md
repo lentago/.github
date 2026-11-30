@@ -256,21 +256,17 @@ its cap does the same.
   `gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child's numeric id>`
   (`gh api repos/lentago/<repo>/issues/<n> --jq .id`). An issue has one parent;
   nesting is fine (an offering under the offerings epic, its rows under it).
-- **Every issue has a type; an epic is not required.** (2026-11-30, #390.) The org
-  has four issue types, one per issue: **Bug** (behaves differently from what was
-  intended), **Feature** (adds something that does not exist yet; spikes and new alerts
-  included), **Risk** (reduces an exposure: security, privacy, access scope, compliance,
-  data loss) and **Debt** (upkeep owed on something that works: stale docs, cleanup,
-  renames, tests, upgrades). When two fit, that order decides, except that an exposure
-  is a Risk even when the fix is small. An epic takes the kind of the outcome it
-  delivers. Set it at filing (`gh issue create --type Risk`) or later
-  (`gh issue edit <n> --type Debt`). The report splits the open issues into under an
-  epic, stand-alone with a type, and stand-alone untyped, and counts every untyped open
-  issue. Stand-alone work is expected: the number to hold at zero is the untyped count,
-  not the stand-alone share. The types are an org setting (Settings → Planning → Issue
-  types) that the Terraform provider cannot manage, so they are not enforced from
-  `terraform/`; GitHub's default `Task` type is turned off there. No per-repo
-  "maintenance" epic (declined 2026-10-30): an epic has a finish line.
+- **Types, and what untyped means.** (2026-11-30, #390.) The reports read each open
+  issue's GitHub issue type. The rule that every issue gets one at filing, the four
+  kinds (Bug, Feature, Risk, Debt) and which wins when two fit are canonical in
+  [`shared-workflows/CLAUDE.md`](https://github.com/lentago/shared-workflows/blob/main/CLAUDE.md)
+  ("Issue types"); this repo does not restate them. The epics report splits the open
+  issues into under an epic, stand-alone with a type, and stand-alone untyped, and
+  counts every untyped open issue. Stand-alone work is expected, so the number to
+  hold at zero is the untyped count, not the stand-alone share. Issue types are an org
+  setting that the Terraform provider cannot manage: they are created by hand, not
+  from `terraform/`, and `gh api orgs/lentago/issue-types` shows which exist. A type
+  the generator's `ISSUE_TYPES` does not name still gets its own row.
 - **Coverage.** Every PR merged in the 30-day window is attributed to an epic when
   the epic's body or comments cite it, or when the PR references an issue in the
   epic's tree; otherwise it is loose (with an issue, or with none). The *trace to an

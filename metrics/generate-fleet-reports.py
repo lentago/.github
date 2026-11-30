@@ -286,10 +286,8 @@ def issue_section(open_issues, recent_closed, merged_prs, recent_open, epics=())
     else:
         L.append(type_line(open_issues))
         L.append("")
-        intro = ("*Type* is the kind of work: a **Bug** behaves differently from what was intended, a **Feature** "
-                 "adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep "
-                 "owed on something that works. A dash means the issue has no type yet, which is to say nobody "
-                 "has triaged it. *Opened* is the day the issue was filed.")
+        intro = (f"*Type* is the kind of work. {TYPE_GLOSS} A dash means the issue has no type yet, which is to "
+                 "say nobody has triaged it. *Opened* is the day the issue was filed.")
         if epic_of:
             intro += (f" The **{len(epic_of)}** rows marked **Epic** are "
                  "tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in "
@@ -653,9 +651,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("## Method")
     L.append("")
-    L.append("- **Types:** each open issue's GitHub issue type, an org-level field with one value per issue. "
-             f"The fleet uses {len(ISSUE_TYPES)}: {', '.join(ISSUE_TYPES)}. An issue filed without one shows a dash "
-             "until it is triaged.")
+    L.append(f"- **Types:** {TYPE_METHOD}")
     L.append("- **Issues:** open issues via `gh issue list` per repo, each with the date it was filed; an epic "
              "is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native "
              "sub-issue links (see the [epics report](epics.md)); activity from "
@@ -795,7 +791,15 @@ def build_incident_register(out_dir, ts):
 # accounts for is visible — and so is the complement: the work no epic describes.
 # Public metadata only, like fleet-report.md. Needs gh, not cloc (--epics-only).
 EPIC_LABEL = "epic"
-ISSUE_TYPES = ("Bug", "Feature", "Risk", "Debt")   # the org's issue types, in the order the fleet rule lists them
+# The fleet's issue types, in the order the fleet rule lists them. The rule itself, with the full
+# definitions and which type wins when two fit, is canonical in shared-workflows/CLAUDE.md
+# ("Issue types"); the two strings below are the reports' one-line reading aid, written once.
+ISSUE_TYPES = ("Bug", "Feature", "Risk", "Debt")
+TYPE_GLOSS = ("A **Bug** behaves differently from what was intended, a **Feature** adds something that does "
+              "not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works.")
+TYPE_METHOD = ("each open issue's GitHub issue type, an org-level field with one value per issue. The fleet "
+               f"uses {len(ISSUE_TYPES)}: {', '.join(ISSUE_TYPES)}. An issue filed without one is untyped, shown "
+               "as a dash, until someone triages it.")
 UNTYPED = "—"                  # shown where an issue has no type
 EPIC_CLOSED_WINDOW_DAYS = 90   # closed epics stay on the report this long
 TREE_DEPTH = 3                 # sub-issue nesting followed below an epic
@@ -1330,11 +1334,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org; one in a repo outside "
              "the public fleet is left out, so a count here can be lower than GitHub's own. Link one with "
              "`gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.")
-    L.append("- **Types:** each open issue's GitHub issue type, an org-level field with one value per issue. The "
-             f"fleet uses {len(ISSUE_TYPES)}: {', '.join(ISSUE_TYPES)}. A Bug behaves differently from what was "
-             "intended; a Feature adds something that does not exist yet; a Risk reduces an exposure; Debt is "
-             "upkeep owed on something that works. An epic takes the kind of the outcome it delivers. An issue "
-             "filed without a type is untyped until someone triages it.")
+    L.append(f"- **Types:** {TYPE_METHOD} {TYPE_GLOSS}")
     L.append("- **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or "
              "when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: "
              "with an issue, or without one. Dependabot and the fleet's own bots are set aside.")
