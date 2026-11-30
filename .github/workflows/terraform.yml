@@ -135,6 +135,9 @@ jobs:
     permissions: {}
     env:
       # Space-separated logins whose runs may plan with the admin token.
+      # Known limit: local agent sessions also push as cpitzi, so this holds
+      # every other identity (the runner App above all) and not a session's own
+      # push. See terraform/README.md, Phases, and issue #384.
       TRUSTED_ACTORS: cpitzi
       TRIGGERING_ACTOR: ${{ github.triggering_actor }}
     steps:

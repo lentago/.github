@@ -89,10 +89,18 @@ the `plan-trust` job (#352). A PR run triggered by anyone but a trusted login
 (`TRUSTED_ACTORS`, today `cpitzi`) is **held**: `plan-trust` fails, `plan`
 skips, and `gate` stays red. To release it, read the diff (provider blocks and
 `base_url`, `required_providers`, the lock file, module sources, the backend,
-any data source), then **Re-run failed jobs** signed in as a trusted login. No
-job that runs an untrusted PR's content holds a secret or can mint the state
-role's OIDC token: permissions are read-only by default and widened per job,
-only for `plan` and `apply`.
+any data source), then **Re-run failed jobs** signed in as a trusted login. A
+re-run plans the commit of the run you re-run, not the branch's latest head, so
+read the diff at the commit that run names; a later push starts its own run,
+held again. No job that runs an untrusted PR's content holds a secret or can
+mint the state role's OIDC token: permissions are read-only by default and
+widened per job, only for `plan` and `apply`.
+
+The hold has one known limit. `cpitzi` is also the login local agent sessions
+push as, so a session's push plans with no hold and no person reading the diff
+first. The hold stops every other identity, above all the runner App, whose
+pull requests nobody has read. Telling a session from the operator needs more
+than a login (#384).
 
 Operator applies remain possible for surgery (targeted applies, state moves) —
 but this repo is now an **enforced surface**: whatever is on `main` is the live
