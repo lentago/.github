@@ -178,7 +178,9 @@ does add a path to `main` that the fine-grained one lacked. That token held no
 Contents permission, so it could not push a branch or merge anything. This one
 can do both as an owner: open a pull request and merge it once its checks are
 green, without being named on the allowlist, until `enforce_admins` is on
-(#359). It cannot push to `main` directly or skip the checks. That every merge
+(#359). It cannot push to `main` directly or skip the checks. That path is an
+accepted cost of option B until #359 lands; #359 is applied through this same
+Terraform, so it cannot come first. That every merge
 lands through `cpitzi` therefore rests on a convention, not on anything this
 tree enforces: no other owner merges, and this token is used only by the
 `terraform` workflow. `cjpitzi`'s membership and role are live org settings that
