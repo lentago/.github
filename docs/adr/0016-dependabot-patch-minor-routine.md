@@ -228,3 +228,20 @@ over a dedicated GitHub App (see Alternatives).
   - the token is ever found used outside the sweeper;
   - the sweeper ever lists a major as eligible. That would be a defect in the
     gate, and the sweeper stops until it is fixed.
+
+## Amendment (2026-11-30)
+
+**The token carries Workflows write from the start.** Decision 3 said Workflows
+write "is added only if the first such merge is refused without it". The
+operator added it on 2026-11-30, before any merge by the sweeper: "I added
+workflow perms to the token. I already know the answer." The token's repository
+permissions are therefore three: Contents, Pull requests and Workflows, each
+read and write, plus Metadata read. Under Consequences, "two permissions (three
+if Workflows proves needed)" now reads "three permissions". Nothing else in
+Decision 3 changes: the resource owner, the repository list and the expiry are
+as written.
+
+The same day the sweeper's dry run gained a write probe
+([#376](https://github.com/lentago/.github/issues/376)), which found that the
+stored token reached one repository of 25, and the hourly schedule in merge mode
+was turned on once the probe passed in all of them.
