@@ -24,6 +24,11 @@ Every run also audits the last 30 days: a commit on a repo's main that carries
 the trailer must belong to a PR authored by dependabot[bot]. A mismatch, or a
 repo the token cannot read, fails the run.
 
+A dry run also probes write access in every repo, with two requests GitHub
+refuses without changing anything (see "write probe" below). A repo where the
+token cannot comment or merge fails the dry run, so a stored or edited token
+can be checked without waiting for an eligible PR.
+
 Usage: dependabot-sweeper.py --mode dry-run|merge [--run-url URL]
 Requires: gh (authenticated through GH_TOKEN), Python 3 stdlib only.
 """
@@ -159,6 +164,18 @@ def audit_findings(repo, marked):
     return bad
 
 
+def subject_pr_number(message):
+    """The pull request number GitHub appends to a squash commit's subject,
+    `... (#N)`, or None. Only the end of the first line counts."""
+    found = re.search(r"\(#(\d+)\)\s*$", message.split("\n", 1)[0])
+    return int(found.group(1)) if found else None
+
+
+def is_merge_commit_of(pr, sha):
+    """Is `sha` the commit that merging `pr` put on its base branch?"""
+    return bool(pr) and pr.get("merged_at") is not None and pr.get("merge_commit_sha") == sha
+
+
 def commented_since(comments, login, since, match):
     """Has `login` posted a comment matching `match` at or after `since`?"""
     return any(c["user"]["login"] == login and c["created_at"] >= since and match(c["body"])
@@ -178,6 +195,61 @@ def merge_comment(head, run_url):
     return (f"Merging under [ADR-0016](https://github.com/{OWNER}/.github/blob/main/docs/adr/"
             f"0016-dependabot-patch-minor-routine.md), the Dependabot patch and minor routine. "
             f"Evaluated head `{head}`. Run: {run_url}")
+
+
+# ------------------------------------------------------------------ write probe
+# The probe sends two writes that GitHub cannot perform: a comment with an empty
+# body (the sweeper's comments need Pull requests write), and a branch created
+# at a commit that does not exist (its merges need Contents write). A token that
+# may write passes the permission check and is refused on the request itself
+# (422; 409 in an empty repository). A token that may not is refused at the
+# permission check (403, or 404 where it cannot see the repo). The control is
+# the same pair of requests from a token known to have no write access: if
+# GitHub ever validates before it checks permission, the control stops being
+# refused and the probe says it cannot tell, instead of passing.
+# Two limits. The control is an Actions installation token, not a read-only
+# fine-grained PAT, so it shows the order of GitHub's checks for that kind of
+# token only; a PAT's own refusal was last seen on 2026-11-29 (issue #346), on
+# a real comment, not on this probe. And the probe cannot see Workflows write,
+# which only a real merge of a workflow change shows (ADR-0016 Decision 3).
+PROBE_PERMITTED = {409, 422}
+PROBE_REFUSED = {401, 403, 404}
+RATE_LIMITED = 429          # also what http_status() reports for a rate-limit 403
+PROBE_REF = "refs/heads/dependabot-sweeper-write-probe"
+PROBES = {
+    "comment": ("comment on pull requests", "Pull requests"),
+    "contents": ("merge pull requests", "Contents"),
+}
+
+
+def control_problem(control):
+    """`control` is {kind: status} from a token with no write access. Each must
+    have been refused, or the probe cannot tell a permitted write from a refused
+    one. Returns None when the control behaved, else the reason."""
+    for kind, status in sorted(control.items()):
+        if status not in PROBE_REFUSED:
+            return (f"the control token, which has no write access, got HTTP {status} for the {kind} "
+                    f"probe and should have been refused, so the probe cannot tell a permitted "
+                    f"write from a refused one")
+    return None
+
+
+def probe_problem(kind, status):
+    """`status` is what the token got for one probe. Returns None when the write
+    is permitted, else the reason."""
+    action, permission = PROBES[kind]
+    if status in PROBE_PERMITTED:
+        return None
+    if status in PROBE_REFUSED:
+        return (f"the token cannot {action} (HTTP {status}). Check that this repository is on the "
+                f"token's list and that it has {permission} read and write (ADR-0016 Decision 3)")
+    if 200 <= status < 300:
+        return (f"the {kind} probe was accepted (HTTP {status}); it is built to be refused, so check "
+                f"the repository for an empty comment or the branch {PROBE_REF} and fix the probe")
+    if status == RATE_LIMITED:
+        return f"cannot tell whether the token may {action}: GitHub rate-limited the probe; run it again later"
+    got = f"HTTP {status}" if status else "no HTTP status"
+    return f"cannot tell whether the token may {action}: the probe got {got}"
 
 
 # ------------------------------------------------------------------ GitHub I/O
@@ -223,11 +295,97 @@ def pr_comments(repo, number):
     return api(f"repos/{OWNER}/{repo}/issues/{number}/comments?per_page=100", paginate=True)
 
 
+def http_status(method, path, payload, token=None):
+    """The HTTP status of one API request; 0 when gh reported none. `token`
+    replaces GH_TOKEN for this request only. GitHub answers a rate limit with
+    403 as well as 429; both come back as 429, so a rate limit is never read as
+    a missing permission."""
+    env = dict(os.environ)
+    if token:
+        env["GH_TOKEN"] = token
+    out = subprocess.run(["gh", "api", "-X", method, "-H", "Accept: application/vnd.github+json",
+                          path, "--input", "-"],
+                         capture_output=True, text=True, input=json.dumps(payload), env=env)
+    if out.returncode == 0:
+        return 200
+    found = re.search(r"\(HTTP (\d{3})\)", out.stderr)
+    status = int(found.group(1)) if found else 0
+    if status == 403 and "rate limit" in (out.stderr + out.stdout).lower():
+        return RATE_LIMITED
+    return status
+
+
+def any_pr(repo):
+    """The number of the repo's newest pull request, or None when it has none.
+    The comment probe needs somewhere to aim; nothing is posted there."""
+    prs = api(f"repos/{OWNER}/{repo}/pulls?state=all&per_page=1")
+    return prs[0]["number"] if prs else None
+
+
+def probe_statuses(repo, number, token=None):
+    """Send the probes. Neither changes anything: an empty comment is invalid,
+    and no branch can be created at a commit that does not exist. The comment
+    probe needs a pull request to aim at; with `number` None only the contents
+    probe is sent."""
+    got = {}
+    if number is not None:
+        got["comment"] = http_status("POST", f"repos/{OWNER}/{repo}/issues/{number}/comments",
+                                     {"body": ""}, token)
+    got["contents"] = http_status("POST", f"repos/{OWNER}/{repo}/git/refs",
+                                  {"ref": PROBE_REF, "sha": "0" * 40}, token)
+    return got
+
+
+def probe_control():
+    """What a token with no write access gets for the probes: {} when no control
+    token was given (a local run). SWEEPER_CONTROL_TOKEN is the job's own
+    read-only GITHUB_TOKEN, which reaches only the repository the workflow runs in."""
+    token = os.environ.get("SWEEPER_CONTROL_TOKEN")
+    if not token:
+        return {}
+    home = os.environ.get("GITHUB_REPOSITORY", "")
+    if not home.startswith(f"{OWNER}/"):
+        raise ApiError(f"SWEEPER_CONTROL_TOKEN is set but GITHUB_REPOSITORY is {home or 'empty'}, "
+                       f"so there is no repository to run the control in")
+    repo = home.split("/", 1)[1]
+    return probe_statuses(repo, any_pr(repo), token)
+
+
+def probe_repo(repo):
+    """One line for the log, the problems found (empty when the writes probed
+    are permitted), and whether the comment probe could not be sent."""
+    got = probe_statuses(repo, any_pr(repo))
+    problems = [p for p in (probe_problem(kind, got[kind]) for kind in PROBES if kind in got) if p]
+    parts = ", ".join(f"{kind} HTTP {got[kind]}" if kind in got else f"{kind} not probed (no pull request yet)"
+                      for kind in PROBES)
+    return (f"{repo}: write probe: {parts}: {'refused' if problems else 'permitted'}",
+            problems, "comment" not in got)
+
+
+def commit_pulls(repo, commit):
+    """The pull requests a commit on main belongs to. GitHub links a merge
+    commit to its pull request a few seconds after the merge, so a commit this
+    very run made can come back with none (issue #382). Then fall back to the
+    pull request the squash subject names, and accept it only if that pull
+    request's merge commit is this commit. A marked commit that names no pull
+    request, or names someone else's, is still returned with none."""
+    pulls = api(f"repos/{OWNER}/{repo}/commits/{commit['sha']}/pulls")
+    if pulls:
+        return pulls
+    number = subject_pr_number(commit["commit"]["message"])
+    if number is None:
+        return []
+    try:
+        pr = api(f"repos/{OWNER}/{repo}/pulls/{number}")
+    except ApiError:
+        return []
+    return [pr] if is_merge_commit_of(pr, commit["sha"]) else []
+
+
 def audit(repo, since):
     """Trailer-marked merges on main whose PR Dependabot did not author."""
     commits = api(f"repos/{OWNER}/{repo}/commits?sha=main&since={since}&per_page=100", paginate=True)
-    marked = [(c, api(f"repos/{OWNER}/{repo}/commits/{c['sha']}/pulls"))
-              for c in commits if has_trailer(c["commit"]["message"])]
+    marked = [(c, commit_pulls(repo, c)) for c in commits if has_trailer(c["commit"]["message"])]
     return audit_findings(repo, marked)
 
 
@@ -302,9 +460,37 @@ def main():
         rows.append((repo, n, action, reason))
         print(f"{repo}#{n}: {action}: {reason}")
 
+    # A dry run probes write access; merge mode does not, because its real
+    # comments and merges are the test.
+    probing, probed = args.mode == "dry-run", []
+    if probing:
+        try:
+            control = probe_control()
+        except ApiError as exc:
+            control = None
+            errors.append(f"write probe: control: {exc}")
+        if control:
+            print("write probe: control (no write access): "
+                  + ", ".join(f"{kind} HTTP {status}" for kind, status in sorted(control.items())))
+            bad = control_problem(control)
+            if bad:
+                errors.append(f"write probe: {bad}")
+                probing = False
+            elif set(control) != set(PROBES):
+                # In Actions the control must cover every probe, or a probe runs unchecked.
+                errors.append("write probe: the control covered " + ", ".join(sorted(control))
+                              + " only; the control repository has no pull request to aim the comment probe at")
+        elif control is not None:
+            print("write probe: no control (SWEEPER_CONTROL_TOKEN not set; a local run)")
+
     since = (datetime.now(timezone.utc) - timedelta(days=AUDIT_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for repo in repos:
         try:
+            if probing:
+                line, problems, partial = probe_repo(repo)
+                print(line)
+                probed.append((repo, not problems, partial))
+                errors.extend(f"{repo}: write probe: {p}" for p in problems)
             sweep_repo(repo, args.mode, args.run_url, log)
             for bad in audit(repo, since):
                 errors.append(f"audit: trailer-marked merge not authored by Dependabot: {bad}")
@@ -325,6 +511,13 @@ def main():
                     fh.write(f"| [{repo}#{n}](https://github.com/{OWNER}/{repo}/pull/{n}) | {action} | {reason} |\n")
             else:
                 fh.write("No open Dependabot PRs.\n")
+            if probed:
+                ok = sum(1 for _, fine, partial in probed if fine and not partial)
+                fh.write(f"\nWrite probe: the token may comment and merge in {ok} of {len(probed)} repositories.\n")
+                half = [repo for repo, fine, partial in probed if fine and partial]
+                if half:
+                    fh.write(f"Contents write only was probed in {', '.join(half)}: no pull request there "
+                             f"yet to aim the comment probe at.\n")
             for e in errors:
                 fh.write(f"\n**Error:** {e}\n")
     for e in errors:

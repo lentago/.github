@@ -30,6 +30,9 @@ org landing page. Those have real failure modes, and this asserts against them:
             passes a green patch/minor group. A wrong "pass" here is a merge. Its
             audit matches the trailer only where the sweeper writes it, never a
             quoted copy, and flags a marked merge that Dependabot didn't author.
+            Its dry-run write probe reads a refused request as permission and a
+            permission refusal as a failure, and never passes on a status it
+            does not know or on a control that was not refused.
   register  fleet-reports/incidents.md is reproducible from fleet-reports/incidents/.
             It is generated, not hand-authored; a hand-edit here is a change that the
             next weekly refresh silently reverts.
@@ -720,6 +723,7 @@ def check_sweeper_gate():
     if not entries or [e["dependency-name"] for e in entries] != ["actions/checkout", "lentago/sw/x.yml"]:
         fail("sweeper", f"parse_updated_dependencies() misread a two-entry block: {entries!r}")
     check_sweeper_audit(mod)
+    check_sweeper_probe(mod)
     for label, pr, commits, files, repo, passes in SWEEPER_CASES:
         try:
             problem = mod.pr_problem(pr, commits, files, repo)
@@ -730,6 +734,58 @@ def check_sweeper_gate():
             fail("sweeper", f"{label}: expected to pass, refused with {problem!r}")
         elif not passes and problem is None:
             fail("sweeper", f"{label}: expected a refusal, but it passed (that would be a merge)")
+
+
+def check_sweeper_probe(mod):
+    """The dry run's write probe (issue #376). A wrong "permitted" here tells the
+    operator a token works when its first merge run will fail."""
+    for kind in mod.PROBES:
+        for status, permitted in [(422, True), (409, True),          # refused on the request itself
+                                  (403, False), (404, False), (401, False),   # refused on permission
+                                  (200, False), (201, False),        # accepted: the probe is broken
+                                  (0, False), (500, False), (405, False),     # unknown: never a pass
+                                  (429, False)]:                     # rate-limited: never a pass
+            problem = mod.probe_problem(kind, status)
+            if permitted and problem is not None:
+                fail("sweeper", f"probe_problem({kind!r}, {status}): expected permitted, got {problem!r}")
+            elif not permitted and problem is None:
+                fail("sweeper", f"probe_problem({kind!r}, {status}): expected a problem, but it passed")
+        limited = mod.probe_problem(kind, mod.RATE_LIMITED) or ""
+        if "read and write" in limited:
+            fail("sweeper", f"probe_problem({kind!r}) blames a permission for a rate limit: {limited!r}")
+    refused = {"comment": 403, "contents": 403}
+    for label, control, fine in [("both refused", refused, True),
+                                 ("no control (a local run)", {}, True),
+                                 ("comment validated before permission", {**refused, "comment": 422}, False),
+                                 ("contents validated before permission", {**refused, "contents": 422}, False),
+                                 ("control got no status", {**refused, "contents": 0}, False)]:
+        problem = mod.control_problem(control)
+        if fine and problem is not None:
+            fail("sweeper", f"control_problem() on {label}: expected none, got {problem!r}")
+        elif not fine and problem is None:
+            fail("sweeper", f"control_problem() on {label}: expected a problem, but it passed")
+    sent = []
+    real = mod.http_status
+    mod.http_status = lambda method, path, payload, token=None: sent.append((method, path, payload)) or 422
+    try:
+        mod.probe_statuses("x", 7)
+    finally:
+        mod.http_status = real
+    want = [("POST", "repos/lentago/x/issues/7/comments", {"body": ""}),
+            ("POST", "repos/lentago/x/git/refs", {"ref": mod.PROBE_REF, "sha": "0" * 40})]
+    if sent != want:
+        fail("sweeper", f"probe_statuses() sent {sent!r}; the probe must send only an empty comment "
+                        f"and a branch at the null commit, which GitHub cannot perform")
+    # A repo with no pull request still gets the contents probe (review of #377).
+    sent.clear()
+    mod.http_status = lambda method, path, payload, token=None: sent.append((method, path, payload)) or 422
+    try:
+        got = mod.probe_statuses("x", None)
+    finally:
+        mod.http_status = real
+    if sent != want[1:] or set(got) != {"contents"}:
+        fail("sweeper", f"probe_statuses() with no pull request sent {sent!r} and returned {got!r}; "
+                        f"it must send the contents probe alone")
 
 
 def check_sweeper_audit(mod):
@@ -759,6 +815,59 @@ def check_sweeper_audit(mod):
         got = len(mod.audit_findings("x", marked))
         if got != want:
             fail("sweeper", f"audit_findings() on {label}: {got} findings, expected {want}")
+
+    # The fallback for a merge commit GitHub has not linked to its PR yet (#382).
+    for label, msg, want in [("squash subject", "chore(deps): Bump a (#116)", 116),
+                             ("subject with trailing space", "bump a (#7) ", 7),
+                             ("no number", "chore(deps): Bump a", None),
+                             ("number not at the end", "Revert (#116) for now", None),
+                             ("number only in the body", "bump a\n\nSee (#116)", None)]:
+        got = mod.subject_pr_number(msg)
+        if got != want:
+            fail("sweeper", f"subject_pr_number() on {label}: got {got!r}, expected {want!r}")
+    sha = "c" * 40
+    merged = {"number": 1, "merged_at": "2026-11-30T05:43:10Z", "merge_commit_sha": sha}
+    for label, pr, want in [("its own merge commit", merged, True),
+                            ("another PR's merge commit", {**merged, "merge_commit_sha": "d" * 40}, False),
+                            ("a PR that is not merged", {**merged, "merged_at": None}, False),
+                            ("no PR", None, False)]:
+        if mod.is_merge_commit_of(pr, sha) != want:
+            fail("sweeper", f"is_merge_commit_of() on {label}: expected {want}; a wrong True here lets a "
+                            f"trailer-marked commit borrow a Dependabot PR's number")
+
+    # commit_pulls() is where the fallback is wired in (review of #383). `api` is
+    # replaced for these cases, so nothing here touches the network.
+    commit = {"sha": sha, "commit": {"message": "chore(deps): Bump a (#1)\n\nBumps a."}}
+    linked = {**merged, "user": {"login": "dependabot[bot]"}}
+
+    def fake_api(link, named):
+        def api(path, paginate=False):
+            if path.endswith(f"/commits/{sha}/pulls"):
+                return link
+            if path.endswith("/pulls/1"):
+                if named is None:
+                    raise mod.ApiError("gh: Not Found (HTTP 404)")
+                return named
+            raise AssertionError(f"commit_pulls() asked for {path}")
+        return api
+
+    real_api = mod.api
+    try:
+        for label, link, named, want in [
+                ("already linked", [linked], None, [1]),
+                ("not linked yet; the subject names its own PR", [], linked, [1]),
+                ("not linked; the subject names another PR's merge", [], {**linked, "merge_commit_sha": "d" * 40}, []),
+                ("not linked; the named PR is not merged", [], {**linked, "merged_at": None}, []),
+                ("not linked; the named PR does not exist", [], None, [])]:
+            mod.api = fake_api(link, named)
+            got = [p["number"] for p in mod.commit_pulls("x", commit)]
+            if got != want:
+                fail("sweeper", f"commit_pulls() when {label}: returned {got}, expected {want}")
+        mod.api = fake_api([], linked)
+        if mod.commit_pulls("x", {"sha": sha, "commit": {"message": "Bump a, no number"}}):
+            fail("sweeper", "commit_pulls() found a PR for an unlinked commit whose subject names none")
+    finally:
+        mod.api = real_api
 
     me, since = "cpitzi", "2026-11-18T00:00:00Z"
     rebase = lambda b: b.strip() == "@dependabot rebase"                    # noqa: E731
