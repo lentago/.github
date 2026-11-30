@@ -228,3 +228,38 @@ over a dedicated GitHub App (see Alternatives).
   - the token is ever found used outside the sweeper;
   - the sweeper ever lists a major as eligible. That would be a defect in the
     gate, and the sweeper stops until it is fixed.
+
+## Amendment (2026-11-30)
+
+**The token carries Workflows write from the start.** Decision 3 said Workflows
+write "is added only if the first such merge is refused without it". The
+operator added it on 2026-11-30, before any merge by the sweeper: "I added
+workflow perms to the token. I already know the answer." The token's repository
+permissions are therefore three: Contents, Pull requests and Workflows, each
+read and write, plus Metadata read. The Consequences line "two permissions
+(three if Workflows proves needed)" is left as written and is to be read as
+"three permissions", the way ADR-0014's amendment restates its Decision 2.
+Nothing else in Decision 3 changes: the resource owner, the repository list and
+the expiry are as written.
+
+**What this adds to a leaked token.** Consequences says a holder could open a
+pull request, or push to an existing one, and merge it once its required checks
+were green. With Workflows write, that pull request can now change files under
+`.github/workflows/`, which is where a repository's Actions secrets and cloud
+roles are used. The limits listed there are unchanged: the token lives in one
+main-only environment, expires within a year, ends when revoked, and still
+cannot push to `main` directly or bypass the required checks.
+
+**What it does not change.** The gate admits what it admitted before. Most of
+what the sweeper merges is `actions-routine` updates, and each of those edits a
+workflow file. Merging them unread is the trade recorded under Consequences,
+"What the rule trusts", which the maintainer accepted on 2026-11-17. Workflows
+write decides whether those merges go through, not which ones the gate allows.
+A wait between a release and its pull request (Dependabot's cooldown) would
+narrow that trade and is raised separately
+([#380](https://github.com/lentago/.github/issues/380)).
+
+The same day the sweeper's dry run gained a write probe
+([#376](https://github.com/lentago/.github/issues/376)), which found that the
+stored token reached one repository of 25, and the hourly schedule in merge mode
+was turned on once the probe passed in all of them.
