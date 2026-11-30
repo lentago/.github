@@ -34,7 +34,8 @@ org landing page. Those have real failure modes, and this asserts against them:
             permission refusal as a failure, and never passes on a status it
             does not know or on a control that was not refused.
   reports   the weekly reports render issues and epics as documented, on fixed data:
-            every open issue carries its opened date, each epic's work items (dated
+            every open issue carries its type and opened date, an issue with no
+            type is counted as untyped, each epic's work items (dated
             sub-issues, and in the epics report its checklist) sit in a collapsible
             list that is closed again, checklist text is made safe to print, the
             fleet report prints no checklist text, and a search that fills its cap
@@ -987,13 +988,18 @@ def _report_fixtures():
     ]
     open_issues = [
         {"repo": ".github", "number": 1, "title": "Tree epic with `code` & <angle>",
-         "createdAt": "2026-09-30T10:00:00Z", "url": "https://github.com/lentago/.github/issues/1"},
+         "createdAt": "2026-09-30T10:00:00Z", "url": "https://github.com/lentago/.github/issues/1",
+         "issueType": {"name": "Feature"}},
+        # No type: the listing returns null for an issue nobody has triaged.
         {"repo": ".github", "number": 4, "title": "Plain issue", "createdAt": "2026-11-28T23:59:59Z",
-         "url": "https://github.com/lentago/.github/issues/4"},
+         "url": "https://github.com/lentago/.github/issues/4", "issueType": None},
+        {"repo": ".github", "number": 6, "title": "Typed stand-alone issue", "createdAt": "2026-11-29T01:00:00Z",
+         "url": "https://github.com/lentago/.github/issues/6", "issueType": {"name": "Risk"}},
         {"repo": "kalmia", "number": 2, "title": "Checklist-only epic",
          "createdAt": "2026-09-30T10:00:00Z", "url": "https://github.com/lentago/kalmia/issues/2"},
         {"repo": "kalmia", "number": 12, "title": "Open child | with a pipe",
-         "createdAt": "2026-11-03T08:00:00Z", "url": "https://github.com/lentago/kalmia/issues/12"},
+         "createdAt": "2026-11-03T08:00:00Z", "url": "https://github.com/lentago/kalmia/issues/12",
+         "issueType": {"name": "Bug"}},
     ]
     return epics, open_issues
 
@@ -1104,15 +1110,20 @@ def check_report_rendering():
     section = "\n".join(gen.issue_section(open_issues, [], [], [], epics))
     _details_balanced("fleet report", section)
     for needle, why in (
-            ("| # | Title | Opened |", "the open-issue table has an Opened column"),
-            ("| [4](https://github.com/lentago/.github/issues/4) | Plain issue | 2026-11-28 |",
-             "a plain row carries its opened date and no epic mark"),
-            ("| **Epic** · Tree epic with `code` & <angle> | 2026-09-30 |", "an epic row is marked"),
+            ("| # | Type | Title | Opened |", "the open-issue table has Type and Opened columns"),
+            ("| [4](https://github.com/lentago/.github/issues/4) | — | Plain issue | 2026-11-28 |",
+             "an untyped row shows a dash, its opened date and no epic mark"),
+            ("| [6](https://github.com/lentago/.github/issues/6) | Risk | Typed stand-alone issue | 2026-11-29 |",
+             "a typed row names its type"),
+            ("**By type:** 1 Bug · 1 Feature · 1 Risk · 0 Debt · **2 untyped**",
+             "the by-type line counts each type and the untyped issues, a missing type field included"),
+            ("| [1](https://github.com/lentago/.github/issues/1) | Feature | **Epic** · Tree epic with `code` & "
+             "<angle> | 2026-09-30 |", "an epic row is marked and typed"),
             ("| **Epic** · Checklist-only epic | 2026-09-30 |", "a checklist-only epic row is marked"),
             ("<details><summary><b>Epic #1</b> · Tree epic with <code>code</code> &amp; &lt;angle&gt; · "
              "opened 2026-09-30 · 2 of 3 work items closed</summary>",
              "an epic's list is headed by its number, escaped title, opened date and progress"),
-            ("## Open issues — 4 across 2 repos", "the heading counts every open issue")):
+            ("## Open issues — 5 across 2 repos", "the heading counts every open issue")):
         if needle not in section:
             fail("reports", f"fleet report: {why} — missing {needle!r}")
     if section.count("<details>") != 1:
@@ -1140,11 +1151,40 @@ def check_report_rendering():
             ("<details><summary><b>drosera#5</b> · Closed epic · opened 2026-09-30 · closed 2026-11-20 · "
              "2 of 3 work items closed</summary>", "a closed epic gets a work-item list"),
             ("_(opened 2026-11-04, closed 2026-11-09)_", "a work item carries its dates"),
-            ("Plain issue _(opened 2026-11-28)_", "an issue outside any epic carries its opened date")):
+            ("Plain issue _(opened 2026-11-28)_", "an issue outside any epic carries its opened date"),
+            # 3 issues that are not epics: one under an epic, one stand-alone and typed, one stand-alone
+            # and untyped. The checklist-only epic has no type either, so two issues are untyped in all.
+            ("| 3 | 1 (33%) | 1 (33%) | 1 (33%) | **2** |",
+             "the issue split counts under-an-epic, typed stand-alone, untyped stand-alone and all untyped"),
+            ("| Risk | 1 | 0 | 0 | 1 |", "the by-type table places a typed stand-alone issue"),
+            ("| Bug | 1 | 0 | 1 | 0 |", "the by-type table places a typed sub-issue under its epic"),
+            ("| Untyped | 2 | 1 | 0 | 1 |", "the by-type table counts untyped issues, epics included"),
+            ("**Untyped** — 1", "the outside-any-epic list groups untyped issues"),
+            ("**Risk** — 1", "the outside-any-epic list groups issues by type")):
         if needle not in report:
             fail("reports", f"epics report: {why} — missing {needle!r}")
+    if report.find("**Untyped** — 1") > report.find("**Risk** — 1"):
+        fail("reports", "epics report: untyped issues must head the outside-any-epic list")
+    untyped_only = gen.build_epics_report("2026-11-30 00:00 UTC", "2026-10-31T00:00:00Z", repos,
+                                          [dict(i, issueType=None) for i in open_issues], epics, [], attribution)
+    if "| 3 | 1 (33%) | 0 (0%) | 2 (67%) | **5** |" not in untyped_only:
+        fail("reports", "epics report: with no types set, every open issue must count as untyped")
     if "Too deep to show" in report:
         fail("reports", f"epics report printed a checklist item nested deeper than {gen.CHECK_DEPTH}")
+
+    # --- the per-repo listing asks gh for the issue type; without the field every issue reads as untyped
+    listed = []
+    real_json = gen.gh_json
+    gen.gh_json = lambda args: (listed.append(args), [{"number": 1, "issueType": {"name": "Debt"}}])[1]
+    try:
+        got = gen.list_open_issues([{"name": "kalmia"}])
+    finally:
+        gen.gh_json = real_json
+    fields = listed[0][listed[0].index("--json") + 1].split(",") if listed else []
+    if "issueType" not in fields:
+        fail("reports", f"list_open_issues does not ask gh for issueType — it asked for {fields}")
+    if [(i.get("repo"), gen.issue_type(i)) for i in got] != [("kalmia", "Debt")]:
+        fail("reports", f"list_open_issues must return each issue with its repo and type — got {got}")
 
     # --- the window's searches run to gh's maximum and never publish a cut listing (#386)
     def row(n):

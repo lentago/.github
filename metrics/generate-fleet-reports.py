@@ -250,6 +250,22 @@ def get_issue_data(cutoff_iso, fleet_names, open_issues):
     return open_issues, recent_closed, prs, recent_open
 
 # ---------------------------------------------------------------- report sections
+def issue_type(i):
+    """The issue's GitHub issue type by name, or None: an issue with no type has not been triaged."""
+    return (i.get("issueType") or {}).get("name") or None
+
+def type_order(issues):
+    """Type names present, in the order the fleet rule lists them; any other name after, by name."""
+    seen = {issue_type(i) for i in issues} - {None}
+    return [t for t in ISSUE_TYPES if t in seen] + sorted(seen - set(ISSUE_TYPES))
+
+def type_line(issues):
+    """One line: the count of each type, then the untyped count."""
+    n = defaultdict(int)
+    for i in issues: n[issue_type(i)] += 1
+    parts = [f"{n[t]} {t}" for t in ISSUE_TYPES] + [f"{n[t]} {t}" for t in type_order(issues) if t not in ISSUE_TYPES]
+    return "**By type:** " + " · ".join(parts) + f" · **{n[None]} untyped**"
+
 def _esc(s):
     return s.replace("|", "\\|")
 
@@ -267,23 +283,30 @@ def issue_section(open_issues, recent_closed, merged_prs, recent_open, epics=())
     L.append("")
     if not open_issues:
         L.append("_No open issues across the fleet._"); L.append("")
-    elif epic_of:
-        L.append(f"*Opened* is the day the issue was filed. The **{len(epic_of)}** rows marked **Epic** are "
+    else:
+        L.append(type_line(open_issues))
+        L.append("")
+        intro = (f"*Type* is the kind of work. {TYPE_GLOSS} A dash means the issue has no type yet, which is to "
+                 "say nobody has triaged it. *Opened* is the day the issue was filed.")
+        if epic_of:
+            intro += (f" The **{len(epic_of)}** rows marked **Epic** are "
                  "tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in "
                  "a collapsible list under its repo's table, with the date each was opened and closed. An epic "
                  "with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along "
                  "with progress and the merged work.")
+        L.append(intro)
         L.append("")
     for repo in sorted(by_repo, key=lambda r:(-len(by_repo[r]), r)):
         items = sorted(by_repo[repo], key=lambda i:-i["number"])
         L.append(f"### {repo} — {len(items)} open")
         L.append("")
-        L.append("| # | Title | Opened |")
-        L.append("|---|-------|--------|")
+        L.append("| # | Type | Title | Opened |")
+        L.append("|---|------|-------|--------|")
         for i in items:
             url = f"https://github.com/lentago/{repo}/issues/{i['number']}"
             mark = "**Epic** · " if (repo, i["number"]) in epic_of else ""
-            L.append(f"| [{i['number']}]({url}) | {mark}{_esc(i['title'])} | {i['createdAt'][:10]} |")
+            L.append(f"| [{i['number']}]({url}) | {_esc(issue_type(i) or UNTYPED)} | {mark}{_esc(i['title'])} | "
+                     f"{i['createdAt'][:10]} |")
         L.append("")
         for i in sorted(items, key=lambda i: i["number"]):
             e = epic_of.get((repo, i["number"]))
@@ -628,6 +651,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("## Method")
     L.append("")
+    L.append(f"- **Types:** {TYPE_METHOD}")
     L.append("- **Issues:** open issues via `gh issue list` per repo, each with the date it was filed; an epic "
              "is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native "
              "sub-issue links (see the [epics report](epics.md)); activity from "
@@ -767,6 +791,16 @@ def build_incident_register(out_dir, ts):
 # accounts for is visible — and so is the complement: the work no epic describes.
 # Public metadata only, like fleet-report.md. Needs gh, not cloc (--epics-only).
 EPIC_LABEL = "epic"
+# The fleet's issue types, in the order the fleet rule lists them. The rule itself, with the full
+# definitions and which type wins when two fit, is canonical in shared-workflows/CLAUDE.md
+# ("Issue types"); the two strings below are the reports' one-line reading aid, written once.
+ISSUE_TYPES = ("Bug", "Feature", "Risk", "Debt")
+TYPE_GLOSS = ("A **Bug** behaves differently from what was intended, a **Feature** adds something that does "
+              "not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works.")
+TYPE_METHOD = ("each open issue's GitHub issue type, an org-level field with one value per issue. The fleet "
+               f"uses {len(ISSUE_TYPES)}: {', '.join(ISSUE_TYPES)}. An issue filed without one is untyped, shown "
+               "as a dash, until someone triages it.")
+UNTYPED = "—"                  # shown where an issue has no type
 EPIC_CLOSED_WINDOW_DAYS = 90   # closed epics stay on the report this long
 TREE_DEPTH = 3                 # sub-issue nesting followed below an epic
 DEFACTO_MIN_PRS = 4            # a loose issue this many merged PRs cite is a de-facto epic
@@ -858,7 +892,7 @@ def list_open_issues(repos):
         try:
             data = gh_json(["issue", "list", "--repo", f"lentago/{r['name']}", "--state", "open",
                             "--limit", str(LIST_CAP), "--json",
-                            "number,title,labels,createdAt,updatedAt,url,parent,subIssuesSummary"])
+                            "number,title,labels,createdAt,updatedAt,url,parent,subIssuesSummary,issueType"])
         except RuntimeError as exc:
             if _issues_disabled(exc):
                 continue   # the uvularia templates have issues disabled: nothing to list
@@ -1064,6 +1098,8 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     n_open_issues = len(open_issues)
     n_epic_issues = sum(1 for i in open_issues if (i["repo"], i["number"]) in epic_keys)
     n_under = n_open_issues - n_epic_issues - len(outside)
+    n_alone_typed = sum(1 for i in outside if issue_type(i))
+    n_untyped = sum(1 for i in open_issues if not issue_type(i))
     n_prs = len(prs)
     n_epic_prs = len({(p["repository"]["name"], p["number"]) for l in per_epic.values() for p in l})
     n_bots = len(buckets["deps"]) + len(buckets["automation"])
@@ -1100,6 +1136,16 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              "nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. "
              "*Open issues under an epic* counts the issues other than the epics themselves; its complement is the "
              "list at the end.")
+    L.append("")
+    L.append("| Open issues, epics aside | Under an epic | Stand-alone, with a type | Stand-alone, untyped | Untyped, every open issue |")
+    L.append("|---:|---:|---:|---:|---:|")
+    L.append(f"| {n_rest} | {n_under} ({pct(n_under, n_rest)}) | {n_alone_typed} ({pct(n_alone_typed, n_rest)}) | "
+             f"{len(outside) - n_alone_typed} ({pct(len(outside) - n_alone_typed, n_rest)}) | **{n_untyped}** |")
+    L.append("")
+    L.append("An issue is described when it sits under an epic or carries a type; stand-alone work is expected, "
+             "and a defect or a stale page does not need a parent. The first three shares add up to the whole. "
+             "*Untyped* counts every open issue with no type, epics and their sub-issues included: nobody has "
+             "triaged it. The number to drive down is that one, to zero, not the stand-alone share.")
     L.append("")
     L.append("---")
     L.append("")
@@ -1245,18 +1291,31 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     L.append("---")
     L.append("")
     # ---- outside any epic
-    by_repo = defaultdict(list)
-    for i in outside: by_repo[i["repo"]].append(i)
+    by_type = defaultdict(list)
+    for i in outside: by_type[issue_type(i)].append(i)
     L.append(f"## Open issues outside any epic — {len(outside)}")
     L.append("")
-    L.append("The backlog the epics do not describe. Some of it is deliberately small and stand-alone; the rest is "
-             "either a program without a parent or an issue that should be linked under one.")
+    L.append("The backlog the epics do not describe, sorted by kind. Stand-alone work is normal. What to look "
+             "for here is an untyped issue (nobody has triaged it), several issues about one thing (a program "
+             "without a parent), or an issue an epic already names (it should be linked under it).")
     L.append("")
-    for r in sorted(by_repo, key=lambda r: (-len(by_repo[r]), r)):
-        L.append(f"**{r}** — {len(by_repo[r])}")
+    epic_issues = [i for i in open_issues if (i["repo"], i["number"]) in epic_keys]
+    under = [i for i in open_issues
+             if (i["repo"], i["number"]) not in epic_keys and (i["repo"], i["number"]) in covered]
+    count = lambda issues, t: sum(1 for i in issues if issue_type(i) == t)
+    L.append("| Type | Open | Epics | Under an epic | Stand-alone |")
+    L.append("|------|-----:|------:|--------------:|------------:|")
+    for t in type_order(open_issues) + [None]:
+        L.append(f"| {_esc(t) if t else 'Untyped'} | {count(open_issues, t)} | {count(epic_issues, t)} | "
+                 f"{count(under, t)} | {count(outside, t)} |")
+    L.append("")
+    for t in [None] + type_order(outside):
+        if not by_type[t]:
+            continue
+        L.append(f"**{_esc(t) if t else 'Untyped'}** — {len(by_type[t])}")
         L.append("")
-        for i in sorted(by_repo[r], key=lambda i: -i["number"]):
-            L.append(f"- [{r}#{i['number']}]({i['url']}) {_esc(i['title'])} _(opened {i['createdAt'][:10]})_")
+        for i in sorted(by_type[t], key=lambda i: (i["repo"], -i["number"])):
+            L.append(f"- [{i['repo']}#{i['number']}]({i['url']}) {_esc(i['title'])} _(opened {i['createdAt'][:10]})_")
         L.append("")
     L.append("---")
     L.append("")
@@ -1275,6 +1334,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org; one in a repo outside "
              "the public fleet is left out, so a count here can be lower than GitHub's own. Link one with "
              "`gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.")
+    L.append(f"- **Types:** {TYPE_METHOD} {TYPE_GLOSS}")
     L.append("- **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or "
              "when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: "
              "with an issue, or without one. Dependabot and the fleet's own bots are set aside.")
