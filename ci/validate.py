@@ -33,6 +33,11 @@ org landing page. Those have real failure modes, and this asserts against them:
             Its dry-run write probe reads a refused request as permission and a
             permission refusal as a failure, and never passes on a status it
             does not know or on a control that was not refused.
+  reports   the weekly reports render issues and epics as documented, on fixed data:
+            every open issue carries its opened date, each epic's work items (dated
+            sub-issues, and in the epics report its checklist) sit in a collapsible
+            list that is closed again, checklist text is made safe to print, and the
+            fleet report prints no checklist text.
   register  fleet-reports/incidents.md is reproducible from fleet-reports/incidents/.
             It is generated, not hand-authored; a hand-edit here is a change that the
             next weekly refresh silently reverts.
@@ -930,6 +935,188 @@ def check_incident_register_reproducible():
              "Run: python3 metrics/generate-fleet-reports.py --out-dir . --incidents-only")
 
 
+# ------------------------------------------------------------------ reports
+# The two weekly reports' issue and epic rendering, on fixed data: no gh, no cloc.
+# What a reader relies on is each row's opened date and each epic's work items in a
+# collapsible list. A <details> block that never closes swallows the rest of the page
+# on GitHub, so the tags are counted too.
+CHECKLIST_BODY = """Intro paragraph with a stray [x] that is not a box.
+
+- [x] **Cards** for the remaining controls (#553, kalmia#12, other/thing#9)
+  - [x] Office paddle: `sensor.a_b` and *stars* and <b>tags</b> and [a link](https://example.org)
+  - [ ] Meeting button
+      - [ ] Third level
+          - [ ] Too deep to show
+- [ ] """ + "word " * 60 + """
+* [X] Star bullet, capital X
+"""
+
+
+def _report_fixtures():
+    tree = [
+        {"repo": "kalmia", "number": 12, "title": "Open child | with a pipe", "state": "open",
+         "url": "https://github.com/lentago/kalmia/issues/12", "created": "2026-11-03",
+         "closed_at": "", "children": [
+             {"repo": "drosera", "number": 7, "title": "Closed grandchild", "state": "closed",
+              "url": "https://github.com/lentago/drosera/issues/7", "created": "2026-11-04",
+              "closed_at": "2026-11-09", "children": []}]},
+        {"repo": ".github", "number": 3, "title": "Closed child", "state": "closed",
+         "url": "https://github.com/lentago/.github/issues/3", "created": "2026-10-01",
+         "closed_at": "2026-10-02", "children": []},
+    ]
+
+    def epic(repo, number, title, state, tree, body, closed=""):
+        kids = []
+        def walk(nodes):
+            for n in nodes:
+                kids.append(n); walk(n["children"])
+        walk(tree)
+        return {"repo": repo, "number": number, "title": title, "state": state,
+                "url": f"https://github.com/lentago/{repo}/issues/{number}",
+                "created": "2026-09-30", "updated": "2026-11-29", "closed": closed,
+                "summary": "", "tree": tree, "kids": kids, "body": body,
+                "kids_open": sum(1 for k in kids if k["state"] == "open"),
+                "kids_closed": sum(1 for k in kids if k["state"] != "open"),
+                "cites_body": set(), "cites_comments": set()}
+
+    epics = [
+        epic(".github", 1, "Tree epic with `code` & <angle>", "open", tree, ""),
+        epic("kalmia", 2, "Checklist-only epic", "open", [], CHECKLIST_BODY),
+        epic("drosera", 5, "Closed epic", "closed", tree, CHECKLIST_BODY, closed="2026-11-20"),
+    ]
+    open_issues = [
+        {"repo": ".github", "number": 1, "title": "Tree epic with `code` & <angle>",
+         "createdAt": "2026-09-30T10:00:00Z", "url": "https://github.com/lentago/.github/issues/1"},
+        {"repo": ".github", "number": 4, "title": "Plain issue", "createdAt": "2026-11-28T23:59:59Z",
+         "url": "https://github.com/lentago/.github/issues/4"},
+        {"repo": "kalmia", "number": 2, "title": "Checklist-only epic",
+         "createdAt": "2026-09-30T10:00:00Z", "url": "https://github.com/lentago/kalmia/issues/2"},
+        {"repo": "kalmia", "number": 12, "title": "Open child | with a pipe",
+         "createdAt": "2026-11-03T08:00:00Z", "url": "https://github.com/lentago/kalmia/issues/12"},
+    ]
+    return epics, open_issues
+
+
+def _details_balanced(name, text):
+    opened, closed = text.count("<details>"), text.count("</details>")
+    if opened != closed:
+        fail("reports", f"{name}: {opened} <details> opened but {closed} closed — an unclosed "
+                        "block hides the rest of the page")
+    for line in text.splitlines():
+        if line.startswith("<details>") and "</summary>" not in line:
+            fail("reports", f"{name}: a <details> line has no closed <summary>: {line[:80]!r}")
+
+
+def check_report_rendering():
+    try:
+        gen = load_generator()
+    except Exception as exc:                                  # noqa: BLE001
+        fail("reports", f"metrics/generate-fleet-reports.py failed to import — {exc}")
+        return
+
+    # --- checklist parsing: order, nesting, done marks, and the count the tables print
+    items = gen.checklist_items(CHECKLIST_BODY)
+    shape = [(d, done) for d, done, _ in items]
+    want = [(0, True), (1, True), (1, False), (2, False), (3, False), (0, False), (0, True)]
+    if shape != want:
+        fail("reports", f"checklist_items read (depth, done) as {shape}, expected {want}")
+    if gen.checklist(CHECKLIST_BODY) != (3, 7):
+        fail("reports", f"checklist() counted {gen.checklist(CHECKLIST_BODY)}, expected (3, 7)")
+    if gen.checklist_items("") or gen.checklist_items(None):
+        fail("reports", "checklist_items found boxes in an empty body")
+
+    # --- one checklist item as a safe line
+    names = {".github", "kalmia", "drosera"}
+    first = gen._short_item(items[0][2], "epigaea", names)
+    for needle, why in (
+            ("[kalmia#12](https://github.com/lentago/kalmia/issues/12)", "a fleet repo#N becomes a link"),
+            ("other/thing#9", "a repo outside the fleet stays text"),
+            ("Cards for", "bold markers are stripped")):
+        if needle not in first:
+            fail("reports", f"_short_item: {why} — got {first!r}")
+    if "(https://github.com/lentago/epigaea/issues/553)" in first:
+        fail("reports", f"_short_item linked a bare #N into a repo outside the fleet — got {first!r}")
+    own = gen._short_item("see #553", "kalmia", names)
+    if own != "see [#553](https://github.com/lentago/kalmia/issues/553)":
+        fail("reports", f"_short_item: a bare #N resolves in the epic's own repo — got {own!r}")
+    second = gen._short_item(items[1][2], "kalmia", names)
+    for bad in ("<b>", "*stars*", "`", "](https://example.org)"):
+        if bad in second:
+            fail("reports", f"_short_item let markup through ({bad!r}) — got {second!r}")
+    if "sensor.a\\_b" not in second:
+        fail("reports", f"_short_item must escape an underscore, not drop it — got {second!r}")
+    long = gen._short_item(items[5][2], "kalmia", names)
+    if len(long) > gen.ITEM_LIMIT + 1 or not long.endswith("…"):
+        fail("reports", f"_short_item must cut a long item to {gen.ITEM_LIMIT} characters and mark "
+                        f"the cut — got {len(long)} characters")
+
+    epics, open_issues = _report_fixtures()
+    for e in epics:
+        e["items"] = gen.checklist_items(e.pop("body"))
+        e["check"] = (sum(1 for _, d, _ in e["items"] if d), len(e["items"]))
+
+    # --- sub-issue tree: open first, each item dated
+    lines = []
+    gen._render_tree(epics[0]["tree"], lines)
+    tree_want = [
+        "- ⬜ [kalmia#12](https://github.com/lentago/kalmia/issues/12) Open child \\| with a pipe"
+        " — 1/1 sub-issues closed _(opened 2026-11-03)_",
+        "  - ✅ [drosera#7](https://github.com/lentago/drosera/issues/7) Closed grandchild"
+        " _(opened 2026-11-04, closed 2026-11-09)_",
+        "- ✅ [.github#3](https://github.com/lentago/.github/issues/3) Closed child"
+        " _(opened 2026-10-01, closed 2026-10-02)_",
+    ]
+    if lines != tree_want:
+        fail("reports", "_render_tree no longer prints open items first with opened/closed dates — "
+                        f"got {lines}")
+
+    # --- fleet report: an Opened date per row, epics marked, one list per epic with sub-issues
+    section = "\n".join(gen.issue_section(open_issues, [], [], [], epics))
+    _details_balanced("fleet report", section)
+    for needle, why in (
+            ("| # | Title | Opened |", "the open-issue table has an Opened column"),
+            ("| [4](https://github.com/lentago/.github/issues/4) | Plain issue | 2026-11-28 |",
+             "a plain row carries its opened date and no epic mark"),
+            ("| **Epic** · Tree epic with `code` & <angle> | 2026-09-30 |", "an epic row is marked"),
+            ("| **Epic** · Checklist-only epic | 2026-09-30 |", "a checklist-only epic row is marked"),
+            ("<details><summary><b>Epic #1</b> · Tree epic with <code>code</code> &amp; &lt;angle&gt; · "
+             "opened 2026-09-30 · 2 of 3 work items closed</summary>",
+             "an epic's list is headed by its number, escaped title, opened date and progress"),
+            ("## Open issues — 4 across 2 repos", "the heading counts every open issue")):
+        if needle not in section:
+            fail("reports", f"fleet report: {why} — missing {needle!r}")
+    if section.count("<details>") != 1:
+        fail("reports", "fleet report: expected one work-item list (the epic with sub-issues; a "
+                        f"checklist-only epic and a closed epic get none) — got {section.count('<details>')}")
+    if "Meeting button" in section:
+        fail("reports", "fleet report must not print checklist text (see #375); that belongs to epics.md")
+    plain = "\n".join(gen.issue_section(open_issues, [], [], []))
+    if "**Epic**" in plain or "<details>" in plain:
+        fail("reports", "fleet report marked an epic when given none")
+
+    # --- epics report
+    repos = [{"name": n} for n in sorted(names)]
+    attribution = gen.attribute_prs([], epics)
+    report = gen.build_epics_report("2026-11-30 00:00 UTC", "2026-10-31T00:00:00Z", repos,
+                                    open_issues, epics, [], attribution)
+    _details_balanced("epics report", report)
+    for needle, why in (
+            ("| Epic | Opened | Sub-issues closed |", "the open-epics table names its date column Opened"),
+            ("| Closed | Epic | Opened | Sub-issues |", "the closed-epics table has an Opened column"),
+            ("<details><summary>Work items — 2 of 3 closed</summary>", "an open epic lists its sub-issues"),
+            ("<details><summary>Checklist — 3 of 7 done</summary>", "an epic lists its checklist"),
+            ("  - ⬜ Meeting button", "a nested checklist item keeps its nesting and state"),
+            ("    - ⬜ Third level", f"checklist nesting is shown {gen.CHECK_DEPTH} levels down"),
+            ("<details><summary><b>drosera#5</b> · Closed epic · opened 2026-09-30 · closed 2026-11-20 · "
+             "2 of 3 work items closed</summary>", "a closed epic gets a work-item list"),
+            ("_(opened 2026-11-04, closed 2026-11-09)_", "a work item carries its dates"),
+            ("Plain issue _(opened 2026-11-28)_", "an issue outside any epic carries its opened date")):
+        if needle not in report:
+            fail("reports", f"epics report: {why} — missing {needle!r}")
+    if "Too deep to show" in report:
+        fail("reports", f"epics report printed a checklist item nested deeper than {gen.CHECK_DEPTH}")
+
+
 # ------------------------------------------------------------------ main
 CHECKS = [
     ("configs", check_fleet_ops_configs),
@@ -938,6 +1125,7 @@ CHECKS = [
     ("census", check_census_classifier),
     ("budget", check_error_budget_section),
     ("sweeper", check_sweeper_gate),
+    ("reports", check_report_rendering),
     ("register", check_incident_register_reproducible),
 ]
 

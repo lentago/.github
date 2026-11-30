@@ -85,11 +85,13 @@ declarative equivalent.
 
 Periodically regenerated reports published in this repo.
 
-- **`fleet-report.md`** — the weekly fleet report: open issues by repo, a 30-day
+- **`fleet-report.md`** — the weekly fleet report: open issues by repo with the date
+  each was opened, every open epic's work items in a collapsible list, a 30-day
   merge/close activity snapshot, and an instruction-as-code language census. Auto-
   refreshed every Monday by a GitHub Actions workflow.
 - **`epics.md`** — the weekly epics report: every tracking issue (labelled `epic`,
-  or an open parent of sub-issues) with its sub-issue progress, the month's merged
+  or an open parent of sub-issues) with the date it was opened, its work items
+  (dated sub-issues and checklist items, in collapsible lists), the month's merged
   PRs attributed to each, and the open issues no epic covers. Same Monday refresh.
 - **`incidents.md`** — the public incident register, linking to post-mortems under
   `fleet-reports/incidents/`. New reports are harvested from session transcripts
