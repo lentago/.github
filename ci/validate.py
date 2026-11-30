@@ -743,12 +743,16 @@ def check_sweeper_probe(mod):
         for status, permitted in [(422, True), (409, True),          # refused on the request itself
                                   (403, False), (404, False), (401, False),   # refused on permission
                                   (200, False), (201, False),        # accepted: the probe is broken
-                                  (0, False), (500, False), (405, False)]:    # unknown: never a pass
+                                  (0, False), (500, False), (405, False),     # unknown: never a pass
+                                  (429, False)]:                     # rate-limited: never a pass
             problem = mod.probe_problem(kind, status)
             if permitted and problem is not None:
                 fail("sweeper", f"probe_problem({kind!r}, {status}): expected permitted, got {problem!r}")
             elif not permitted and problem is None:
                 fail("sweeper", f"probe_problem({kind!r}, {status}): expected a problem, but it passed")
+        limited = mod.probe_problem(kind, mod.RATE_LIMITED) or ""
+        if "read and write" in limited:
+            fail("sweeper", f"probe_problem({kind!r}) blames a permission for a rate limit: {limited!r}")
     refused = {"comment": 403, "contents": 403}
     for label, control, fine in [("both refused", refused, True),
                                  ("no control (a local run)", {}, True),
@@ -772,6 +776,16 @@ def check_sweeper_probe(mod):
     if sent != want:
         fail("sweeper", f"probe_statuses() sent {sent!r}; the probe must send only an empty comment "
                         f"and a branch at the null commit, which GitHub cannot perform")
+    # A repo with no pull request still gets the contents probe (review of #377).
+    sent.clear()
+    mod.http_status = lambda method, path, payload, token=None: sent.append((method, path, payload)) or 422
+    try:
+        got = mod.probe_statuses("x", None)
+    finally:
+        mod.http_status = real
+    if sent != want[1:] or set(got) != {"contents"}:
+        fail("sweeper", f"probe_statuses() with no pull request sent {sent!r} and returned {got!r}; "
+                        f"it must send the contents probe alone")
 
 
 def check_sweeper_audit(mod):
