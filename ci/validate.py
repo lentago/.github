@@ -835,6 +835,40 @@ def check_sweeper_audit(mod):
             fail("sweeper", f"is_merge_commit_of() on {label}: expected {want}; a wrong True here lets a "
                             f"trailer-marked commit borrow a Dependabot PR's number")
 
+    # commit_pulls() is where the fallback is wired in (review of #383). `api` is
+    # replaced for these cases, so nothing here touches the network.
+    commit = {"sha": sha, "commit": {"message": "chore(deps): Bump a (#1)\n\nBumps a."}}
+    linked = {**merged, "user": {"login": "dependabot[bot]"}}
+
+    def fake_api(link, named):
+        def api(path, paginate=False):
+            if path.endswith(f"/commits/{sha}/pulls"):
+                return link
+            if path.endswith("/pulls/1"):
+                if named is None:
+                    raise mod.ApiError("gh: Not Found (HTTP 404)")
+                return named
+            raise AssertionError(f"commit_pulls() asked for {path}")
+        return api
+
+    real_api = mod.api
+    try:
+        for label, link, named, want in [
+                ("already linked", [linked], None, [1]),
+                ("not linked yet; the subject names its own PR", [], linked, [1]),
+                ("not linked; the subject names another PR's merge", [], {**linked, "merge_commit_sha": "d" * 40}, []),
+                ("not linked; the named PR is not merged", [], {**linked, "merged_at": None}, []),
+                ("not linked; the named PR does not exist", [], None, [])]:
+            mod.api = fake_api(link, named)
+            got = [p["number"] for p in mod.commit_pulls("x", commit)]
+            if got != want:
+                fail("sweeper", f"commit_pulls() when {label}: returned {got}, expected {want}")
+        mod.api = fake_api([], linked)
+        if mod.commit_pulls("x", {"sha": sha, "commit": {"message": "Bump a, no number"}}):
+            fail("sweeper", "commit_pulls() found a PR for an unlinked commit whose subject names none")
+    finally:
+        mod.api = real_api
+
     me, since = "cpitzi", "2026-11-18T00:00:00Z"
     rebase = lambda b: b.strip() == "@dependabot rebase"                    # noqa: E731
     for label, comments, want in [
