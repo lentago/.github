@@ -78,7 +78,7 @@ renewals:
   - id: credential-fleet-admin-pat
     name: "FLEET_ADMIN_TOKEN — classic PAT expiry (cjpitzi)"
     category: credential
-    next_due: 2027-11-19
+    next_due: 2027-12-01
     cadence: one-off
     owner: chris@lentago.dev
     lead_days: 14

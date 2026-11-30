@@ -145,8 +145,10 @@ change to those repos' allowlist would have dropped it silently (#225).
 The maintainer chose #225's option B on 2026-11-17: `FLEET_ADMIN_TOKEN` is
 re-minted as a classic PAT with `repo` and `admin:org`, still without
 `delete_repo`. It is minted from `cjpitzi`, the org's existing second owner,
-not from the operator's main account; the secret was replaced on 2026-11-18. The
-three allowances return to config, and the post-apply convergence check
+not from the operator's main account. Two stored values were rejected by GitHub
+(2026-11-18 and 2026-11-30, each a mis-paste, not a token); the working token
+was stored on 2026-11-30 and a plan ran under it the same day. The three
+allowances return to config, and the post-apply convergence check
 (Amendment 2026-08-22) now covers them.
 
 **ADR-0011 rules 1 and 2 exception.** ADR-0011 asks for exceptions to be
