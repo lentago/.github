@@ -120,9 +120,11 @@ held again. No job that runs an untrusted PR's content holds a secret or can
 mint the state role's OIDC token: permissions are read-only by default and
 widened per job, only for `plan` and `apply`.
 
-The hold has one known limit. `cpitzi` is also the login local agent sessions
-push as, so a session's push plans with no hold and no person reading the diff
-first. The hold stops every other identity, above all the runner App, whose
+The hold has one known limit. It releases on the login that triggered the run,
+not on a reviewed diff. `cpitzi` is also the login local agent sessions push as,
+so a session's push plans with no hold and no person reading the diff first. And
+a push by a trusted login onto someone else's held branch releases the whole
+head, earlier commits included, so read the branch before pushing to it. The hold stops every other identity, above all the runner App, whose
 pull requests nobody has read. Telling a session from the operator needs more
 than a login (#384).
 

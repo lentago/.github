@@ -3,22 +3,22 @@
 # ============================================================================
 # Validates the terraform/ module that owns every Lentago Labs repo's settings.
 #
-# PHASE 2 (wiring, gate not yet required): plan-on-PR + apply-on-merge are wired
-# below, following drosera's GitHub-hosted shape — the GitHub API is internet-
+# plan-on-PR + apply-on-merge are wired below, following drosera's
+# GitHub-hosted shape — the GitHub API is internet-
 # reachable, unlike the Proxmox repos (kalmia/claytonia) whose provider is LAN-
 # only and must run on the self-hosted runner. Both jobs need two credentials:
 #   - AWS via OIDC (role dotgithub-github-actions-terraform) for the S3 state backend
 #   - the GitHub provider token from the FLEET_ADMIN_TOKEN repo secret
-# Until FLEET_ADMIN_TOKEN is minted, plan/apply fail at their secret preflight.
+# plan and apply measure that token first (length and prefix, never the value)
+# and stop there if GitHub does not accept it.
 # plan runs only behind `plan-trust` (#352): a PR run triggered by anyone but a
 # trusted login is held, red, until a trusted re-run after reading the diff.
-# That is deliberately safe: `gate` is NOT yet in fleet-ops/required-checks.json,
-# so a red plan cannot block a merge. Requiring `gate` is the final step, taken
-# only after a green plan is observed on a real PR. See terraform/README.md
-# § Phases and issue #81.
+# `gate` is a required check on this repository (fleet-ops/required-checks.json),
+# so a held or failed plan blocks the merge. See terraform/README.md § Phases
+# and issue #81.
 #
 # Deliberately NOT path-filtered at the `on:` level for pull_request. The `gate`
-# job below is shaped to become a required status check in phase 2, and a
+# job below is a required status check, and a
 # required check whose workflow never triggers is held "Expected" forever,
 # deadlocking every non-matching PR (the hard rule in fleet-ops/required-
 # checks.json). The filter lives in the `changes` job instead, so the workflow
