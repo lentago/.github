@@ -2,16 +2,20 @@
 """Generate the Lentago Labs fleet report as GitHub-rendered Markdown.
 
 Produces one file under the output tree:
-  fleet-reports/fleet-report.md — a single combined report: open issues by repo +
-                                  a 30-day activity snapshot, followed by a code census
+  fleet-reports/fleet-report.md — a single combined report: open issues by repo, each
+                                  with its opened date, each open epic's sub-issues
+                                  in a collapsible list, and a 30-day activity snapshot,
+                                  followed by a code census
                                   in which CLAUDE.md-family instruction markdown is
                                   counted as natural-language code (docs / content /
                                   data reported separately, excluded), and a 30-day
                                   error-budget table for the public sites. Public data only.
   fleet-reports/epics.md        — the epics report: every tracking issue (labelled
                                   `epic`, or an open parent of sub-issues) with its
-                                  sub-issue progress, the merged PRs of the window
-                                  attributed to each, and the open issues no epic covers.
+                                  opened date, its work items (sub-issues and checklist
+                                  items, dated, in collapsible lists), the merged PRs of
+                                  the window attributed to each, and the open issues no
+                                  epic covers.
   fleet-reports/incidents.md    — the incident register, from the local report files.
 
 Scope: every active repo whose owner is the `lentago` org (derived at runtime — new/
@@ -28,7 +32,7 @@ Requires: git, gh (authenticated), cloc. Optional: FLEET_REPORTS_GRAFANA_TOKEN (
 Viewer service-account token) for the error-budget section; without it the section is a
 one-line "not configured" note.
 """
-import argparse, json, math, os, re, subprocess, sys, tempfile, shutil
+import argparse, html, json, math, os, re, subprocess, sys, tempfile, shutil
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -223,9 +227,10 @@ def fold_langs(code):
     return sorted(keep.items(), key=lambda x:-x[1]["lines"])
 
 # ---------------------------------------------------------------- issue data
-def get_issue_data(cutoff_iso, fleet_names):
-    open_issues = gh_json(["search","issues","--owner","lentago","--state","open","--limit","200",
-                           "--json","repository,number,title,createdAt,updatedAt"])
+def get_issue_data(cutoff_iso, fleet_names, open_issues):
+    """The window's closed issues and merged PRs. Open issues are passed in: the
+    per-repo listing (list_open_issues) that the epics report reads, so both reports
+    count the same rows and each row carries its parent and sub-issue summary."""
     closed = gh_json(["search","issues","--owner","lentago","--state","closed","--closed",f">={cutoff_iso[:10]}",
                       "--limit","500","--json","repository,number,title,closedAt"])
     prs = gh_json(["search","prs","--owner","lentago","--merged","--merged-at",f">={cutoff_iso[:10]}",
@@ -234,7 +239,7 @@ def get_issue_data(cutoff_iso, fleet_names):
     # can't read private repos, but a local regen with an account-wide token can,
     # and this report is public. Clamp to the public fleet.
     def scoped(items): return [i for i in items if i["repository"]["name"] in fleet_names]
-    open_issues, closed, prs = scoped(open_issues), scoped(closed), scoped(prs)
+    closed, prs = scoped(closed), scoped(prs)
     recent_closed = [i for i in closed if i.get("closedAt","") >= cutoff_iso]
     recent_open = [i for i in open_issues if i.get("createdAt","") >= cutoff_iso]
     return open_issues, recent_closed, prs, recent_open
@@ -243,24 +248,49 @@ def get_issue_data(cutoff_iso, fleet_names):
 def _esc(s):
     return s.replace("|", "\\|")
 
-def issue_section(open_issues, recent_closed, merged_prs, recent_open):
+def _html(text):
+    """Text for an HTML context (a <summary> line, where GitHub parses no markdown):
+    escaped, with `code` spans kept as <code>."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False))
+
+def issue_section(open_issues, recent_closed, merged_prs, recent_open, epics=()):
     by_repo = defaultdict(list)
-    for i in open_issues: by_repo[i["repository"]["name"]].append(i)
+    for i in open_issues: by_repo[i["repo"]].append(i)
+    epic_of = {(e["repo"], e["number"]): e for e in epics if e["state"] == "open"}
     L = []
     L.append(f"## Open issues — {len(open_issues)} across {len(by_repo)} repos")
     L.append("")
     if not open_issues:
         L.append("_No open issues across the fleet._"); L.append("")
+    elif epic_of:
+        L.append(f"*Opened* is the day the issue was filed. The **{len(epic_of)}** rows marked **Epic** are "
+                 "tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in "
+                 "a collapsible list under its repo's table, with the date each was opened and closed. An epic "
+                 "with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along "
+                 "with progress and the merged work.")
+        L.append("")
     for repo in sorted(by_repo, key=lambda r:(-len(by_repo[r]), r)):
         items = sorted(by_repo[repo], key=lambda i:-i["number"])
         L.append(f"### {repo} — {len(items)} open")
         L.append("")
-        L.append("| # | Title |")
-        L.append("|---|-------|")
+        L.append("| # | Title | Opened |")
+        L.append("|---|-------|--------|")
         for i in items:
             url = f"https://github.com/lentago/{repo}/issues/{i['number']}"
-            L.append(f"| [{i['number']}]({url}) | {_esc(i['title'])} |")
+            mark = "**Epic** · " if (repo, i["number"]) in epic_of else ""
+            L.append(f"| [{i['number']}]({url}) | {mark}{_esc(i['title'])} | {i['createdAt'][:10]} |")
         L.append("")
+        for i in sorted(items, key=lambda i: i["number"]):
+            e = epic_of.get((repo, i["number"]))
+            if not e or not e["tree"]:
+                continue   # a checklist-only epic has no sub-issues to list; epics.md shows its checklist
+            L.append(f"<details><summary><b>Epic #{e['number']}</b> · {_html(e['title'])} · opened {e['created']} · "
+                     f"{e['kids_closed']} of {len(e['kids'])} work items closed</summary>")
+            L.append("")
+            _render_tree(e["tree"], L)
+            L.append("")
+            L.append("</details>")
+            L.append("")
     L.append(f"## Activity — last {ACTIVITY_WINDOW_DAYS} days")
     L.append("")
     L.append(f"**{len(merged_prs) + len(recent_closed)} events**, one stream, newest first — "
@@ -552,7 +582,8 @@ def error_budget_section(rows, reason):
     return L
 
 def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
-                  open_issues, recent_closed, merged_prs, recent_open, budgets=(None, "not configured")):
+                  open_issues, recent_closed, merged_prs, recent_open, budgets=(None, "not configured"),
+                  epics=()):
     code_total = sum(s["lines"] for s in fleet["code"].values())
     instr = fleet["code"].get(LBL, {"files":0,"lines":0})
     L = []
@@ -581,7 +612,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("---")
     L.append("")
-    L += issue_section(open_issues, recent_closed, merged_prs, recent_open)
+    L += issue_section(open_issues, recent_closed, merged_prs, recent_open, epics)
     L.append("---")
     L.append("")
     L += error_budget_section(*budgets)
@@ -592,7 +623,9 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("## Method")
     L.append("")
-    L.append("- **Issues:** open issues via `gh search issues --owner lentago --state open`; activity from "
+    L.append("- **Issues:** open issues via `gh issue list` per repo, each with the date it was filed; an epic "
+             "is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native "
+             "sub-issue links (see the [epics report](epics.md)); activity from "
              f"`gh search prs --owner lentago --merged` and closed issues filtered to the {ACTIVITY_WINDOW_DAYS}-day "
              "window. Public metadata only — no transcript harvest, ops items, or on-prem detail (those live in "
              "the LAN copy).")
@@ -751,10 +784,25 @@ def gh_api(path):
 def _repo_of(repository_url):
     return repository_url.rstrip("/").rsplit("/", 1)[1]
 
-CHECK_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]", re.M)
+CHECK_RE = re.compile(r"^([ \t]*)[-*]\s+\[([ xX])\][ \t]*(.*)$", re.M)
+CHECK_DEPTH = 2                # checklist nesting shown below a top-level item
+ITEM_LIMIT = 140               # a checklist item is shortened to this many characters
+
+def checklist_items(body):
+    """The body's `- [ ]` boxes in order, as (depth, done, text). Depth is the
+    nesting among the boxes themselves, read from their indentation."""
+    out, stack = [], []
+    for m in CHECK_RE.finditer(body or ""):
+        width = len(m.group(1).expandtabs(4))
+        while stack and stack[-1] >= width:
+            stack.pop()
+        out.append((len(stack), m.group(2) in "xX", m.group(3).strip()))
+        stack.append(width)
+    return out
+
 def checklist(body):
-    marks = CHECK_RE.findall(body or "")
-    return sum(1 for m in marks if m in "xX"), len(marks)
+    items = checklist_items(body)
+    return sum(1 for _, done, _ in items if done), len(items)
 
 # Issue/PR references in free text: a github.com URL, `repo#N` / `lentago/repo#N`
 # (a repo name may start with a dot, as `.github` does), or a bare `#N` in the
@@ -770,6 +818,25 @@ def refs(text, repo):
         elif m.group(3): out.add((m.group(3).rstrip("."), int(m.group(4))))
         else: out.add((repo, int(m.group(5))))
     return out
+
+def _short_item(text, repo, names, limit=ITEM_LIMIT):
+    """One checklist item as a single safe line: markdown stripped, cut at a word
+    boundary, the characters that would start markup escaped, and `repo#N` / `#N`
+    turned into links (a `.md` file gets no autolinks). `#N` resolves in the epic's
+    own repo; a named repo outside the fleet is left as text."""
+    t = re.sub(r"\s+", " ", _strip_md(text.replace("~~", ""))).strip()
+    if len(t) > limit:
+        t = t[:limit].rsplit(" ", 1)[0].rstrip(",.;:(") + "…"
+    t = re.sub(r"([\\*_`\[\]])", r"\\\1", t).replace("<", "&lt;")
+    def link(m):
+        if m.group(1):
+            return m.group(0)
+        r, n = (m.group(3).rstrip("."), m.group(4)) if m.group(3) else (repo, m.group(5))
+        if r not in names:
+            return m.group(0)
+        label = f"{r}#{n}" if m.group(3) else f"#{n}"
+        return f"[{label}](https://github.com/lentago/{r}/issues/{n})"
+    return REF_RE.sub(link, t)
 
 def _first_para(body, limit=320):
     for para in re.split(r"\n\s*\n", body or ""):
@@ -797,15 +864,21 @@ def list_open_issues(repos):
             out.append(i)
     return out
 
-def fetch_tree(repo, number, depth=0):
+def fetch_tree(repo, number, names, depth=0):
+    """An issue's sub-issue tree, kept to the public fleet (`names`). A sub-issue can
+    sit in any repo of the org, and a local run's token may read private ones; these
+    reports are public, so a child outside the fleet is dropped, with its subtree."""
     kids = gh_api(f"repos/lentago/{repo}/issues/{number}/sub_issues?per_page=100")
     nodes = []
     for k in kids:
         kr = _repo_of(k["repository_url"])
+        if kr not in names:
+            continue
         node = {"repo": kr, "number": k["number"], "title": k["title"], "state": k["state"],
-                "url": k["html_url"], "closed_at": (k.get("closed_at") or "")[:10], "children": []}
+                "url": k["html_url"], "created": (k.get("created_at") or "")[:10],
+                "closed_at": (k.get("closed_at") or "")[:10], "children": []}
         if (k.get("sub_issues_summary") or {}).get("total", 0) and depth < TREE_DEPTH:
-            node["children"] = fetch_tree(kr, k["number"], depth + 1)
+            node["children"] = fetch_tree(kr, k["number"], names, depth + 1)
         nodes.append(node)
     return nodes
 
@@ -850,18 +923,20 @@ def discover_epics(repos, open_issues, cutoff_closed):
     # under a parent would still surface at top level — acceptable for a hand-off view.
     return sorted(k for k in found if k not in has_parent)
 
-def build_epic(repo, number):
+def build_epic(repo, number, names):
     iss = gh_api(f"repos/lentago/{repo}/issues/{number}")
     body = iss.get("body") or ""
     comments = sh(["gh", "api", f"repos/lentago/{repo}/issues/{number}/comments",
                    "--paginate", "--jq", ".[].body"], check=False)
-    tree = fetch_tree(repo, number)
+    tree = fetch_tree(repo, number, names)
     kids = list(flatten(tree))
-    done, total = checklist(body)
+    items = checklist_items(body)
+    done, total = sum(1 for _, d, _ in items if d), len(items)
     return {"repo": repo, "number": number, "title": iss["title"], "state": iss["state"],
             "url": iss["html_url"], "created": iss["created_at"][:10],
             "updated": iss["updated_at"][:10], "closed": (iss.get("closed_at") or "")[:10],
-            "summary": _first_para(body), "check": (done, total), "tree": tree, "kids": kids,
+            "summary": _first_para(body), "check": (done, total), "items": items,
+            "tree": tree, "kids": kids,
             "kids_open": sum(1 for k in kids if k["state"] == "open"),
             "kids_closed": sum(1 for k in kids if k["state"] != "open"),
             "cites_body": refs(body, repo), "cites_comments": refs(comments, repo)}
@@ -936,9 +1011,42 @@ def _render_tree(nodes, L, indent=0):
         if n["children"]:
             c = list(flatten(n["children"]))
             sub = f" — {sum(1 for k in c if k['state'] != 'open')}/{len(c)} sub-issues closed"
-        L.append(f"{'  ' * indent}- {mark} {_ref(n['repo'], n['number'], n['url'])} {_esc(n['title'])}{sub}")
+        L.append(f"{'  ' * indent}- {mark} {_ref(n['repo'], n['number'], n['url'])} {_esc(n['title'])}{sub}"
+                 f"{_dates(n)}")
         if n["children"]:
             _render_tree(n["children"], L, indent + 1)
+
+def _dates(n):
+    """' _(opened D)_' for an open work item, with the closed date once it is closed."""
+    bits = []
+    if n.get("created"): bits.append(f"opened {n['created']}")
+    if n["state"] != "open" and n.get("closed_at"): bits.append(f"closed {n['closed_at']}")
+    return f" _({', '.join(bits)})_" if bits else ""
+
+def _work_items(e, L, names, summary=None):
+    """An epic's work items as collapsible lists: its sub-issue tree, then its body
+    checklist. Returns False when the epic has neither."""
+    kc, kt = e["kids_closed"], len(e["kids"])
+    cd, ct = e["check"]
+    if e["tree"]:
+        L.append(f"<details><summary>{summary or f'Work items — {kc} of {kt} closed'}</summary>")
+        L.append("")
+        _render_tree(e["tree"], L)
+        L.append("")
+        L.append("</details>")
+        L.append("")
+    if e.get("items"):
+        label = f"Checklist — {cd} of {ct} done"
+        if summary and not e["tree"]: label = f"{summary} · checklist {cd} of {ct} done"
+        L.append(f"<details><summary>{label}</summary>")
+        L.append("")
+        for depth, done, text in e["items"]:
+            if depth > CHECK_DEPTH: continue
+            L.append(f"{'  ' * depth}- {'✅' if done else '⬜'} {_short_item(text, e['repo'], names)}")
+        L.append("")
+        L.append("</details>")
+        L.append("")
+    return bool(e["tree"] or e.get("items"))
 
 def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     per_epic, buckets, loose_hits, comments_only, issue_to_epic = attribution
@@ -956,6 +1064,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     n_bots = len(buckets["deps"]) + len(buckets["automation"])
     n_work = n_prs - n_bots
     pct = lambda a, b: f"{100 * a / b:.0f}%" if b else "—"
+    names = {r["name"] for r in repos}
 
     L = []
     L.append("# Lentago Labs Epics Report")
@@ -992,7 +1101,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     # ---- open epics table
     L.append(f"## Open epics — {len(open_epics)}")
     L.append("")
-    L.append("| Epic | Since | Sub-issues closed | Checklist | PRs (30d) | Last activity |")
+    L.append("| Epic | Opened | Sub-issues closed | Checklist | PRs (30d) | Last activity |")
     L.append("|------|-------|-------------------|-----------|----------:|---------------|")
     for e in sorted(open_epics, key=lambda e: (-len(per_epic.get((e["repo"], e["number"]), [])), e["repo"], e["number"])):
         key = (e["repo"], e["number"])
@@ -1006,8 +1115,10 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         L.append(f"| {_ref(*key, e['url'])} {_esc(e['title'])} | {e['created']} | {subs} | {chk} | "
                  f"{len(per_epic.get(key, []))}{note} | {e['updated']} |")
     L.append("")
-    L.append("*Sub-issues closed* is GitHub's native parent/child count (it crosses repos). *Checklist* is the "
-             "`- [ ]` boxes in the epic's body. ⚠︎ counts merged PRs this report could attribute to the epic only "
+    L.append("*Opened* is the day the epic was filed. *Sub-issues closed* is GitHub's native parent/child count "
+             "(it crosses repos). *Checklist* is the `- [ ]` boxes in the epic's body. Each epic's section below "
+             "lists both as its work items, in collapsible lists, with the date every sub-issue was opened and "
+             "closed. ⚠︎ counts merged PRs this report could attribute to the epic only "
              "because a comment on the epic cites them: neither the body nor a sub-issue names them, so a reader "
              "of the epic's face would miss that work.")
     L.append("")
@@ -1016,7 +1127,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         key = (e["repo"], e["number"])
         L.append(f"### {_esc(e['title'])}")
         L.append("")
-        L.append(f"{_ref(*key, e['url'])} · open since {e['created']} · last activity {e['updated']}")
+        L.append(f"{_ref(*key, e['url'])} · opened {e['created']} · last activity {e['updated']}")
         L.append("")
         if e["summary"]:
             L.append(f"> {_esc(e['summary'])}")
@@ -1030,16 +1141,10 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         bits.append(f"**{n}** PR{'s' if n != 1 else ''} merged in the window")
         L.append("Progress: " + " · ".join(bits))
         L.append("")
-        if e["tree"]:
-            L.append("<details><summary>Sub-issues</summary>")
-            L.append("")
-            _render_tree(e["tree"], L)
-            L.append("")
-            L.append("</details>")
-            L.append("")
-        else:
+        if not e["tree"]:
             L.append("_No sub-issues linked — progress is visible only through the checklist and cited PRs._")
             L.append("")
+        _work_items(e, L, names)
         if per_epic.get(key):
             L.append("<details><summary>Merged PRs attributed (30d)</summary>")
             L.append("")
@@ -1058,16 +1163,24 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         L.append("_None._")
         L.append("")
     else:
-        L.append("| Closed | Epic | Sub-issues | Still open underneath | PRs (30d) |")
-        L.append("|--------|------|-----------:|----------------------:|----------:|")
-        for e in sorted(closed_epics, key=lambda e: e["closed"], reverse=True):
+        L.append("| Closed | Epic | Opened | Sub-issues | Still open underneath | PRs (30d) |")
+        L.append("|--------|------|--------|-----------:|----------------------:|----------:|")
+        by_closed = sorted(closed_epics, key=lambda e: e["closed"], reverse=True)
+        for e in by_closed:
             key = (e["repo"], e["number"])
             left = e["kids_open"]
-            L.append(f"| {e['closed']} | {_ref(*key, e['url'])} {_esc(e['title'])} | {len(e['kids'])} | "
-                     f"{'**' + str(left) + '**' if left else '0'} | {len(per_epic.get(key, []))} |")
+            L.append(f"| {e['closed']} | {_ref(*key, e['url'])} {_esc(e['title'])} | {e['created']} | "
+                     f"{len(e['kids'])} | {'**' + str(left) + '**' if left else '0'} | "
+                     f"{len(per_epic.get(key, []))} |")
         L.append("")
-        L.append("A closed epic with open sub-issues is a hand-off: the work was spun out and still owes a result.")
+        L.append("A closed epic with open sub-issues is a hand-off: the work was spun out and still owes a result. "
+                 "Each closed epic's work items follow, newest closure first.")
         L.append("")
+        for e in by_closed:
+            kc, kt = e["kids_closed"], len(e["kids"])
+            head = f"<b>{e['repo']}#{e['number']}</b> · {_html(e['title'])} · opened {e['created']} · closed {e['closed']}"
+            if kt: head += f" · {kc} of {kt} work items closed"
+            _work_items(e, L, names, summary=head)
     L.append("---")
     L.append("")
     # ---- coverage
@@ -1138,7 +1251,7 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         L.append(f"**{r}** — {len(by_repo[r])}")
         L.append("")
         for i in sorted(by_repo[r], key=lambda i: -i["number"]):
-            L.append(f"- [{r}#{i['number']}]({i['url']}) {_esc(i['title'])} _(since {i['createdAt'][:10]})_")
+            L.append(f"- [{r}#{i['number']}]({i['url']}) {_esc(i['title'])} _(opened {i['createdAt'][:10]})_")
         L.append("")
     L.append("---")
     L.append("")
@@ -1149,8 +1262,13 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              f"within those {EPIC_CLOSED_WINDOW_DAYS} days. A labelled open epic that sits under a parent renders "
              "there, not at top level; a closed one is taken at top level, since the closed listing carries no "
              "parent field this report reads.")
+    L.append("- **Work items:** an epic's sub-issues and its checklist items. Each sub-issue shows the date it "
+             "was opened and, once closed, the date it closed. A checklist item is the body's own text, "
+             f"shortened to {ITEM_LIMIT} characters, with nesting shown {CHECK_DEPTH} levels below a top-level "
+             "box; it carries no date, because GitHub records none for a checkbox.")
     L.append(f"- **Sub-issues:** GitHub's native parent/child links, read through the REST `sub_issues` endpoint "
-             f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org. Link one with "
+             f"and followed {TREE_DEPTH} levels deep. They cross repos inside the org; one in a repo outside "
+             "the public fleet is left out, so a count here can be lower than GitHub's own. Link one with "
              "`gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.")
     L.append("- **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or "
              "when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: "
@@ -1165,13 +1283,18 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
     L.append("")
     return "\n".join(L)
 
-def run_epics(out_dir, ts, cutoff, repos):
+def gather_epics(cutoff, repos):
+    """Everything both reports read about issues and epics, fetched once."""
     cutoff_closed = (datetime.now(timezone.utc) - timedelta(days=EPIC_CLOSED_WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     names = {r["name"] for r in repos}
     open_issues = list_open_issues(repos)
     keys = discover_epics(repos, open_issues, cutoff_closed)
-    epics = [build_epic(r, n) for r, n in keys]
+    epics = [build_epic(r, n, names) for r, n in keys]
     prs = get_merged_prs(cutoff, names)
+    return open_issues, epics, prs
+
+def run_epics(out_dir, ts, cutoff, repos, gathered=None):
+    open_issues, epics, prs = gathered or gather_epics(cutoff, repos)
     attribution = attribute_prs(prs, epics)
     report = build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution)
     path = os.path.join(out_dir, "fleet-reports", "epics.md")
@@ -1215,21 +1338,23 @@ def main():
     clones = ensure_clones(repos, args.source_dir, work_dir)
 
     fleet, per_repo, instr_files, LBL = run_census(repos, clones)
+    gathered = gather_epics(cutoff, repos)
     open_issues, recent_closed, merged_prs, recent_open = get_issue_data(
-        cutoff, {r["name"] for r in repos})
+        cutoff, {r["name"] for r in repos}, gathered[0])
     budgets = collect_error_budgets(now)
     if budgets[1] and budgets[1] != "not configured":
         # Visible in the run summary, but not a failure: the token is optional.
         print(f"::warning::Site error budgets unavailable: {budgets[1]}")
     report = render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
-                           open_issues, recent_closed, merged_prs, recent_open, budgets)
+                           open_issues, recent_closed, merged_prs, recent_open, budgets,
+                           epics=gathered[1])
 
     path = os.path.join(out,"fleet-reports","fleet-report.md")
     with open(path,"w") as f: f.write(report)
     code_total = sum(s["lines"] for s in fleet["code"].values())
     print(f"wrote fleet-reports/fleet-report.md into {out}")
     print(f"  {len(open_issues)} open issues · {code_total:,} code lines")
-    run_epics(out, ts, cutoff, repos)
+    run_epics(out, ts, cutoff, repos, gathered)
 
 if __name__ == "__main__":
     main()

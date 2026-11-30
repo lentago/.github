@@ -87,6 +87,7 @@ CI does: `python3 ci/validate.py`):
 | `census` | `metrics/generate-fleet-reports.py` imports; its data/code and markdown classifiers route known paths correctly |
 | `budget` | the fleet report's site error-budget section sends its pinned copy of drosera's SLO PromQL (CI does not read drosera, so upstream drift is not caught here), counts burn stretches right, and degrades to one "Unavailable" line, never an exception, on a missing token, a failed query or an unexpected response |
 | `sweeper` | `fleet-ops/dependabot-sweeper.py`'s gate (ADR-0016) still decides known cases right: majors, 0.x minors, missing metadata, foreign or unverified commits and the sweeper's own files are refused, and a green patch/minor group passes. A wrong pass here is a merge. Its audit recognises exactly the trailer the sweeper writes, not a quoted one, and flags a marked merge Dependabot didn't author. Its dry-run write probe never reads an unknown status, or an unrefused control, as permission |
+| `reports` | the weekly reports render issues and epics as documented, on fixed data: every open issue carries its opened date, each epic's work items (dated sub-issues, and in the epics report its checklist) sit in a collapsible list that is closed again, checklist text is made safe to print, and the fleet report prints no checklist text |
 | `register` | `fleet-reports/incidents.md` is reproducible from `fleet-reports/incidents/` — it is generated, never hand-edited |
 
 **Relative markdown links are not checked here.** That check lived in `validate.py`
@@ -193,8 +194,10 @@ section. When refreshing, update **all three** together: the table, the
 **`fleet-reports/fleet-report.md`**, linked from the org profile's **Why you can trust it**
 section. It has three parts:
 
-- **Issues** — open issues by repo + a 30-day merge/close activity snapshot, from
-  public GitHub metadata only. The public, auto-generated sibling of the LAN-only
+- **Issues** — open issues by repo, each with the date it was opened, and a 30-day
+  merge/close activity snapshot. Every open epic is marked, and one that has sub-issues
+  lists them, dated, in a collapsible block under its repo's table. From public GitHub
+  metadata only. The public, auto-generated sibling of the LAN-only
   editorial report (the older `fleet-reports/2026-07-01-*.md` archive is the
   hand-written kind).
 - **Code census** — a *re-cut* of the language census that counts `CLAUDE.md`-family
@@ -257,6 +260,11 @@ its cap does the same.
   epic's tree; otherwise it is loose (with an issue, or with none). The *trace to an
   epic* share is the report's headline. "De-facto epics" are loose issues that many
   PRs cite — candidates for the label or a parent.
+- **Work items are listed, with dates.** Each epic's section carries two collapsible
+  lists: its sub-issue tree, every item with the date it was opened and (once closed)
+  closed, and its body checklist, each box shortened to one line. Closed epics get the
+  same lists under their table. Checklist text is printed in this report only: the
+  fleet report shows an epic's sub-issues and never its checklist (#375).
 - **Keep the face current.** A merged PR the report can attribute to an epic only
   because a comment on the epic cites it is flagged (⚠︎): neither the body nor a
   sub-issue names that work. When an epic closes with work spun out, link the
