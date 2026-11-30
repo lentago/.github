@@ -255,9 +255,12 @@ what the sweeper merges is `actions-routine` updates, and each of those edits a
 workflow file. Merging them unread is the trade recorded under Consequences,
 "What the rule trusts", which the maintainer accepted on 2026-11-17. Workflows
 write decides whether those merges go through, not which ones the gate allows.
-A wait between a release and its pull request (Dependabot's cooldown) would
-narrow that trade and is raised separately
-([#380](https://github.com/lentago/.github/issues/380)).
+A wait between a release and its pull request (Dependabot's cooldown) narrows
+that trade, and the operator set it at seven days the same day
+([#380](https://github.com/lentago/.github/issues/380)): every fleet
+repository's `dependabot.yml` carries `cooldown: default-days: 7`, so a version
+update is proposed only once its release is seven days old. Security updates
+are not delayed.
 
 The same day the sweeper's dry run gained a write probe
 ([#376](https://github.com/lentago/.github/issues/376)), which found that the
