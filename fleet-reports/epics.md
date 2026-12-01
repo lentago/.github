@@ -3,19 +3,19 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state. An **epic** here is a tracking issue: one labelled `epic`, or an open issue with sub-issues and no parent of its own. Progress is GitHub's own sub-issue count plus the issue's checklist, so an epic that is not kept up to date shows as not moving — that is the point. The sibling [fleet report](fleet-report.md) lists every open issue; this one asks what the issues add up to, and how much of the merged work they describe.
 
-**Generated:** 2026-12-01 00:22 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
+**Generated:** 2026-12-01 00:38 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
 
 ## Snapshot
 
 | Open epics | Closed epics (90d) | Open issues under an epic | Merged PRs (30d) | …that trace to an epic | …loose, with an issue | …loose, no issue | …bots |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| **24** | 13 | **146 / 194** (75%) | 460 | **226** (61% of non-bot) | 113 | 29 | 92 |
+| **24** | 13 | **146 / 195** (75%) | 461 | **226** (61% of non-bot) | 113 | 29 | 93 |
 
 The *trace to an epic* share is the headline: how much of the month's merged work the epics describe. The two loose columns are work that happened outside any epic — tracked by a stand-alone issue, or by nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. *Open issues under an epic* counts the issues other than the epics themselves; its complement is the list at the end.
 
 | Open issues, epics aside | Under an epic | Stand-alone, with a type | Stand-alone, untyped | Untyped, every open issue |
 |---:|---:|---:|---:|---:|
-| 194 | 146 (75%) | 48 (25%) | 0 (0%) | **0** |
+| 195 | 146 (75%) | 49 (25%) | 0 (0%) | **0** |
 
 An issue is described when it sits under an epic or carries a type; stand-alone work is expected, and a defect or a stale page does not need a parent. The first three shares add up to the whole. *Untyped* counts every open issue with no type, epics and their sub-issues included: nobody has triaged it. The number to drive down is that one, to zero, not the stand-alone share.
 
@@ -1393,7 +1393,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 
 ## Where the last 30 days went
 
-**460 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
+**461 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
 
 | Destination | PRs | Share |
 |-------------|----:|------:|
@@ -1419,8 +1419,8 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 3 | 1% |
 | [monarda#18](https://github.com/lentago/monarda/issues/18) Rung 2: the plain organization site, with a rescue import and editing without git — epic _(closed)_ | 3 | 1% |
 | [lupinus#33](https://github.com/lentago/lupinus/issues/33) Epic: adoption guide — Phase 2 (receipts for the near-Kits, and the template reconciled) _(closed)_ | 3 | 1% |
-| [kalmia#63](https://github.com/lentago/kalmia/issues/63) Complete the lunaria → brasenia rename through runtime _(closed)_ | 2 | 0% |
 | [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2 | 0% |
+| [kalmia#63](https://github.com/lentago/kalmia/issues/63) Complete the lunaria → brasenia rename through runtime _(closed)_ | 2 | 0% |
 | [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 1 | 0% |
 | [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 1 | 0% |
 | [.github#234](https://github.com/lentago/.github/issues/234) Enable Dependabot security updates fleet-wide (codified in terraform) _(closed)_ | 1 | 0% |
@@ -1428,7 +1428,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | Loose — closes or cites an issue outside any epic | 113 | 25% |
 | Loose — no issue reference at all | 29 | 6% |
 | Dependabot | 59 | 13% |
-| Fleet automation (report refreshes, template sync) | 33 | 7% |
+| Fleet automation (report refreshes, template sync) | 34 | 7% |
 
 ### De-facto epics
 
@@ -1471,7 +1471,7 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 
 ---
 
-## Open issues outside any epic — 48
+## Open issues outside any epic — 49
 
 The backlog the epics do not describe, sorted by kind. Stand-alone work is normal. What to look for here is an untyped issue (nobody has triaged it), several issues about one thing (a program without a parent), or an issue an epic already names (it should be linked under it).
 
@@ -1480,7 +1480,7 @@ The backlog the epics do not describe, sorted by kind. Stand-alone work is norma
 | Bug | 30 | 0 | 14 | 16 |
 | Feature | 99 | 15 | 74 | 10 |
 | Risk | 33 | 3 | 26 | 4 |
-| Debt | 56 | 6 | 32 | 18 |
+| Debt | 57 | 6 | 32 | 19 |
 | Untyped | 0 | 0 | 0 | 0 |
 
 **Bug** — 16
@@ -1522,8 +1522,9 @@ The backlog the epics do not describe, sorted by kind. Stand-alone work is norma
 - [site-pondviewlane-com#46](https://github.com/lentago/site-pondviewlane-com/issues/46) Flip Content-Security-Policy from Report-Only to enforcing _(opened 2026-08-16)_
 - [uvularia-demo-records#22](https://github.com/lentago/uvularia-demo-records/issues/22) Obligation ma-corp-annual-report is red: the deadline passed _(opened 2026-11-02)_
 
-**Debt** — 18
+**Debt** — 19
 
+- [.github#404](https://github.com/lentago/.github/issues/404) fleet-reports.yml: the refresh PR's fixed body draws the same two review findings every run _(opened 2026-12-01)_
 - [.github#368](https://github.com/lentago/.github/issues/368) voice.md: name the org profile's reader, and drop em-dashes from canonical blocks _(opened 2026-11-23)_
 - [.github#343](https://github.com/lentago/.github/issues/343) Disclosure surfaces that name only Claude, after ADR-0015 (peer worker runtimes) _(opened 2026-11-13)_
 - [drosera#319](https://github.com/lentago/drosera/issues/319) Pick up a betula token rotation without depending on a Terraform-touching merge _(opened 2026-11-04)_
