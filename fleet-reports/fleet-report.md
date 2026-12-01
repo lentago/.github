@@ -3,13 +3,13 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-01 02:13 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-01).
+**Generated:** 2026-12-01 02:30 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-01).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **214** | 470 | 248 | **174,117** | 2,718 (20 files) |
+| **214** | 471 | 249 | **174,117** | 2,718 (20 files) |
 
 The fleet's hand-maintained natural-language instruction surface (**2,718 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
@@ -685,8 +685,10 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 
 ## Activity — last 30 days
 
-**718 events**, one stream, newest first — 🟣 470 PRs merged · 🟢 248 issues closed
+**720 events**, one stream, newest first — 🟣 471 PRs merged · 🟢 249 issues closed
 
+- 🟢 2026-12-01 · [.github#412](https://github.com/lentago/.github/issues/412) — Hold fork-PR workflow runs for every outside contributor, not only first-timers
+- 🟣 2026-12-01 · [.github#411](https://github.com/lentago/.github/pull/411) — Weekly fleet reports refresh — 2026-12-01
 - 🟢 2026-12-01 · [.github#404](https://github.com/lentago/.github/issues/404) — fleet-reports.yml: the refresh PR's fixed body draws the same two review findings every run
 - 🟣 2026-12-01 · [.github#410](https://github.com/lentago/.github/pull/410) — Reviewer caller: pin shared-workflows v1.6.1 (refresh-PR exemption)
 - 🟣 2026-12-01 · [shared-workflows#122](https://github.com/lentago/shared-workflows/pull/122) — v1.6.1: the refresh-PR exemption, and internal refs at v1.6.1
@@ -1489,7 +1491,7 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,207 | 297 | 3,310 | 5,580 | 0 |
+| .github | 6,207 | 297 | 3,310 | 5,568 | 0 |
 | betula | 5,347 | 205 | 2,300 | 0 | 0 |
 | claytonia | 4,406 | 69 | 2,337 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
@@ -1509,15 +1511,15 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **63,244 lines of Markdown across 827 files**; only 4.3% is instruction-code.
+The fleet carries **63,232 lines of Markdown across 827 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
 | **Instructions** | 2,718 | 20 | **counted as code** |
-| Content / data | 11,584 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Content / data | 11,572 | 95 | payload (vault notes, recipes, test-sets) — excluded |
 | Documentation | 48,466 | 696 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **63,244** | **827** | |
+| **All Markdown** | **63,232** | **827** | |
 
 ---
 
