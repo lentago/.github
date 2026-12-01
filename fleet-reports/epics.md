@@ -3,13 +3,13 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state. An **epic** here is a tracking issue: one labelled `epic`, or an open issue with sub-issues and no parent of its own. Progress is GitHub's own sub-issue count plus the issue's checklist, so an epic that is not kept up to date shows as not moving — that is the point. The sibling [fleet report](fleet-report.md) lists every open issue; this one asks what the issues add up to, and how much of the merged work they describe.
 
-**Generated:** 2026-12-01 01:50 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
+**Generated:** 2026-12-01 02:13 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
 
 ## Snapshot
 
 | Open epics | Closed epics (90d) | Open issues under an epic | Merged PRs (30d) | …that trace to an epic | …loose, with an issue | …loose, no issue | …bots |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| **24** | 13 | **145 / 191** (76%) | 466 | **228** (61% of non-bot) | 115 | 29 | 94 |
+| **23** | 14 | **145 / 191** (76%) | 470 | **229** (61% of non-bot) | 117 | 29 | 95 |
 
 The *trace to an epic* share is the headline: how much of the month's merged work the epics describe. The two loose columns are work that happened outside any epic — tracked by a stand-alone issue, or by nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. *Open issues under an epic* counts the issues other than the epics themselves; its complement is the list at the end.
 
@@ -21,7 +21,7 @@ An issue is described when it sits under an epic or carries a type; stand-alone 
 
 ---
 
-## Open epics — 24
+## Open epics — 23
 
 | Epic | Opened | Sub-issues closed | Checklist | PRs (30d) | Last activity |
 |------|-------|-------------------|-----------|----------:|---------------|
@@ -38,7 +38,6 @@ An issue is described when it sits under an epic or carries a type; stand-alone 
 | [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 2026-10-31 | `░░░░░░░░░░` 0/1 | 14/15 | 9 | 2026-11-30 |
 | [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 2026-08-16 | `████░░░░░░` 18/51 | 8/8 | 7 | 2026-11-30 |
 | [kalmia#406](https://github.com/lentago/kalmia/issues/406) Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 2026-11-30 | `░░░░░░░░░░` 0/6 | — | 6 | 2026-11-30 |
-| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 | `██████████` 4/4 | 4/5 | 5 | 2026-12-01 |
 | [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 2026-10-30 | `████░░░░░░` 5/12 | — | 5 | 2026-11-04 |
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 2026-11-13 | `██████████` 1/1 | 3/4 | 5 | 2026-11-19 |
 | [epigaea#625](https://github.com/lentago/epigaea/issues/625) SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 | `░░░░░░░░░░` 0/4 | — | 5 | 2026-11-30 |
@@ -601,43 +600,6 @@ Progress: **5/5** sub-issues closed · checklist **5/5** · **11** PRs merged in
 - 2026-11-18 · [.github#350](https://github.com/lentago/.github/pull/350) — Create the main-only dependabot-merge environment for the Dependabot sweeper's token
 - 2026-11-18 · [.github#347](https://github.com/lentago/.github/pull/347) — ADR-0016: Dependabot patch and minor updates merge on a deterministic gate
 - 2026-11-18 · [.github#290](https://github.com/lentago/.github/pull/290) — feat(fleet-report): per-site error budgets from drosera's SLO queries
-
-</details>
-
-### Issue types by kind: every issue is a Bug, Feature, Risk or Debt
-
-[.github#390](https://github.com/lentago/.github/issues/390) · opened 2026-11-30 · last activity 2026-12-01
-
-> As the Lentago operator, I want every issue to say what kind of work it is, so that the work no epic describes is still sorted, and the fleet reports can show how much of the backlog is defects, new capability, exposure or upkeep.
-
-Progress: **4/4** sub-issues closed · checklist **4/5** · **5** PRs merged in the window
-
-<details><summary>Work items — 4 of 4 closed</summary>
-
-- ✅ [.github#391](https://github.com/lentago/.github/issues/391) Fleet reports: show each issue's type and count the untyped ones _(opened 2026-11-30, closed 2026-11-30)_
-- ✅ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30, closed 2026-12-01)_
-- ✅ [kalmia#407](https://github.com/lentago/kalmia/issues/407) gh-issue: accept an issue type _(opened 2026-11-30, closed 2026-12-01)_
-- ✅ [shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118) Fleet rules: every issue gets an issue type when it is filed _(opened 2026-11-30, closed 2026-11-30)_
-
-</details>
-
-<details><summary>Checklist — 4 of 5 done</summary>
-
-- ✅ Org types: Risk and Debt added and Task turned off on 2026-11-30 (by API, once the maintainer added the admin:org scope to the session's…
-- ✅ Every open issue in the fleet given a type on 2026-11-30: 99 Feature, 58 Debt, 33 Risk, 28 Bug, none untyped (the table is in the first…
-- ✅ The fleet reports show each issue's type and count the untyped ones ([#391](https://github.com/lentago/.github/issues/391), merged as PR [#394](https://github.com/lentago/.github/issues/394) on 2026-11-30; the published reports change at…
-- ✅ The filing rule in the canonical fleet rules and its mirror: every issue gets a type when it is filed ([shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118), merged…
-- ⬜ The fleet's own automation that files issues sets a type: the renewal calendar does ([#393](https://github.com/lentago/.github/issues/393), merged as PR [#396](https://github.com/lentago/.github/issues/396); whether the workflow's…
-
-</details>
-
-<details><summary>Merged PRs attributed (30d)</summary>
-
-- 2026-12-01 · [.github#408](https://github.com/lentago/.github/pull/408) — Epics report: Last activity comes from work, not from edits
-- 2026-12-01 · [kalmia#408](https://github.com/lentago/kalmia/pull/408) — gh-issue: accept an issue type
-- 2026-12-01 · [.github#396](https://github.com/lentago/.github/pull/396) — renewal-calendar: file reminder issues with an issue type
-- 2026-11-30 · [.github#394](https://github.com/lentago/.github/pull/394) — Fleet reports: show each issue's type and count the untyped ones
-- 2026-11-30 · [shared-workflows#119](https://github.com/lentago/shared-workflows/pull/119) — Fleet rules: every issue gets an issue type when it is filed
 
 </details>
 
@@ -1214,10 +1176,11 @@ Progress: **3/10** sub-issues closed · **13** PRs merged in the window
 
 ---
 
-## Closed in the last 90 days — 13
+## Closed in the last 90 days — 14
 
 | Closed | Epic | Opened | Sub-issues | Still open underneath | PRs (30d) |
 |--------|------|--------|-----------:|----------------------:|----------:|
+| 2026-12-01 | [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 | 4 | 0 | 6 |
 | 2026-11-29 | [monarda#18](https://github.com/lentago/monarda/issues/18) Rung 2: the plain organization site, with a rescue import and editing without git — epic | 2026-10-12 | 5 | 0 | 3 |
 | 2026-11-04 | [.github#234](https://github.com/lentago/.github/issues/234) Enable Dependabot security updates fleet-wide (codified in terraform) | 2026-10-07 | 4 | 0 | 1 |
 | 2026-11-04 | [.github#237](https://github.com/lentago/.github/issues/237) Retire DeepWiki across the fleet | 2026-10-07 | 0 | 0 | 0 |
@@ -1233,6 +1196,25 @@ Progress: **3/10** sub-issues closed · **13** PRs merged in the window
 | 2026-10-04 | [.github#192](https://github.com/lentago/.github/issues/192) Epic: reposition every reader-facing surface to the pro-bono practice, one reader, one voice (ADR-0008) | 2026-09-30 | 0 | 0 | 0 |
 
 A closed epic with open sub-issues is a hand-off: the work was spun out and still owes a result. Each closed epic's work items follow, newest closure first.
+
+<details><summary><b>.github#390</b> · Issue types by kind: every issue is a Bug, Feature, Risk or Debt · opened 2026-11-30 · closed 2026-12-01 · 4 of 4 work items closed</summary>
+
+- ✅ [.github#391](https://github.com/lentago/.github/issues/391) Fleet reports: show each issue's type and count the untyped ones _(opened 2026-11-30, closed 2026-11-30)_
+- ✅ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30, closed 2026-12-01)_
+- ✅ [kalmia#407](https://github.com/lentago/kalmia/issues/407) gh-issue: accept an issue type _(opened 2026-11-30, closed 2026-12-01)_
+- ✅ [shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118) Fleet rules: every issue gets an issue type when it is filed _(opened 2026-11-30, closed 2026-11-30)_
+
+</details>
+
+<details><summary>Checklist — 5 of 5 done</summary>
+
+- ✅ Org types: Risk and Debt added and Task turned off on 2026-11-30 (by API, once the maintainer added the admin:org scope to the session's…
+- ✅ Every open issue in the fleet given a type on 2026-11-30: 99 Feature, 58 Debt, 33 Risk, 28 Bug, none untyped (the table is in the first…
+- ✅ The fleet reports show each issue's type and count the untyped ones ([#391](https://github.com/lentago/.github/issues/391), merged as PR [#394](https://github.com/lentago/.github/issues/394) on 2026-11-30; the published reports change at…
+- ✅ The filing rule in the canonical fleet rules and its mirror: every issue gets a type when it is filed ([shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118), merged…
+- ✅ The fleet's own automation that files issues sets a type: the renewal calendar ([#393](https://github.com/lentago/.github/issues/393), PR [#396](https://github.com/lentago/.github/issues/396)) and the gh-issue helper ([kalmia#407](https://github.com/lentago/kalmia/issues/407)…
+
+</details>
 
 <details><summary><b>monarda#18</b> · Rung 2: the plain organization site, with a rescue import and editing without git — epic · opened 2026-10-12 · closed 2026-11-29 · 5 of 5 work items closed</summary>
 
@@ -1395,7 +1377,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 
 ## Where the last 30 days went
 
-**466 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
+**470 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
 
 | Destination | PRs | Share |
 |-------------|----:|------:|
@@ -1410,9 +1392,9 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | [betula#74](https://github.com/lentago/betula/issues/74) Roadmap: core/client split — Firewalla and solidago (AWS) as peer collector clients | 10 | 2% |
 | [epigaea#548](https://github.com/lentago/epigaea/issues/548) Signage: cards, labels and sheets posted at the point of use | 9 | 2% |
 | [.github#286](https://github.com/lentago/.github/issues/286) Fleet secrets handling (ADR-0011): the follow-through | 9 | 2% |
-| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 7 | 2% |
+| [.github#134](https://github.com/lentago/.github/issues/134) Offerings roadmap — tracking epic (refreshed 2026-10-06) | 7 | 1% |
+| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt _(closed)_ | 6 | 1% |
 | [kalmia#406](https://github.com/lentago/kalmia/issues/406) Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 6 | 1% |
-| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 5 | 1% |
 | [epigaea#625](https://github.com/lentago/epigaea/issues/625) SMS awareness: a near-real-time two-way copy of the phone's messages | 5 | 1% |
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 5 | 1% |
 | [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 5 | 1% |
@@ -1426,11 +1408,11 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 1 | 0% |
 | [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 1 | 0% |
 | [.github#234](https://github.com/lentago/.github/issues/234) Enable Dependabot security updates fleet-wide (codified in terraform) _(closed)_ | 1 | 0% |
-| **All epics** | **228** | **49%** |
-| Loose — closes or cites an issue outside any epic | 115 | 25% |
+| **All epics** | **229** | **49%** |
+| Loose — closes or cites an issue outside any epic | 117 | 25% |
 | Loose — no issue reference at all | 29 | 6% |
 | Dependabot | 59 | 13% |
-| Fleet automation (report refreshes, template sync) | 35 | 8% |
+| Fleet automation (report refreshes, template sync) | 36 | 8% |
 
 ### De-facto epics
 
@@ -1455,12 +1437,12 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 | .github | 11 | 0 | **11** |
 | solidago | 11 | 0 | **11** |
 | claytonia | 11 | 0 | **11** |
+| shared-workflows | 5 | 0 | **5** |
 | drosera | 4 | 1 | **5** |
 | brasenia | 3 | 2 | **5** |
 | monarda | 3 | 1 | **4** |
 | site-lentago-dev | 3 | 0 | **3** |
 | uvularia | 2 | 1 | **3** |
-| shared-workflows | 3 | 0 | **3** |
 | betula | 3 | 0 | **3** |
 | site-icecreamtofightwith-com | 1 | 1 | **2** |
 | lupinus | 2 | 0 | **2** |
@@ -1482,7 +1464,7 @@ The backlog the epics do not describe, sorted by kind. Stand-alone work is norma
 | Bug | 28 | 0 | 14 | 14 |
 | Feature | 98 | 15 | 73 | 10 |
 | Risk | 33 | 3 | 26 | 4 |
-| Debt | 56 | 6 | 32 | 18 |
+| Debt | 55 | 5 | 32 | 18 |
 | Untyped | 0 | 0 | 0 | 0 |
 
 **Bug** — 14
