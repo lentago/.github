@@ -87,7 +87,7 @@ CI does: `python3 ci/validate.py`):
 | `census` | `metrics/generate-fleet-reports.py` imports; its data/code and markdown classifiers route known paths correctly |
 | `budget` | the fleet report's site error-budget section sends its pinned copy of drosera's SLO PromQL (CI does not read drosera, so upstream drift is not caught here), counts burn stretches right, and degrades to one "Unavailable" line, never an exception, on a missing token, a failed query or an unexpected response |
 | `sweeper` | `fleet-ops/dependabot-sweeper.py`'s gate (ADR-0016) still decides known cases right: majors, 0.x minors, missing metadata, foreign or unverified commits and the sweeper's own files are refused, and a green patch/minor group passes. A wrong pass here is a merge. Its audit recognises exactly the trailer the sweeper writes, not a quoted one, and flags a marked merge Dependabot didn't author. Its dry-run write probe never reads an unknown status, or an unrefused control, as permission |
-| `reports` | the weekly reports render issues and epics as documented, on fixed data: every open issue carries its type and opened date, an issue with no type is counted as untyped, each epic's work items (dated sub-issues, and in the epics report its checklist) sit in a collapsible list that is closed again, checklist text is made safe to print, the fleet report prints no checklist text, and a search that fills its cap stops the run instead of publishing a short listing |
+| `reports` | the weekly reports render issues and epics as documented, on fixed data: every open issue carries its type and opened date, an issue with no type is counted as untyped, each epic's work items (dated sub-issues, and in the epics report its checklist) sit in a collapsible list that is closed again, checklist text is made safe to print, the fleet report prints no checklist text, an epic's last activity comes from merged work and sub-issue movement and never from an edit to the issue, and a search that fills its cap stops the run instead of publishing a short listing |
 | `register` | `fleet-reports/incidents.md` is reproducible from `fleet-reports/incidents/` — it is generated, never hand-edited |
 
 **Relative markdown links are not checked here.** That check lived in `validate.py`
@@ -279,6 +279,12 @@ its cap does the same.
   closed, and its body checklist, each box shortened to one line. Closed epics get the
   same lists under their table. Checklist text is printed in this report only: the
   fleet report shows an epic's sub-issues and never its checklist (#375).
+- **Last activity is work, not edits.** (#402.) An epic's *Last activity* is the newest
+  of: the epic opened or closed, a sub-issue in its tree opened or closed, a PR
+  attributed to it merged. It is not the issue's `updated_at`, which moves on any edit
+  (a type, a label, a sub-issue link), so a housekeeping pass across the epics leaves
+  this column alone. Comments do not count: sessions comment under the operator's
+  login (#384), so a note cannot be told from progress.
 - **Keep the face current.** A merged PR the report can attribute to an epic only
   because a comment on the epic cites it is flagged (⚠︎): neither the body nor a
   sub-issue names that work. When an epic closes with work spun out, link the
