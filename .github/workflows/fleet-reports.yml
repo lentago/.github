@@ -130,8 +130,15 @@ jobs:
           else
             trigger="started by hand ($EVENT_NAME, by $ACTOR)"
           fi
-          if reason=$(grep -m1 -o '^_Unavailable this run: [^.]*' fleet-reports/fleet-report.md); then
-            budget="The site error-budget section is unavailable this run (${reason#_Unavailable this run: }); the rest of the report is unaffected."
+          # The whole reason, which can itself contain dots (a hostname in an error):
+          # strip the generator's fixed prefix and suffix, not at the first period.
+          if line=$(grep -m1 '^_Unavailable this run: ' fleet-reports/fleet-report.md); then
+            reason=${line#_Unavailable this run: }
+            reason=${reason%. The rest of the report is unaffected._}
+            case "$reason" in
+              "not configured."*) reason="not configured: the optional Grafana token is unset" ;;
+            esac
+            budget="The site error-budget section is unavailable this run ($reason); the rest of the report is unaffected."
           else
             budget="The site error-budget section carries this run's figures."
           fi
