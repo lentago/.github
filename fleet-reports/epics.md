@@ -3,13 +3,13 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state. An **epic** here is a tracking issue: one labelled `epic`, or an open issue with sub-issues and no parent of its own. Progress is GitHub's own sub-issue count plus the issue's checklist, so an epic that is not kept up to date shows as not moving — that is the point. The sibling [fleet report](fleet-report.md) lists every open issue; this one asks what the issues add up to, and how much of the merged work they describe.
 
-**Generated:** 2026-12-01 02:13 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
+**Generated:** 2026-12-01 02:30 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
 
 ## Snapshot
 
 | Open epics | Closed epics (90d) | Open issues under an epic | Merged PRs (30d) | …that trace to an epic | …loose, with an issue | …loose, no issue | …bots |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| **23** | 14 | **145 / 191** (76%) | 470 | **229** (61% of non-bot) | 117 | 29 | 95 |
+| **23** | 14 | **145 / 191** (76%) | 471 | **229** (61% of non-bot) | 117 | 29 | 96 |
 
 The *trace to an epic* share is the headline: how much of the month's merged work the epics describe. The two loose columns are work that happened outside any epic — tracked by a stand-alone issue, or by nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. *Open issues under an epic* counts the issues other than the epics themselves; its complement is the list at the end.
 
@@ -1377,7 +1377,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 
 ## Where the last 30 days went
 
-**470 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
+**471 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
 
 | Destination | PRs | Share |
 |-------------|----:|------:|
@@ -1412,7 +1412,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | Loose — closes or cites an issue outside any epic | 117 | 25% |
 | Loose — no issue reference at all | 29 | 6% |
 | Dependabot | 59 | 13% |
-| Fleet automation (report refreshes, template sync) | 36 | 8% |
+| Fleet automation (report refreshes, template sync) | 37 | 8% |
 
 ### De-facto epics
 
