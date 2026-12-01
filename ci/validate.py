@@ -42,6 +42,10 @@ org landing page. Those have real failure modes, and this asserts against them:
             merged work and sub-issue movement and never from an edit to the issue,
             and a search that fills its cap stops the run instead of publishing a
             short listing.
+  renewals  the renewal calendar's filing step (.github/workflows/renewal-calendar.yml)
+            files nothing when its open-issue listing fails or fills its limit,
+            and otherwise files only the reminders whose marker is not already in
+            an open issue (#399). The step's own script runs against a stub gh.
   register  fleet-reports/incidents.md is reproducible from fleet-reports/incidents/.
             It is generated, not hand-authored; a hand-edit here is a change that the
             next weekly refresh silently reverts.
@@ -1272,6 +1276,98 @@ def check_report_rendering():
                         f"against: gh search {', '.join(short)}")
 
 
+# ------------------------------------------------------------------ renewals
+RENEWAL_WORKFLOW = ".github/workflows/renewal-calendar.yml"
+RENEWAL_STEP = "Open tracking issues (deduped on marker)"
+
+def _step_script(rel, step_name):
+    """The `run: |` block of the named step, dedented, read without a YAML parser
+    (CI's Python has none). Returns None when the step or its block is missing."""
+    lines = open(os.path.join(ROOT, rel)).read().splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == f"- name: {step_name}":
+            break
+    else:
+        return None
+    for j in range(i + 1, len(lines)):
+        if lines[j].strip().startswith("- name:"):
+            return None
+        if lines[j].strip() == "run: |":
+            key_indent = len(lines[j]) - len(lines[j].lstrip())
+            block = []
+            for line in lines[j + 1:]:
+                if line.strip() and len(line) - len(line.lstrip()) <= key_indent:
+                    break
+                block.append(line)
+            indent = min(len(l) - len(l.lstrip()) for l in block if l.strip())
+            return "\n".join(l[indent:] for l in block) + "\n"
+    return None
+
+
+RENEWAL_STUB = r"""#!/bin/bash
+echo "$*" >>"$STUB_LOG"
+case "$1 $2" in
+    "issue list") [ -z "${STUB_LIST_FAIL:-}" ] || { echo "HTTP 502" >&2; exit 1; }; cat "$STUB_LIST" ;;
+    "issue create") echo "https://github.com/lentago/.github/issues/900" ;;
+    "issue edit") exit 0 ;;
+esac
+"""
+
+def check_renewal_dedup():
+    script = _step_script(RENEWAL_WORKFLOW, RENEWAL_STEP)
+    if script is None:
+        fail("renewals", f"{RENEWAL_WORKFLOW}: no step named {RENEWAL_STEP!r} with a `run: |` block")
+        return
+    # The full-listing case is sized from the step's own limit, so raising the limit
+    # there keeps this case testing it.
+    m = re.search(r"^limit=(\d+)$", script, re.M)
+    if not m:
+        fail("renewals", f"{RENEWAL_WORKFLOW}: the filing step sets no `limit=<n>` for its listing")
+        return
+    limit = int(m.group(1))
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "bin"))
+        stub = os.path.join(tmp, "bin", "gh")
+        with open(stub, "w") as f:
+            f.write(RENEWAL_STUB)
+        os.chmod(stub, 0o755)
+        step = os.path.join(tmp, "step.sh")
+        with open(step, "w") as f:
+            f.write(script.replace("/tmp/", tmp + "/"))
+        due = [{"marker": f"renewal:item-{n}:2027-01-01", "title": f"Renew item {n}",
+                "body": f"<!-- renewal:item-{n}:2027-01-01 -->"} for n in (1, 2)]
+        with open(os.path.join(tmp, "due.json"), "w") as f:
+            json.dump(due, f)
+        log, listing = os.path.join(tmp, "stub.log"), os.path.join(tmp, "list.json")
+
+        def run(bodies, list_fails=False):
+            with open(listing, "w") as f:
+                json.dump([{"body": b} for b in bodies], f)
+            open(log, "w").close()
+            env = dict(os.environ, PATH=os.path.join(tmp, "bin") + os.pathsep + os.environ["PATH"],
+                       STUB_LOG=log, STUB_LIST=listing, STUB_LIST_FAIL="1" if list_fails else "")
+            # GitHub Actions runs a `run:` block as `bash -e -o pipefail`.
+            rc = subprocess.run(["bash", "-e", "-o", "pipefail", step], env=env,
+                                capture_output=True, text=True).returncode
+            calls = open(log).read().splitlines()
+            return rc, [c for c in calls if c.startswith("issue create")], \
+                [c for c in calls if c.startswith("issue edit")]
+
+        rc, created, _ = run([], list_fails=True)
+        if rc == 0 or created:
+            fail("renewals", f"a failed open-issue listing must stop the step before anything is filed "
+                             f"— exit {rc}, {len(created)} filed")
+        rc, created, _ = run(["unrelated"] * limit)
+        if rc == 0 or created:
+            fail("renewals", f"a listing that fills its limit must stop the step before anything is filed "
+                             f"— exit {rc}, {len(created)} filed")
+        rc, created, edited = run(["text", "an open reminder <!-- renewal:item-1:2027-01-01 -->"])
+        if rc != 0 or len(created) != 1 or "Renew item 2" not in created[0]:
+            fail("renewals", f"with item 1 already open, only item 2 must be filed — exit {rc}, filed {created}")
+        if edited != ["issue edit https://github.com/lentago/.github/issues/900 --type Risk"]:
+            fail("renewals", f"a filed reminder must be typed Risk — got {edited}")
+
+
 # ------------------------------------------------------------------ main
 CHECKS = [
     ("configs", check_fleet_ops_configs),
@@ -1281,6 +1377,7 @@ CHECKS = [
     ("budget", check_error_budget_section),
     ("sweeper", check_sweeper_gate),
     ("reports", check_report_rendering),
+    ("renewals", check_renewal_dedup),
     ("register", check_incident_register_reproducible),
 ]
 

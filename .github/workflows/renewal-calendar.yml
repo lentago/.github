@@ -73,8 +73,19 @@ jobs:
           set -euo pipefail
           # One fetch of every open issue body; dedup is a substring test on the
           # marker the checker embeds, so an already-open reminder is skipped.
-          gh issue list --state open --limit 500 --json body \
-            --jq '.[].body' > /tmp/open-bodies.txt || true
+          # The listing must be whole before anything is filed (#399): a failed
+          # call stops the step (set -e), and a listing that fills its limit may
+          # have dropped an open reminder, so it stops the step too. Either way
+          # nothing is filed, and tomorrow's run tries again.
+          limit=1000
+          gh issue list --state open --limit "$limit" --json body > /tmp/open.json
+          listed=$(jq 'length' /tmp/open.json)
+          if [ "$listed" -ge "$limit" ]; then
+            echo "::error::the open-issue listing filled its limit ($limit), so an open reminder may be missing from it; nothing was filed. Raise the limit in this step."
+            exit 1
+          fi
+          jq -r '.[].body' /tmp/open.json > /tmp/open-bodies.txt
+          echo "open issues checked for markers: $listed"
 
           jq -c '.[]' /tmp/due.json | while read -r item; do
             marker=$(jq -r '.marker' <<<"$item")
