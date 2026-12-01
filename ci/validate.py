@@ -1270,6 +1270,13 @@ def check_renewal_dedup():
     if script is None:
         fail("renewals", f"{RENEWAL_WORKFLOW}: no step named {RENEWAL_STEP!r} with a `run: |` block")
         return
+    # The full-listing case is sized from the step's own limit, so raising the limit
+    # there keeps this case testing it.
+    m = re.search(r"^limit=(\d+)$", script, re.M)
+    if not m:
+        fail("renewals", f"{RENEWAL_WORKFLOW}: the filing step sets no `limit=<n>` for its listing")
+        return
+    limit = int(m.group(1))
     with tempfile.TemporaryDirectory() as tmp:
         os.makedirs(os.path.join(tmp, "bin"))
         stub = os.path.join(tmp, "bin", "gh")
@@ -1302,7 +1309,7 @@ def check_renewal_dedup():
         if rc == 0 or created:
             fail("renewals", f"a failed open-issue listing must stop the step before anything is filed "
                              f"— exit {rc}, {len(created)} filed")
-        rc, created, _ = run(["unrelated"] * 1000)
+        rc, created, _ = run(["unrelated"] * limit)
         if rc == 0 or created:
             fail("renewals", f"a listing that fills its limit must stop the step before anything is filed "
                              f"— exit {rc}, {len(created)} filed")
