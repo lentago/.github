@@ -250,6 +250,14 @@ def get_issue_data(cutoff_iso, fleet_names, open_issues):
     return open_issues, recent_closed, prs, recent_open
 
 # ---------------------------------------------------------------- report sections
+# What the fleet report says about its own contents. It prints issue and pull-request titles as
+# written and filters nothing, so this must not promise that on-prem detail is absent (#375).
+FLEET_SCOPE_NOTE = ("Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and "
+                    "`cloc` over public repo contents) and from availability probes of the public sites. Issue "
+                    "and pull-request titles are printed as written, so they can name hosts, guests and other "
+                    "on-prem detail (on-prem: the machines in our own building) that is already public on the "
+                    "issue itself.")
+
 def issue_type(i):
     """The issue's GitHub issue type by name, or None: an issue with no type has not been triaged."""
     return (i.get("issueType") or {}).get("name") or None
@@ -619,9 +627,7 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
     L.append("")
     L.append("> [!NOTE]")
     L.append("> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). "
-             "Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public repo "
-             "contents) and the public sites' availability probes — no personal, security, or on-prem-internal detail is included (on-prem: the machines in our own building). A prettier, editorialised "
-             "copy renders on the on-prem LAN.")
+             f"{FLEET_SCOPE_NOTE} A prettier, editorialised copy renders on the on-prem LAN.")
     L.append("")
     L.append(f"**Generated:** {ts} · Scope: the **{len(repos)} active** `lentago` repos "
              f"(archived repos frozen &amp; excluded) · Activity window: last {ACTIVITY_WINDOW_DAYS} days "
@@ -656,8 +662,8 @@ def render_report(fleet, per_repo, instr_files, LBL, repos, ts, cutoff,
              "is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native "
              "sub-issue links (see the [epics report](epics.md)); activity from "
              f"`gh search prs --owner lentago --merged` and closed issues filtered to the {ACTIVITY_WINDOW_DAYS}-day "
-             "window. Public metadata only — no transcript harvest, ops items, or on-prem detail (those live in "
-             "the LAN copy).")
+             "window. Public GitHub metadata only, with titles printed as written: no transcript harvest "
+             "and no ops items (those live in the LAN copy).")
     L.append("- **Error budgets:** drosera's SLO-board and burn-rule PromQL over `probe_success`, sent to the "
              "Grafana Cloud stack's Prometheus data source through Grafana's data-source proxy with a read-only "
              f"Viewer token (`{GRAFANA_TOKEN_ENV}`). Without the token the section says so and the rest of the "

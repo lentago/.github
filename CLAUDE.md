@@ -198,7 +198,9 @@ section. It has three parts:
   opened, and a 30-day merge/close activity snapshot. A dash in the Type column is an
   issue nobody has triaged. Every open epic is marked, and one that has sub-issues
   lists them, dated, in a collapsible block under its repo's table. From public GitHub
-  metadata only. The public, auto-generated sibling of the LAN-only
+  metadata only, with titles printed as written: the report filters nothing, so a title
+  that names a host or a guest appears as it does on the issue, and the header says so
+  (#375, decided 2026-11-30). The public, auto-generated sibling of the LAN-only
   editorial report (the older `fleet-reports/2026-07-01-*.md` archive is the
   hand-written kind).
 - **Code census** — a *re-cut* of the language census that counts `CLAUDE.md`-family
@@ -316,9 +318,10 @@ a wrong yes/no silently corrupts the metric while an absent one just leaves the
 question open. The register renders the per-incident value plus a fleet-wide
 yes/no/unknown tally.
 
-**Policy exception — incident reports are published verbatim.** Unlike
-`fleet-report.md` (public metadata only, *"no on-prem-internal detail"*), the
-incident reports **deliberately keep their on-prem-internal architecture detail**
+**Policy exception — incident reports are published verbatim.** `fleet-report.md`
+draws on public GitHub metadata only and carries on-prem detail just where a public
+title already does. The
+incident reports go further: they **deliberately keep their on-prem-internal architecture detail**
 (container IDs, Proxmox/`pct`/`root@pam`/`vzdump`, hostnames) — that specificity
 *is* the CTO-methodology value, and this is a **public** repo by design (Chris's
 call, 2026-07-13). The one hard line: **never** a credential, key, private IP-plus-

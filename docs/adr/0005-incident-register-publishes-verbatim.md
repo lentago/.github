@@ -11,6 +11,11 @@ This repo is **public**. The obvious instinct is to sanitize before publishing, 
 the weekly `fleet-report.md` is scoped to public metadata only ("no homelab-internal
 detail").
 
+> **Note, 2026-11-30 ([#375](https://github.com/lentago/.github/issues/375)).** The fleet
+> report's header no longer makes that claim. The report prints public issue and
+> pull-request titles as written, and its header now says so. The decision below is
+> unchanged.
+
 The question is whether the incident reports should follow the same sanitize-first rule
 or keep their detail.
 
