@@ -76,7 +76,7 @@ renewals:
       is ours, migrating providers is possible but not instant — hence the lead.
 
   - id: credential-fleet-admin-pat
-    name: "FLEET_ADMIN_TOKEN — classic PAT expiry (cjpitzi)"
+    name: "FLEET_ADMIN_TOKEN — classic PAT expiry"
     category: credential
     next_due: 2027-12-01
     cadence: one-off
