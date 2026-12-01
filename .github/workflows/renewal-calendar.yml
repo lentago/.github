@@ -12,6 +12,10 @@
 # (fleet-reports/lock-in/TEMPLATE.md). The companion self-audit is
 # fleet-reports/lock-in-ledger.md.
 #
+# Each reminder is filed with the issue type `Risk` (the fleet types every issue;
+# see shared-workflows/CLAUDE.md, "Issue types"). If the type cannot be set, the
+# reminder is still filed and the run warns.
+#
 # Auth: issue creation uses the default GITHUB_TOKEN. The org's block on
 # GITHUB_TOKEN is specific to *pull requests*; creating issues is allowed, so
 # unlike the weekly fleet-reports workflow this needs no PAT.
@@ -81,5 +85,10 @@ jobs:
               continue
             fi
             echo "creating: $title"
-            gh issue create --title "$title" --body "$body"
+            url=$(gh issue create --title "$title" --body "$body")
+            echo "$url"
+            # The type is set in a second call so that a refusal can never cost the
+            # reminder itself, or file it twice. A lapsing renewal is an exposure.
+            gh issue edit "$url" --type Risk \
+              || echo "::warning::filed $url without an issue type; set it by hand (gh issue edit --type Risk)"
           done
