@@ -38,6 +38,12 @@ name: Weekly fleet reports
 #        fleet-report.md shows the table rather than the note (ADR-0011 rule 5).
 #   Rotate: mint a new token, `gh secret set` again, delete the old token.
 #   Revoke: delete the token in the stack; the table falls back to an error note.
+#
+# The refresh PR closes no issue: it is scheduled upkeep with no tracking issue.
+# Its body says so, says why the change goes through a pull request and what can
+# differ between runs, and names how this run was started and how the error-budget
+# section came out, so the AI review need not ask the same two questions each week
+# (#404).
 
 on:
   schedule:
@@ -98,6 +104,10 @@ jobs:
         run: python3 metrics/generate-fleet-reports.py --out-dir .
 
       - name: Open auto-merging PR if anything changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           FILES="fleet-reports/fleet-report.md fleet-reports/epics.md fleet-reports/incidents.md"
@@ -114,9 +124,33 @@ jobs:
           git commit -m "Weekly fleet reports refresh — $D" \
                      -m "Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
           git push -u origin "$BR"
+          # --- the PR body (#404): fixed text, then this run's facts
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            trigger="started by the Monday schedule"
+          else
+            trigger="started by hand ($EVENT_NAME, by $ACTOR)"
+          fi
+          if reason=$(grep -m1 -o '^_Unavailable this run: [^.]*' fleet-reports/fleet-report.md); then
+            budget="The site error-budget section is unavailable this run (${reason#_Unavailable this run: }); the rest of the report is unaffected."
+          else
+            budget="The site error-budget section carries this run's figures."
+          fi
+          {
+            printf '%s\n\n' "Weekly refresh of the three generated fleet reports, $trigger: $RUN_URL"
+            cat <<'EOF'
+          **What changes.** `fleet-reports/fleet-report.md` (open issues by repo with their type and date, the 30-day activity list, site error budgets and the code census), `fleet-reports/epics.md` (tracking issues, their work items and the merged PRs attributed to each) and `fleet-reports/incidents.md` (the incident register, rebuilt from `fleet-reports/incidents/`) are regenerated from the fleet's public state by `metrics/generate-fleet-reports.py`. Nothing is edited by hand. A finding about what a report says is a change to the generator, or to the issues and pull requests it reads, not to this PR.
+
+          **Why a pull request.** `main` takes changes only through pull requests that pass the required checks, and this PR is the record of what the published reports said this week. The workflow arms auto-merge on the commit it pushed, so the checks gate the merge. It usually merges before the AI review posts; the review is triaged on the PR afterwards.
+
+          **No issue to close.** The refresh is scheduled upkeep with no tracking issue, so this PR closes none, by design.
+
+          **What can differ between runs.** The counts move with the fleet's issues, pull requests and code. The error-budget section depends on an optional token and reads "Unavailable" without it or when the query fails. Every file's Generated line changes on every run; the incident register's rows change only when a report under `fleet-reports/incidents/` does.
+          EOF
+            printf '\n%s\n' "**This run.** $budget"
+          } > /tmp/pr-body.md
           gh pr create --base main --head "$BR" \
             --title "Weekly fleet reports refresh — $D" \
-            --body "Automated weekly regeneration of \`fleet-reports/fleet-report.md\` (combined issue report + code census, from public GitHub metadata + \`cloc\`), \`fleet-reports/epics.md\` (tracking issues, sub-issue progress, and the merged PRs attributed to each) and \`fleet-reports/incidents.md\` (the incident register, from the report files under \`fleet-reports/incidents/\`). Produced by \`.github/workflows/fleet-reports.yml\`."
+            --body-file /tmp/pr-body.md
           # Arm auto-merge on the commit this step just pushed, and no other
           # (ADR-0014 point 5). If arming fails, the step fails: it never
           # merges directly.
