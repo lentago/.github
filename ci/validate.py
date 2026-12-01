@@ -1198,6 +1198,27 @@ def check_report_rendering():
             ("last activity 2026-11-20", "the epic's section shows the PR's merge date")):
         if needle not in with_pr:
             fail("reports", f"epics report: {why} — missing {needle!r}")
+    # A PR the epic knows only from a comment on it is flagged ⚠︎ and moves nothing;
+    # one that a comment cites and that also names the epic is ordinary work.
+    def pr(n, day, body):
+        return {"repository": {"name": "kalmia"}, "number": n, "title": f"PR {n}", "body": body,
+                "closedAt": f"{day}T12:00:00Z", "author": {"login": "cpitzi"},
+                "url": f"https://github.com/lentago/kalmia/pull/{n}"}
+    noted = [dict(e, cites_comments={("kalmia", 51), ("kalmia", 52)})
+             if (e["repo"], e["number"]) == (".github", 1) else e for e in epics]
+    only_comment = pr(51, "2026-11-25", "Unrelated change")
+    named_too = pr(52, "2026-11-27", "Part of lentago/.github#1")
+    for merged_prs, needles in (
+            ([only_comment], ("| 1 ⚠︎ 1 known from comments only | 2026-11-09 |", "last activity 2026-11-09")),
+            ([only_comment, named_too],
+             ("| 2 ⚠︎ 1 known from comments only | 2026-11-27 |", "last activity 2026-11-27"))):
+        out = gen.build_epics_report("2026-11-30 00:00 UTC", "2026-10-31T00:00:00Z", repos, open_issues,
+                                     noted, merged_prs, gen.attribute_prs(merged_prs, noted))
+        for needle in needles:
+            if needle not in out:
+                fail("reports", "epics report: a PR known only from a comment on the epic is flagged and does "
+                                "not move its last activity, and one the epic also has from elsewhere does — "
+                                f"missing {needle!r}")
 
     # --- the fleet report's header describes what it prints: titles as written, nothing filtered (#375)
     note = gen.FLEET_SCOPE_NOTE

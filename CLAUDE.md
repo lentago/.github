@@ -284,7 +284,8 @@ its cap does the same.
   attributed to it merged. It is not the issue's `updated_at`, which moves on any edit
   (a type, a label, a sub-issue link), so a housekeeping pass across the epics leaves
   this column alone. Comments do not count: sessions comment under the operator's
-  login (#384), so a note cannot be told from progress.
+  login (#384), so a note cannot be told from progress. Nor does a merged PR the epic
+  knows only from a comment on it (the ⚠︎ count).
 - **Keep the face current.** A merged PR the report can attribute to an epic only
   because a comment on the epic cites it is flagged (⚠︎): neither the body nor a
   sub-issue names that work. When an epic closes with work spun out, link the
