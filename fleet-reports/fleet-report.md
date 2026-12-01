@@ -1,23 +1,23 @@
 # Lentago Labs Fleet Report
 
 > [!NOTE]
-> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public repo contents) and the public sites' availability probes — no personal, security, or on-prem-internal detail is included (on-prem: the machines in our own building). A prettier, editorialised copy renders on the on-prem LAN.
+> **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-01 00:10 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-01).
+**Generated:** 2026-12-01 00:22 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-01).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **218** | 456 | 239 | **173,735** | 2,701 (20 files) |
+| **218** | 460 | 242 | **173,750** | 2,704 (20 files) |
 
-The fleet's hand-maintained natural-language instruction surface (**2,701 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
+The fleet's hand-maintained natural-language instruction surface (**2,704 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
 ---
 
 ## Open issues — 218 across 18 repos
 
-**By type:** 28 Bug · 99 Feature · 33 Risk · 58 Debt · **0 untyped**
+**By type:** 30 Bug · 99 Feature · 33 Risk · 56 Debt · **0 untyped**
 
 *Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **24** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
 
@@ -25,10 +25,10 @@ The fleet's hand-maintained natural-language instruction surface (**2,701 lines*
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
-| [393](https://github.com/lentago/.github/issues/393) | Debt | renewal-calendar: file reminder issues with an issue type | 2026-11-30 |
+| [402](https://github.com/lentago/.github/issues/402) | Bug | Epics report: Last activity counts metadata edits, so a housekeeping pass makes every epic look active | 2026-12-01 |
+| [399](https://github.com/lentago/.github/issues/399) | Bug | renewal-calendar: a failed or cut issue listing files every open reminder again | 2026-12-01 |
 | [390](https://github.com/lentago/.github/issues/390) | Debt | **Epic** · Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 |
 | [384](https://github.com/lentago/.github/issues/384) | Risk | Local agent sessions act under the operator's login, so login-based holds cannot tell them apart | 2026-11-30 |
-| [375](https://github.com/lentago/.github/issues/375) | Debt | Fleet report: the header promises no on-prem-internal detail, but titles carry host names and guest IDs | 2026-11-30 |
 | [368](https://github.com/lentago/.github/issues/368) | Debt | voice.md: name the org profile's reader, and drop em-dashes from canonical blocks | 2026-11-23 |
 | [359](https://github.com/lentago/.github/issues/359) | Risk | Merge gate: enforce_admins so org owners can't pass the push allowlist unnamed | 2026-11-18 |
 | [346](https://github.com/lentago/.github/issues/346) | Feature | **Epic** · Auto-merge green Dependabot patch and minor updates fleet-wide | 2026-11-18 |
@@ -249,11 +249,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,701 lines*
 
 </details>
 
-<details><summary><b>Epic #390</b> · Issue types by kind: every issue is a Bug, Feature, Risk or Debt · opened 2026-11-30 · 2 of 4 work items closed</summary>
+<details><summary><b>Epic #390</b> · Issue types by kind: every issue is a Bug, Feature, Risk or Debt · opened 2026-11-30 · 3 of 4 work items closed</summary>
 
-- ⬜ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30)_
 - ⬜ [kalmia#407](https://github.com/lentago/kalmia/issues/407) gh-issue: accept an issue type _(opened 2026-11-30)_
 - ✅ [.github#391](https://github.com/lentago/.github/issues/391) Fleet reports: show each issue's type and count the untyped ones _(opened 2026-11-30, closed 2026-11-30)_
+- ✅ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30, closed 2026-12-01)_
 - ✅ [shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118) Fleet rules: every issue gets an issue type when it is filed _(opened 2026-11-30, closed 2026-11-30)_
 
 </details>
@@ -698,8 +698,15 @@ The fleet's hand-maintained natural-language instruction surface (**2,701 lines*
 
 ## Activity — last 30 days
 
-**695 events**, one stream, newest first — 🟣 456 PRs merged · 🟢 239 issues closed
+**702 events**, one stream, newest first — 🟣 460 PRs merged · 🟢 242 issues closed
 
+- 🟢 2026-12-01 · [.github#375](https://github.com/lentago/.github/issues/375) — Fleet report: the header promises no on-prem-internal detail, but titles carry host names and guest IDs
+- 🟣 2026-12-01 · [.github#398](https://github.com/lentago/.github/pull/398) — Fleet report: the header says titles are printed as written
+- 🟢 2026-12-01 · [.github#400](https://github.com/lentago/.github/issues/400) — renewals.yml: an entry's name carries an account handle, against the file's own rule
+- 🟣 2026-12-01 · [.github#401](https://github.com/lentago/.github/pull/401) — renewals.yml: drop the account handle from an entry's name
+- 🟢 2026-12-01 · [.github#393](https://github.com/lentago/.github/issues/393) — renewal-calendar: file reminder issues with an issue type
+- 🟣 2026-12-01 · [.github#396](https://github.com/lentago/.github/pull/396) — renewal-calendar: file reminder issues with an issue type
+- 🟣 2026-12-01 · [.github#397](https://github.com/lentago/.github/pull/397) — Weekly fleet reports refresh — 2026-12-01
 - 🟣 2026-11-30 · [.github#395](https://github.com/lentago/.github/pull/395) — Weekly fleet reports refresh — 2026-11-30
 - 🟢 2026-11-30 · [.github#391](https://github.com/lentago/.github/issues/391) — Fleet reports: show each issue's type and count the untyped ones
 - 🟣 2026-11-30 · [.github#394](https://github.com/lentago/.github/pull/394) — Fleet reports: show each issue's type and count the untyped ones
@@ -1415,14 +1422,14 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | # | Language | Code | Files | Share |
 |---|----------|-----:|------:|------:|
 | 1 | JSON | 51,732 | 494 | 29.8% |
-| 2 | Python | 50,933 | 339 | 29.3% |
-| 3 | YAML | 22,886 | 401 | 13.2% |
+| 2 | Python | 50,942 | 339 | 29.3% |
+| 3 | YAML | 22,889 | 401 | 13.2% |
 | 4 | HCL | 11,377 | 159 | 6.5% |
 | 5 | Shell (Bourne + Bash) | 10,206 | 130 | 5.9% |
 | 6 | JavaScript | 6,101 | 60 | 3.5% |
 | 7 | Text | 4,672 | 230 | 2.7% |
 | 8 | Astro | 4,340 | 56 | 2.5% |
-| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,701 | 20 | 1.6% |
+| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,704 | 20 | 1.6% |
 | 10 | HTML | 2,442 | 10 | 1.4% |
 | 11 | CSS | 1,611 | 11 | 0.9% |
 | 12 | Jinja Template | 1,446 | 42 | 0.8% |
@@ -1431,13 +1438,13 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | 15 | XML | 635 | 8 | 0.4% |
 | 16 | TOML | 259 | 22 | 0.1% |
 | 17 | Other (TOML / Dockerfile / …) | 30 | 4 | 0.0% |
-| | **CODE TOTAL** | **173,735** | **2041** | 100% |
+| | **CODE TOTAL** | **173,750** | **2041** | 100% |
 | — | _Data / exports — excluded_ | 0 | 0 | — |
 | — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 48,727 | 131 | — |
 
 ### Instruction-markdown as code
 
-- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,701 lines**
+- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,704 lines**
 - **Prompt-programs** (0 files · reference-checker auditors): **0 lines**
 
 #### Hygiene surface — each file is a maintenance obligation
@@ -1446,7 +1453,7 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 |------|------|------:|
 | epigaea | `CLAUDE.md` | 420 |
 | shared-workflows | `CLAUDE.md` | 335 |
-| .github | `CLAUDE.md` | 286 |
+| .github | `CLAUDE.md` | 289 |
 | site-pondviewlane-com | `CLAUDE.md` | 227 |
 | betula | `CLAUDE.md` | 205 |
 | kalmia | `CLAUDE.md` | 173 |
@@ -1464,7 +1471,7 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | monarda | `CLAUDE.md` | 54 |
 | osmunda | `CLAUDE.md` | 53 |
 | repo-template | `CLAUDE.md` | 22 |
-| **20 files** | | **2,701** |
+| **20 files** | | **2,704** |
 
 ### Per-repo
 
@@ -1479,7 +1486,7 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,020 | 286 | 3,306 | 5,584 | 0 |
+| .github | 6,035 | 289 | 3,310 | 5,563 | 0 |
 | betula | 5,347 | 205 | 2,300 | 0 | 0 |
 | claytonia | 4,406 | 69 | 2,337 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
@@ -1499,22 +1506,22 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **63,192 lines of Markdown across 827 files**; only 4.3% is instruction-code.
+The fleet carries **63,178 lines of Markdown across 827 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
-| **Instructions** | 2,701 | 20 | **counted as code** |
-| Content / data | 11,588 | 95 | payload (vault notes, recipes, test-sets) — excluded |
-| Documentation | 48,427 | 696 | READMEs, docs, ADRs, runbooks — excluded |
+| **Instructions** | 2,704 | 20 | **counted as code** |
+| Content / data | 11,567 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Documentation | 48,431 | 696 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **63,192** | **827** | |
+| **All Markdown** | **63,178** | **827** | |
 
 ---
 
 ## Method
 
 - **Types:** each open issue's GitHub issue type, an org-level field with one value per issue. The fleet uses 4: Bug, Feature, Risk, Debt. An issue filed without one is untyped, shown as a dash, until someone triages it.
-- **Issues:** open issues via `gh issue list` per repo, each with the date it was filed; an epic is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native sub-issue links (see the [epics report](epics.md)); activity from `gh search prs --owner lentago --merged` and closed issues filtered to the 30-day window. Public metadata only — no transcript harvest, ops items, or on-prem detail (those live in the LAN copy).
+- **Issues:** open issues via `gh issue list` per repo, each with the date it was filed; an epic is an issue labelled `epic` or an open parent of sub-issues, and its work items are GitHub's native sub-issue links (see the [epics report](epics.md)); activity from `gh search prs --owner lentago --merged` and closed issues filtered to the 30-day window. Public GitHub metadata only, with titles printed as written: no transcript harvest and no ops items (those live in the LAN copy).
 - **Error budgets:** drosera's SLO-board and burn-rule PromQL over `probe_success`, sent to the Grafana Cloud stack's Prometheus data source through Grafana's data-source proxy with a read-only Viewer token (`FLEET_REPORTS_GRAFANA_TOKEN`). Without the token the section says so and the rest of the report is unchanged.
 - **Census tool:** `cloc`, run per-repo as `cloc --by-file --vcs=git` so only git-tracked files count (build output, `node_modules`, `.terraform`, venvs never enter). Lines are cloc *code* lines.
 - **Scope:** the active repos owned by the `lentago` org, derived at runtime — personal repos and third-party clones are out of scope; archived repos are frozen and excluded.

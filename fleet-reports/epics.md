@@ -3,19 +3,19 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public state. An **epic** here is a tracking issue: one labelled `epic`, or an open issue with sub-issues and no parent of its own. Progress is GitHub's own sub-issue count plus the issue's checklist, so an epic that is not kept up to date shows as not moving — that is the point. The sibling [fleet report](fleet-report.md) lists every open issue; this one asks what the issues add up to, and how much of the merged work they describe.
 
-**Generated:** 2026-12-01 00:10 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
+**Generated:** 2026-12-01 00:22 UTC · Scope: the **26 active** `lentago` repos · Merged-PR window: last 30 days (since 2026-11-01) · closed epics shown for 90 days.
 
 ## Snapshot
 
 | Open epics | Closed epics (90d) | Open issues under an epic | Merged PRs (30d) | …that trace to an epic | …loose, with an issue | …loose, no issue | …bots |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| **24** | 13 | **147 / 194** (76%) | 456 | **225** (62% of non-bot) | 111 | 29 | 91 |
+| **24** | 13 | **146 / 194** (75%) | 460 | **226** (61% of non-bot) | 113 | 29 | 92 |
 
 The *trace to an epic* share is the headline: how much of the month's merged work the epics describe. The two loose columns are work that happened outside any epic — tracked by a stand-alone issue, or by nothing but the PR. Bots are Dependabot and the fleet's own automation, excluded from the share. *Open issues under an epic* counts the issues other than the epics themselves; its complement is the list at the end.
 
 | Open issues, epics aside | Under an epic | Stand-alone, with a type | Stand-alone, untyped | Untyped, every open issue |
 |---:|---:|---:|---:|---:|
-| 194 | 147 (76%) | 47 (24%) | 0 (0%) | **0** |
+| 194 | 146 (75%) | 48 (25%) | 0 (0%) | **0** |
 
 An issue is described when it sits under an epic or carries a type; stand-alone work is expected, and a defect or a stale page does not need a parent. The first three shares add up to the whole. *Untyped* counts every open issue with no type, epics and their sub-issues included: nobody has triaged it. The number to drive down is that one, to zero, not the stand-alone share.
 
@@ -41,9 +41,9 @@ An issue is described when it sits under an epic or carries a type; stand-alone 
 | [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 2026-10-30 | `████░░░░░░` 5/12 | — | 5 | 2026-11-30 |
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 2026-11-13 | `██████████` 1/1 | 3/4 | 5 ⚠︎ 3 known from comments only | 2026-12-01 |
 | [epigaea#625](https://github.com/lentago/epigaea/issues/625) SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 | `░░░░░░░░░░` 0/4 | — | 5 | 2026-11-30 |
+| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 | `████████░░` 3/4 | 4/5 | 3 | 2026-12-01 |
 | [kalmia#20](https://github.com/lentago/kalmia/issues/20) Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 3 | 2026-11-30 |
 | [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 2026-10-30 | `██░░░░░░░░` 2/12 | — | 3 | 2026-11-30 |
-| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2026-11-30 | `█████░░░░░` 2/4 | 2/5 | 2 | 2026-12-01 |
 | [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2026-11-04 | `░░░░░░░░░░` 0/4 | — | 2 | 2026-11-30 |
 | [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 2026-10-29 | — | 24/25 | 1 | 2026-11-30 |
 | [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 2026-07-04 | `░░░░░░░░░░` 0/7 | 0/3 | 1 ⚠︎ 1 known from comments only | 2026-11-30 |
@@ -610,29 +610,30 @@ Progress: **5/5** sub-issues closed · checklist **5/5** · **11** PRs merged in
 
 > As the Lentago operator, I want every issue to say what kind of work it is, so that the work no epic describes is still sorted, and the fleet reports can show how much of the backlog is defects, new capability, exposure or upkeep.
 
-Progress: **2/4** sub-issues closed · checklist **2/5** · **2** PRs merged in the window
+Progress: **3/4** sub-issues closed · checklist **4/5** · **3** PRs merged in the window
 
-<details><summary>Work items — 2 of 4 closed</summary>
+<details><summary>Work items — 3 of 4 closed</summary>
 
-- ⬜ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30)_
 - ⬜ [kalmia#407](https://github.com/lentago/kalmia/issues/407) gh-issue: accept an issue type _(opened 2026-11-30)_
 - ✅ [.github#391](https://github.com/lentago/.github/issues/391) Fleet reports: show each issue's type and count the untyped ones _(opened 2026-11-30, closed 2026-11-30)_
+- ✅ [.github#393](https://github.com/lentago/.github/issues/393) renewal-calendar: file reminder issues with an issue type _(opened 2026-11-30, closed 2026-12-01)_
 - ✅ [shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118) Fleet rules: every issue gets an issue type when it is filed _(opened 2026-11-30, closed 2026-11-30)_
 
 </details>
 
-<details><summary>Checklist — 2 of 5 done</summary>
+<details><summary>Checklist — 4 of 5 done</summary>
 
-- ⬜ Org types: add Risk and Debt, turn Task off (live, recorded in a comment here)
-- ⬜ Every open issue in the fleet given a type (live, with the table posted here for review). Bug and Feature are set on 129 issues…
+- ✅ Org types: Risk and Debt added and Task turned off on 2026-11-30 (by API, once the maintainer added the admin:org scope to the session's…
+- ✅ Every open issue in the fleet given a type on 2026-11-30: 99 Feature, 58 Debt, 33 Risk, 28 Bug, none untyped (the table is in the first…
 - ✅ The fleet reports show each issue's type and count the untyped ones ([#391](https://github.com/lentago/.github/issues/391), merged as PR [#394](https://github.com/lentago/.github/issues/394) on 2026-11-30; the published reports change at…
 - ✅ The filing rule in the canonical fleet rules and its mirror: every issue gets a type when it is filed ([shared-workflows#118](https://github.com/lentago/shared-workflows/issues/118), merged…
-- ⬜ The fleet's own automation that files issues sets a type ([#393](https://github.com/lentago/.github/issues/393), which must wait for Risk to exist or the reminder step fails…
+- ⬜ The fleet's own automation that files issues sets a type: the renewal calendar does ([#393](https://github.com/lentago/.github/issues/393), merged as PR [#396](https://github.com/lentago/.github/issues/396); whether the workflow's…
 
 </details>
 
 <details><summary>Merged PRs attributed (30d)</summary>
 
+- 2026-12-01 · [.github#396](https://github.com/lentago/.github/pull/396) — renewal-calendar: file reminder issues with an issue type
 - 2026-11-30 · [.github#394](https://github.com/lentago/.github/pull/394) — Fleet reports: show each issue's type and count the untyped ones
 - 2026-11-30 · [shared-workflows#119](https://github.com/lentago/shared-workflows/pull/119) — Fleet rules: every issue gets an issue type when it is filed
 
@@ -1392,7 +1393,7 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 
 ## Where the last 30 days went
 
-**456 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
+**460 PRs merged** across the fleet. Each is attributed once (an epic, or one loose bucket); a PR that serves two epics counts for both.
 
 | Destination | PRs | Share |
 |-------------|----:|------:|
@@ -1413,21 +1414,21 @@ A closed epic with open sub-issues is a hand-off: the work was spun out and stil
 | [drosera#330](https://github.com/lentago/drosera/issues/330) Get Grafana Cloud billable series back under the 90% cap alert | 5 | 1% |
 | [brasenia#130](https://github.com/lentago/brasenia/issues/130) Phase 3: the fleet on the display, and what stays open after ADR-0020 | 5 | 1% |
 | [solidago#180](https://github.com/lentago/solidago/issues/180) Hardening backlog from tf-lint's first trivy run (ECR immutability, CI-role least-privilege, SNS encryption) _(closed)_ | 5 | 1% |
+| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 3 | 1% |
 | [kalmia#20](https://github.com/lentago/kalmia/issues/20) Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets | 3 | 1% |
 | [mitchella#31](https://github.com/lentago/mitchella/issues/31) Roadmap to MVP: prove the desk, file on the user's behalf, run it unattended | 3 | 1% |
 | [monarda#18](https://github.com/lentago/monarda/issues/18) Rung 2: the plain organization site, with a rescue import and editing without git — epic _(closed)_ | 3 | 1% |
 | [lupinus#33](https://github.com/lentago/lupinus/issues/33) Epic: adoption guide — Phase 2 (receipts for the near-Kits, and the template reconciled) _(closed)_ | 3 | 1% |
-| [.github#390](https://github.com/lentago/.github/issues/390) Issue types by kind: every issue is a Bug, Feature, Risk or Debt | 2 | 0% |
-| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2 | 0% |
 | [kalmia#63](https://github.com/lentago/kalmia/issues/63) Complete the lunaria → brasenia rename through runtime _(closed)_ | 2 | 0% |
+| [lupinus#40](https://github.com/lentago/lupinus/issues/40) Epic: adoption guide — Phase 3 (receipts for the four near-Kits) | 2 | 0% |
 | [.github#276](https://github.com/lentago/.github/issues/276) Haiku replaces CodeRabbit as the fleet's PR reviewer | 1 | 0% |
 | [drosera#131](https://github.com/lentago/drosera/issues/131) Roadmap: multi-client telemetry pane — on-prem and solidago (AWS) as peer sources | 1 | 0% |
 | [.github#234](https://github.com/lentago/.github/issues/234) Enable Dependabot security updates fleet-wide (codified in terraform) _(closed)_ | 1 | 0% |
-| **All epics** | **225** | **49%** |
-| Loose — closes or cites an issue outside any epic | 111 | 24% |
+| **All epics** | **226** | **49%** |
+| Loose — closes or cites an issue outside any epic | 113 | 25% |
 | Loose — no issue reference at all | 29 | 6% |
 | Dependabot | 59 | 13% |
-| Fleet automation (report refreshes, template sync) | 32 | 7% |
+| Fleet automation (report refreshes, template sync) | 33 | 7% |
 
 ### De-facto epics
 
@@ -1451,7 +1452,7 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 | epigaea | 14 | 21 | **35** |
 | solidago | 11 | 0 | **11** |
 | claytonia | 11 | 0 | **11** |
-| .github | 7 | 0 | **7** |
+| .github | 9 | 0 | **9** |
 | drosera | 4 | 1 | **5** |
 | brasenia | 3 | 2 | **5** |
 | monarda | 3 | 1 | **4** |
@@ -1470,20 +1471,22 @@ Where the merged work that no epic describes landed. A tall row is either a prog
 
 ---
 
-## Open issues outside any epic — 47
+## Open issues outside any epic — 48
 
 The backlog the epics do not describe, sorted by kind. Stand-alone work is normal. What to look for here is an untyped issue (nobody has triaged it), several issues about one thing (a program without a parent), or an issue an epic already names (it should be linked under it).
 
 | Type | Open | Epics | Under an epic | Stand-alone |
 |------|-----:|------:|--------------:|------------:|
-| Bug | 28 | 0 | 14 | 14 |
+| Bug | 30 | 0 | 14 | 16 |
 | Feature | 99 | 15 | 74 | 10 |
 | Risk | 33 | 3 | 26 | 4 |
-| Debt | 58 | 6 | 33 | 19 |
+| Debt | 56 | 6 | 32 | 18 |
 | Untyped | 0 | 0 | 0 | 0 |
 
-**Bug** — 14
+**Bug** — 16
 
+- [.github#402](https://github.com/lentago/.github/issues/402) Epics report: Last activity counts metadata edits, so a housekeeping pass makes every epic look active _(opened 2026-12-01)_
+- [.github#399](https://github.com/lentago/.github/issues/399) renewal-calendar: a failed or cut issue listing files every open reminder again _(opened 2026-12-01)_
 - [.github#329](https://github.com/lentago/.github/issues/329) Census: surface a failed cloc run instead of skipping the repo; add --timeout 0 to the hand-run language-census recipe _(opened 2026-11-04)_
 - [.github#201](https://github.com/lentago/.github/issues/201) terraform: adding a repo from repos.json — default labels (422), no first commit without a template, labels on first apply _(opened 2026-10-03)_
 - [claytonia#237](https://github.com/lentago/claytonia/issues/237) Scheduled jobs: a per-job background-task ceiling; a run with no PR and no file is not a success _(opened 2026-11-13)_
@@ -1519,9 +1522,8 @@ The backlog the epics do not describe, sorted by kind. Stand-alone work is norma
 - [site-pondviewlane-com#46](https://github.com/lentago/site-pondviewlane-com/issues/46) Flip Content-Security-Policy from Report-Only to enforcing _(opened 2026-08-16)_
 - [uvularia-demo-records#22](https://github.com/lentago/uvularia-demo-records/issues/22) Obligation ma-corp-annual-report is red: the deadline passed _(opened 2026-11-02)_
 
-**Debt** — 19
+**Debt** — 18
 
-- [.github#375](https://github.com/lentago/.github/issues/375) Fleet report: the header promises no on-prem-internal detail, but titles carry host names and guest IDs _(opened 2026-11-30)_
 - [.github#368](https://github.com/lentago/.github/issues/368) voice.md: name the org profile's reader, and drop em-dashes from canonical blocks _(opened 2026-11-23)_
 - [.github#343](https://github.com/lentago/.github/issues/343) Disclosure surfaces that name only Claude, after ADR-0015 (peer worker runtimes) _(opened 2026-11-13)_
 - [drosera#319](https://github.com/lentago/drosera/issues/319) Pick up a betula token rotation without depending on a Terraform-touching merge _(opened 2026-11-04)_
