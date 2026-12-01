@@ -38,8 +38,10 @@ org landing page. Those have real failure modes, and this asserts against them:
             type is counted as untyped, each epic's work items (dated
             sub-issues, and in the epics report its checklist) sit in a collapsible
             list that is closed again, checklist text is made safe to print, the
-            fleet report prints no checklist text, and a search that fills its cap
-            stops the run instead of publishing a short listing.
+            fleet report prints no checklist text, an epic's last activity comes from
+            merged work and sub-issue movement and never from an edit to the issue,
+            and a search that fills its cap stops the run instead of publishing a
+            short listing.
   renewals  the renewal calendar's filing step (.github/workflows/renewal-calendar.yml)
             files nothing when its open-issue listing fails or fills its limit,
             and otherwise files only the reminders whose marker is not already in
@@ -979,7 +981,9 @@ def _report_fixtures():
         walk(tree)
         return {"repo": repo, "number": number, "title": title, "state": state,
                 "url": f"https://github.com/lentago/{repo}/issues/{number}",
-                "created": "2026-09-30", "updated": "2026-11-29", "closed": closed,
+                # updated_at as GitHub would report it after a housekeeping pass (a type
+                # set, a label, a link): later than any work. It must never be printed.
+                "created": "2026-09-30", "updated": "2026-12-24", "closed": closed,
                 "summary": "", "tree": tree, "kids": kids, "body": body,
                 "kids_open": sum(1 for k in kids if k["state"] == "open"),
                 "kids_closed": sum(1 for k in kids if k["state"] != "open"),
@@ -1175,6 +1179,50 @@ def check_report_rendering():
         fail("reports", "epics report: with no types set, every open issue must count as untyped")
     if "Too deep to show" in report:
         fail("reports", f"epics report printed a checklist item nested deeper than {gen.CHECK_DEPTH}")
+
+    # --- last activity is work, never the issue's updated_at (#402)
+    for needle, why in (
+            ("| 0 | 2026-11-09 |", "an epic's last activity is its newest sub-issue movement (a close on 11-09)"),
+            ("last activity 2026-11-09", "the epic's section shows the same date"),
+            ("| 0 | 2026-09-30 |", "an epic with no sub-issues and no merged work falls back to the day it opened")):
+        if needle not in report:
+            fail("reports", f"epics report: {why} — missing {needle!r}")
+    if "2026-12-24" in report:
+        fail("reports", "epics report printed an epic's updated_at as its last activity; a type, label or "
+                        "link edit moves that date without any work")
+    # It cites the epic itself: the fixture's closed epic shares the tree, so a sub-issue
+    # reference would be claimed by that one.
+    merged = {"repository": {"name": "kalmia"}, "number": 50, "title": "Work on the tree epic",
+              "closedAt": "2026-11-20T12:00:00Z", "body": "Part of lentago/.github#1", "author": {"login": "cpitzi"},
+              "url": "https://github.com/lentago/kalmia/pull/50"}
+    with_pr = gen.build_epics_report("2026-11-30 00:00 UTC", "2026-10-31T00:00:00Z", repos, open_issues,
+                                     epics, [merged], gen.attribute_prs([merged], epics))
+    for needle, why in (
+            ("| 1 | 2026-11-20 |", "a merged PR attributed to the epic moves its last activity"),
+            ("last activity 2026-11-20", "the epic's section shows the PR's merge date")):
+        if needle not in with_pr:
+            fail("reports", f"epics report: {why} — missing {needle!r}")
+    # A PR the epic knows only from a comment on it is flagged ⚠︎ and moves nothing;
+    # one that a comment cites and that also names the epic is ordinary work.
+    def pr(n, day, body):
+        return {"repository": {"name": "kalmia"}, "number": n, "title": f"PR {n}", "body": body,
+                "closedAt": f"{day}T12:00:00Z", "author": {"login": "cpitzi"},
+                "url": f"https://github.com/lentago/kalmia/pull/{n}"}
+    noted = [dict(e, cites_comments={("kalmia", 51), ("kalmia", 52)})
+             if (e["repo"], e["number"]) == (".github", 1) else e for e in epics]
+    only_comment = pr(51, "2026-11-25", "Unrelated change")
+    named_too = pr(52, "2026-11-27", "Part of lentago/.github#1")
+    for merged_prs, needles in (
+            ([only_comment], ("| 1 ⚠︎ 1 known from comments only | 2026-11-09 |", "last activity 2026-11-09")),
+            ([only_comment, named_too],
+             ("| 2 ⚠︎ 1 known from comments only | 2026-11-27 |", "last activity 2026-11-27"))):
+        out = gen.build_epics_report("2026-11-30 00:00 UTC", "2026-10-31T00:00:00Z", repos, open_issues,
+                                     noted, merged_prs, gen.attribute_prs(merged_prs, noted))
+        for needle in needles:
+            if needle not in out:
+                fail("reports", "epics report: a PR known only from a comment on the epic is flagged and does "
+                                "not move its last activity, and one the epic also has from elsewhere does — "
+                                f"missing {needle!r}")
 
     # --- the fleet report's header describes what it prints: titles as written, nothing filtered (#375)
     note = gen.FLEET_SCOPE_NOTE

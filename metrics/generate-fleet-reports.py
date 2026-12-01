@@ -979,12 +979,28 @@ def build_epic(repo, number, names):
     done, total = sum(1 for _, d, _ in items if d), len(items)
     return {"repo": repo, "number": number, "title": iss["title"], "state": iss["state"],
             "url": iss["html_url"], "created": iss["created_at"][:10],
-            "updated": iss["updated_at"][:10], "closed": (iss.get("closed_at") or "")[:10],
+            "closed": (iss.get("closed_at") or "")[:10],
             "summary": _first_para(body), "check": (done, total), "items": items,
             "tree": tree, "kids": kids,
             "kids_open": sum(1 for k in kids if k["state"] == "open"),
             "kids_closed": sum(1 for k in kids if k["state"] != "open"),
             "cites_body": refs(body, repo), "cites_comments": refs(comments, repo)}
+
+def last_activity(e, merged, comment_only=()):
+    """The newest date that reflects work on an epic: the epic opened or closed, a
+    sub-issue anywhere in its tree opened or closed, or a merged PR attributed to it.
+    Not the issue's own updated_at, which GitHub moves on any edit, including setting
+    a type or a label or linking a sub-issue, so one housekeeping pass would make
+    every epic look active (#402). Comments do not count: the fleet's sessions
+    comment under the operator's login, so a housekeeping note cannot be told from a
+    progress note (#384). For the same reason a merged PR the epic knows only from a
+    comment on it (`comment_only`, its keys) does not count either."""
+    dates = [e["created"], e.get("closed") or ""]
+    for k in e["kids"]:
+        dates += [k.get("created") or "", k.get("closed_at") or ""]
+    dates += [(p.get("closedAt") or "")[:10] for p in merged
+              if (p["repository"]["name"], p["number"]) not in comment_only]
+    return max(d for d in dates if d)
 
 def get_merged_prs(cutoff_iso, fleet_names):
     prs = gh_json(["search", "prs", "--owner", "lentago", "--merged", "--merged-at",
@@ -1011,7 +1027,7 @@ def attribute_prs(prs, epics):
             pr_cited.setdefault(ref, set()).add((key, "comments"))
     prset = {(p["repository"]["name"], p["number"]) for p in prs}
     per_epic = defaultdict(list)
-    comments_only = defaultdict(int)
+    comments_only = defaultdict(set)   # epic -> PRs it knows only from a comment on it
     buckets = {"deps": [], "automation": [], "loose_issue": [], "no_issue": []}
     loose_hits = defaultdict(list)
     for p in prs:
@@ -1022,17 +1038,16 @@ def attribute_prs(prs, epics):
         if (login.endswith("[bot]") and login != "lentago-claude-runner[bot]") \
                 or p["title"].startswith("Weekly fleet reports refresh"):
             buckets["automation"].append(p); continue
-        hits = set()
-        if key in pr_cited:
-            wheres = {w for _, w in pr_cited[key]}
-            for ek, _ in pr_cited[key]:
-                hits.add(ek)
-                if wheres == {"comments"}: comments_only[ek] += 1
+        hits = defaultdict(set)   # epic -> how it knows the PR: body, comments, tree
+        for ek, where in pr_cited.get(key, ()):
+            hits[ek].add(where)
         irs = [r for r in refs(p.get("body"), key[0]) if r not in prset]
         for r in irs:
-            if r in issue_to_epic: hits.add(issue_to_epic[r])
+            if r in issue_to_epic: hits[issue_to_epic[r]].add("tree")
         if hits:
-            for ek in hits: per_epic[ek].append(p)
+            for ek, how in hits.items():
+                per_epic[ek].append(p)
+                if how == {"comments"}: comments_only[ek].add(key)
         elif irs:
             buckets["loose_issue"].append(p)
             for r in irs: loose_hits[r].append(p)
@@ -1168,12 +1183,15 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         chk = f"{cd}/{ct}" if ct else "—"
         note = ""
         if comments_only.get(key):
-            note = f" ⚠︎ {comments_only[key]} known from comments only"
+            note = f" ⚠︎ {len(comments_only[key])} known from comments only"
         L.append(f"| {_ref(*key, e['url'])} {_esc(e['title'])} | {e['created']} | {subs} | {chk} | "
-                 f"{len(per_epic.get(key, []))}{note} | {e['updated']} |")
+                 f"{len(per_epic.get(key, []))}{note} | "
+                 f"{last_activity(e, per_epic.get(key, []), comments_only.get(key, ()))} |")
     L.append("")
     L.append("*Opened* is the day the epic was filed. *Sub-issues closed* is GitHub's native parent/child count "
-             "(it crosses repos). *Checklist* is the `- [ ]` boxes in the epic's body. Each epic's section below "
+             "(it crosses repos). *Checklist* is the `- [ ]` boxes in the epic's body. *Last activity* is the "
+             "newest date of real movement: a merged PR attributed to the epic, or a sub-issue opened or closed "
+             "(see Method). Each epic's section below "
              "lists both as its work items, in collapsible lists, with the date every sub-issue was opened and "
              "closed. ⚠︎ counts merged PRs this report could attribute to the epic only "
              "because a comment on the epic cites them: neither the body nor a sub-issue names them, so a reader "
@@ -1184,7 +1202,8 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
         key = (e["repo"], e["number"])
         L.append(f"### {_esc(e['title'])}")
         L.append("")
-        L.append(f"{_ref(*key, e['url'])} · opened {e['created']} · last activity {e['updated']}")
+        L.append(f"{_ref(*key, e['url'])} · opened {e['created']} · "
+                 f"last activity {last_activity(e, per_epic.get(key, []), comments_only.get(key, ()))}")
         L.append("")
         if e["summary"]:
             L.append(f"> {_esc(e['summary'])}")
@@ -1341,6 +1360,14 @@ def build_epics_report(ts, cutoff, repos, open_issues, epics, prs, attribution):
              "the public fleet is left out, so a count here can be lower than GitHub's own. Link one with "
              "`gh api -X POST repos/lentago/<repo>/issues/<epic>/sub_issues -F sub_issue_id=<child id>`.")
     L.append(f"- **Types:** {TYPE_METHOD} {TYPE_GLOSS}")
+    L.append("- **Last activity:** the newest of the day the epic was opened or closed, the day any sub-issue in "
+             "its tree was opened or closed, and the day a PR attributed to it merged, unless the epic knows that PR "
+             "only from a comment on it (⚠︎). It is not the issue's own "
+             "last-updated time, which GitHub moves on any edit, setting a type or a label or linking a sub-issue "
+             "included, so one housekeeping pass would make every epic look active. Comments are not counted, "
+             "because the fleet's sessions comment under the operator's login and a housekeeping note cannot be "
+             f"told from a progress note. Merged PRs are seen for the {ACTIVITY_WINDOW_DAYS}-day window only, and "
+             "a checklist tick carries no date, so an epic moved only by those reads older than it is.")
     L.append("- **Attribution:** a merged PR counts toward an epic when the epic's body or comments cite the PR, or "
              "when the PR's body references an issue in the epic's tree (or the epic itself). Otherwise it is loose: "
              "with an issue, or without one. Dependabot and the fleet's own bots are set aside.")
