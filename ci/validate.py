@@ -1176,9 +1176,10 @@ def check_report_rendering():
     note = gen.FLEET_SCOPE_NOTE
     if "printed as written" not in note:
         fail("reports", "the fleet report's header must say that titles are printed as written")
-    if re.search(r"\bno\b[^.]*\bon-prem", note, re.I):
-        fail("reports", "the fleet report's header promises an absence of on-prem detail; the generator "
-                        "prints titles as written and cannot keep that promise")
+    # Any "no ... detail" claim, whatever it lists and however it is punctuated.
+    if re.search(r"\bno\b[^()]{0,80}\bdetail\b", note, re.I | re.S):
+        fail("reports", "the fleet report's header promises an absence of some kind of detail; the "
+                        "generator prints titles as written and cannot keep that promise")
 
     # --- the per-repo listing asks gh for the issue type; without the field every issue reads as untyped
     listed = []

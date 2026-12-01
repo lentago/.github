@@ -252,11 +252,11 @@ def get_issue_data(cutoff_iso, fleet_names, open_issues):
 # ---------------------------------------------------------------- report sections
 # What the fleet report says about its own contents. It prints issue and pull-request titles as
 # written and filters nothing, so this must not promise that on-prem detail is absent (#375).
-FLEET_SCOPE_NOTE = ("Auto-generated weekly from the fleet's public state (GitHub issues/PRs + `cloc` over public "
-                    "repo contents) and the public sites' availability probes. Nothing is drawn from a private "
-                    "source. Issue and pull-request titles are printed as written, so they can name hosts, guests "
-                    "and other on-prem detail (on-prem: the machines in our own building) that is already public "
-                    "on the issue itself.")
+FLEET_SCOPE_NOTE = ("Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and "
+                    "`cloc` over public repo contents) and from availability probes of the public sites. Issue "
+                    "and pull-request titles are printed as written, so they can name hosts, guests and other "
+                    "on-prem detail (on-prem: the machines in our own building) that is already public on the "
+                    "issue itself.")
 
 def issue_type(i):
     """The issue's GitHub issue type by name, or None: an issue with no type has not been triaged."""
