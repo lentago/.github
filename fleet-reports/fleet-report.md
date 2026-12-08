@@ -3,32 +3,32 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-01 02:30 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-01).
+**Generated:** 2026-12-08 00:57 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-08).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **214** | 471 | 249 | **174,117** | 2,718 (20 files) |
+| **222** | 309 | 143 | **176,663** | 2,729 (20 files) |
 
-The fleet's hand-maintained natural-language instruction surface (**2,718 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
+The fleet's hand-maintained natural-language instruction surface (**2,729 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
 ---
 
-## Open issues — 214 across 18 repos
+## Open issues — 222 across 18 repos
 
-**By type:** 28 Bug · 98 Feature · 33 Risk · 55 Debt · **0 untyped**
+**By type:** 28 Bug · 97 Feature · 35 Risk · 57 Debt · **5 untyped**
 
-*Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **23** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
+*Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **21** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
 
-### .github — 42 open
+### .github — 41 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [414](https://github.com/lentago/.github/issues/414) | Feature | ADR-0013 revisit: a required, model-free review-gate on the six apply-on-merge repos | 2026-12-01 |
 | [384](https://github.com/lentago/.github/issues/384) | Risk | Local agent sessions act under the operator's login, so login-based holds cannot tell them apart | 2026-11-30 |
 | [368](https://github.com/lentago/.github/issues/368) | Debt | voice.md: name the org profile's reader, and drop em-dashes from canonical blocks | 2026-11-23 |
 | [359](https://github.com/lentago/.github/issues/359) | Risk | Merge gate: enforce_admins so org owners can't pass the push allowlist unnamed | 2026-11-18 |
-| [346](https://github.com/lentago/.github/issues/346) | Feature | **Epic** · Auto-merge green Dependabot patch and minor updates fleet-wide | 2026-11-18 |
 | [343](https://github.com/lentago/.github/issues/343) | Debt | Disclosure surfaces that name only Claude, after ADR-0015 (peer worker runtimes) | 2026-11-13 |
 | [331](https://github.com/lentago/.github/issues/331) | Feature | Adoption receipt: one recorded run of the lock-in ledger from a clean clone | 2026-11-04 |
 | [329](https://github.com/lentago/.github/issues/329) | Bug | Census: surface a failed cloc run instead of skipping the repo; add --timeout 0 to the hand-run language-census recipe | 2026-11-04 |
@@ -40,7 +40,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 | [286](https://github.com/lentago/.github/issues/286) | Risk | **Epic** · Fleet secrets handling (ADR-0011): the follow-through | 2026-10-30 |
 | [285](https://github.com/lentago/.github/issues/285) | Debt | **Epic** · Rename debt: the tier 3–4 renames still open across the fleet | 2026-10-30 |
 | [282](https://github.com/lentago/.github/issues/282) | Bug | brand: genus marks render with black-filled leaves in banners and social cards | 2026-10-29 |
-| [276](https://github.com/lentago/.github/issues/276) | Feature | **Epic** · Haiku replaces CodeRabbit as the fleet's PR reviewer | 2026-10-29 |
 | [253](https://github.com/lentago/.github/issues/253) | Feature | Offering: Offboarding drill — the access register made real | 2026-10-12 |
 | [252](https://github.com/lentago/.github/issues/252) | Feature | Offering: Backup with a receipt — object-locked copies and a drilled restore | 2026-10-12 |
 | [251](https://github.com/lentago/.github/issues/251) | Feature | Offering: Email trust receipt — SPF, DKIM and DMARC as code, an MFA audit, the phishing habit | 2026-10-12 |
@@ -236,20 +235,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 
 </details>
 
-<details><summary><b>Epic #346</b> · Auto-merge green Dependabot patch and minor updates fleet-wide · opened 2026-11-18 · 5 of 5 work items closed</summary>
-
-- ✅ [.github#348](https://github.com/lentago/.github/issues/348) ADR-0016: record Dependabot patch and minor updates as a routine with a deterministic gate _(opened 2026-11-18, closed 2026-11-18)_
-- ✅ [.github#349](https://github.com/lentago/.github/issues/349) Create the main-only dependabot-merge environment for the Dependabot sweeper's token _(opened 2026-11-18, closed 2026-11-18)_
-- ✅ [.github#353](https://github.com/lentago/.github/issues/353) Dependabot sweeper: workflow and gate, dispatch-only dry run first (ADR-0016) _(opened 2026-11-18, closed 2026-11-18)_
-- ✅ [.github#355](https://github.com/lentago/.github/issues/355) Record DEPENDABOT_MERGE_TOKEN's expiry in the renewal calendar _(opened 2026-11-18, closed 2026-11-18)_
-- ✅ [.github#357](https://github.com/lentago/.github/issues/357) Dependabot sweeper: measure the token and probe auth before sweeping _(opened 2026-11-18, closed 2026-11-18)_
-
-</details>
-
-### kalmia — 29 open
+### kalmia — 30 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [416](https://github.com/lentago/kalmia/issues/416) | — | dev_host: codify the boot-started Home Claude remote-control session (home-standing) | 2026-12-05 |
 | [406](https://github.com/lentago/kalmia/issues/406) | Feature | **Epic** · Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 2026-11-30 |
 | [393](https://github.com/lentago/kalmia/issues/393) | Debt | android-bench (CT 129) retired: two optional operator leftovers | 2026-11-29 |
 | [367](https://github.com/lentago/kalmia/issues/367) | Feature | **Epic** · Guest target profiles: a target configuration per guest class, derived from its purpose, with every guest codified against it | 2026-11-28 |
@@ -360,33 +350,17 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 
 </details>
 
-### solidago — 18 open
+### epigaea — 23 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
-| [290](https://github.com/lentago/solidago/issues/290) | Debt | CI: nothing runs tests/ci/*.test.sh | 2026-11-29 |
-| [285](https://github.com/lentago/solidago/issues/285) | Risk | terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) | 2026-11-18 |
-| [278](https://github.com/lentago/solidago/issues/278) | Debt | docs/reference-notes.md: the resource-ID table predates the rebuild | 2026-11-05 |
-| [276](https://github.com/lentago/solidago/issues/276) | Bug | teardown: targets still use pre-#82 resource addresses and miss site_pondview | 2026-11-05 |
-| [269](https://github.com/lentago/solidago/issues/269) | Debt | Source the two Axiom ingest secrets from betula's state at their next planned rotation (betula#119) | 2026-11-04 |
-| [261](https://github.com/lentago/solidago/issues/261) | Debt | terraform: bump the AWS provider past 5.100.0 so GuardDuty's newer plans and sub-settings can be declared | 2026-11-02 |
-| [255](https://github.com/lentago/solidago/issues/255) | Debt | docs: ADOPTION.md line references into environments/dev/main.tf have drifted again | 2026-11-02 |
-| [240](https://github.com/lentago/solidago/issues/240) | Risk | Terraform CI roles can read every stack's state in the shared tfstate bucket (Bucket Key blocks per-object KMS scoping) | 2026-11-02 |
-| [239](https://github.com/lentago/solidago/issues/239) | Risk | uvularia-demo SSM slots use the aws/ssm key, which any ReadOnlyAccess principal can decrypt | 2026-11-01 |
-| [237](https://github.com/lentago/solidago/issues/237) | Risk | iam: one shared deploy role and task role span every site, so a trusted site repo can roll any service | 2026-11-01 |
-| [233](https://github.com/lentago/solidago/issues/233) | Feature | Adoption receipt: one supervised cold run in a fresh AWS account | 2026-11-01 |
-| [224](https://github.com/lentago/solidago/issues/224) | Risk | ECR tag immutability: deploys reference the image by digest, :latest retires, then IMMUTABLE flips (tf-lint AVD-AWS-0031) | 2026-10-30 |
-| [223](https://github.com/lentago/solidago/issues/223) | Debt | docs: list the betula and drosera cross-repo roles in ADOPTION.md, and scope BOOTSTRAP's locking note to solidago's own backend | 2026-10-30 |
-| [222](https://github.com/lentago/solidago/issues/222) | Risk | monitoring: pass the alert recipient as a sensitive variable, out of committed config and public plan output | 2026-10-30 |
-| [220](https://github.com/lentago/solidago/issues/220) | Risk | iam: give the cross-repo Terraform pipeline roles a read-only plan path | 2026-10-30 |
-| [167](https://github.com/lentago/solidago/issues/167) | Risk | DMARC posture on our own domains first (precondition for the Email Trust kit) | 2026-08-16 |
-| [149](https://github.com/lentago/solidago/issues/149) | Debt | Rotating a Lambda's Axiom token requires an unrelated apply to take effect | 2026-07-25 |
-| [144](https://github.com/lentago/solidago/issues/144) | Feature | Ask Lambda logs land in CloudWatch with no path to Axiom | 2026-07-24 |
-
-### epigaea — 16 open
-
-| # | Type | Title | Opened |
-|---|------|-------|--------|
+| [668](https://github.com/lentago/epigaea/issues/668) | Risk | Keep the Kids-TVs rule switch hidden from voice across entity recreation | 2026-12-07 |
+| [664](https://github.com/lentago/epigaea/issues/664) | Debt | Lab status views place grafana-stack (LXC 105) on pve3; it runs on pve5 | 2026-12-07 |
+| [661](https://github.com/lentago/epigaea/issues/661) | Debt | Alexa exposure list: 59 of 156 cloud.alexa entries name entities that no longer exist | 2026-12-07 |
+| [645](https://github.com/lentago/epigaea/issues/645) | — | SMS flags: todo.texts_to_answer is missing from the live instance | 2026-12-05 |
+| [636](https://github.com/lentago/epigaea/issues/636) | — | context snapshot: account email leaks into the repo via device names and entity ids | 2026-12-05 |
+| [634](https://github.com/lentago/epigaea/issues/634) | — | gitops-sync: automation.reload after a deploy did not load a new automation | 2026-12-05 |
+| [628](https://github.com/lentago/epigaea/issues/628) | Risk | Credential files in /config are untracked but not gitignored | 2026-12-03 |
 | [625](https://github.com/lentago/epigaea/issues/625) | Feature | **Epic** · SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 |
 | [622](https://github.com/lentago/epigaea/issues/622) | Debt | CLAUDE.md and README describe a review and merge process the repo no longer has | 2026-11-29 |
 | [621](https://github.com/lentago/epigaea/issues/621) | Bug | gitops-sync: the pre-reload config check passes config Home Assistant refuses to load | 2026-11-29 |
@@ -418,6 +392,29 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 - ⬜ [epigaea#608](https://github.com/lentago/epigaea/issues/608) SMS awareness: spike a two-way SMS/MMS copy with RCS turned off _(opened 2026-11-28)_
 
 </details>
+
+### solidago — 18 open
+
+| # | Type | Title | Opened |
+|---|------|-------|--------|
+| [290](https://github.com/lentago/solidago/issues/290) | Debt | CI: nothing runs tests/ci/*.test.sh | 2026-11-29 |
+| [285](https://github.com/lentago/solidago/issues/285) | Risk | terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) | 2026-11-18 |
+| [278](https://github.com/lentago/solidago/issues/278) | Debt | docs/reference-notes.md: the resource-ID table predates the rebuild | 2026-11-05 |
+| [276](https://github.com/lentago/solidago/issues/276) | Bug | teardown: targets still use pre-#82 resource addresses and miss site_pondview | 2026-11-05 |
+| [269](https://github.com/lentago/solidago/issues/269) | Debt | Source the two Axiom ingest secrets from betula's state at their next planned rotation (betula#119) | 2026-11-04 |
+| [261](https://github.com/lentago/solidago/issues/261) | Debt | terraform: bump the AWS provider past 5.100.0 so GuardDuty's newer plans and sub-settings can be declared | 2026-11-02 |
+| [255](https://github.com/lentago/solidago/issues/255) | Debt | docs: ADOPTION.md line references into environments/dev/main.tf have drifted again | 2026-11-02 |
+| [240](https://github.com/lentago/solidago/issues/240) | Risk | Terraform CI roles can read every stack's state in the shared tfstate bucket (Bucket Key blocks per-object KMS scoping) | 2026-11-02 |
+| [239](https://github.com/lentago/solidago/issues/239) | Risk | uvularia-demo SSM slots use the aws/ssm key, which any ReadOnlyAccess principal can decrypt | 2026-11-01 |
+| [237](https://github.com/lentago/solidago/issues/237) | Risk | iam: one shared deploy role and task role span every site, so a trusted site repo can roll any service | 2026-11-01 |
+| [233](https://github.com/lentago/solidago/issues/233) | Feature | Adoption receipt: one supervised cold run in a fresh AWS account | 2026-11-01 |
+| [224](https://github.com/lentago/solidago/issues/224) | Risk | ECR tag immutability: deploys reference the image by digest, :latest retires, then IMMUTABLE flips (tf-lint AVD-AWS-0031) | 2026-10-30 |
+| [223](https://github.com/lentago/solidago/issues/223) | Debt | docs: list the betula and drosera cross-repo roles in ADOPTION.md, and scope BOOTSTRAP's locking note to solidago's own backend | 2026-10-30 |
+| [222](https://github.com/lentago/solidago/issues/222) | Risk | monitoring: pass the alert recipient as a sensitive variable, out of committed config and public plan output | 2026-10-30 |
+| [220](https://github.com/lentago/solidago/issues/220) | Risk | iam: give the cross-repo Terraform pipeline roles a read-only plan path | 2026-10-30 |
+| [167](https://github.com/lentago/solidago/issues/167) | Risk | DMARC posture on our own domains first (precondition for the Email Trust kit) | 2026-08-16 |
+| [149](https://github.com/lentago/solidago/issues/149) | Debt | Rotating a Lambda's Axiom token requires an unrelated apply to take effect | 2026-07-25 |
+| [144](https://github.com/lentago/solidago/issues/144) | Feature | Ask Lambda logs land in CloudWatch with no path to Axiom | 2026-07-24 |
 
 ### uvularia — 15 open
 
@@ -569,10 +566,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 
 </details>
 
-### brasenia — 8 open
+### brasenia — 9 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [156](https://github.com/lentago/brasenia/issues/156) | — | Design: a touch screen for the homework checklist (standalone Pi kiosk) | 2026-12-05 |
 | [145](https://github.com/lentago/brasenia/issues/145) | Debt | Producers: hold the eight copies of the bus helpers to one hash in a test | 2026-11-04 |
 | [142](https://github.com/lentago/brasenia/issues/142) | Debt | README: the Roadmap and the "How it works today (Phase 1)" heading still describe Phase 2 as in progress | 2026-11-04 |
 | [139](https://github.com/lentago/brasenia/issues/139) | Bug | Compositor: a burst of new focus panes flips the wall 8–10 times in under a minute | 2026-11-04 |
@@ -685,8 +683,72 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 
 ## Activity — last 30 days
 
-**720 events**, one stream, newest first — 🟣 471 PRs merged · 🟢 249 issues closed
+**452 events**, one stream, newest first — 🟣 309 PRs merged · 🟢 143 issues closed
 
+- 🟣 2026-12-07 · [epigaea#670](https://github.com/lentago/epigaea/pull/670) — Portrait dashboard: drop the section headings
+- 🟣 2026-12-07 · [epigaea#669](https://github.com/lentago/epigaea/pull/669) — context-snapshot: 20261207-173139
+- 🟢 2026-12-07 · [kalmia#418](https://github.com/lentago/kalmia/issues/418) — standing: add a `home` subcommand to attach to the standing Home Claude
+- 🟣 2026-12-07 · [kalmia#419](https://github.com/lentago/kalmia/pull/419) — standing: add a `home` subcommand to attach to the standing Home Claude
+- 🟢 2026-12-07 · [epigaea#666](https://github.com/lentago/epigaea/issues/666) — Kids TVs internet block/unblock tile (Firewalla rule 758)
+- 🟣 2026-12-07 · [epigaea#667](https://github.com/lentago/epigaea/pull/667) — Kids TVs internet block/unblock tile (Firewalla rule 758)
+- 🟢 2026-12-07 · [epigaea#650](https://github.com/lentago/epigaea/issues/650) — person.rachel_morse reports home while she is away
+- 🟣 2026-12-07 · [epigaea#665](https://github.com/lentago/epigaea/pull/665) — context-snapshot: 20261207-162736
+- 🟢 2026-12-07 · [epigaea#656](https://github.com/lentago/epigaea/issues/656) — Lab status dashboard references missing binary_sensor.fedora_ws_status
+- 🟢 2026-12-07 · [epigaea#649](https://github.com/lentago/epigaea/issues/649) — Dashboard Entities check fails on main: binary_sensor.fedora_ws_status no longer exists
+- 🟢 2026-12-07 · [epigaea#644](https://github.com/lentago/epigaea/issues/644) — Dashboard Entities fails: Lentago Lab views still reference retired fedora-ws
+- 🟣 2026-12-07 · [epigaea#663](https://github.com/lentago/epigaea/pull/663) — Dashboards: retire fedora-ws from the lab views; prune the Desk allowlist entry
+- 🟣 2026-12-07 · [epigaea#662](https://github.com/lentago/epigaea/pull/662) — context-snapshot: 20261207-150900
+- 🟣 2026-12-07 · [epigaea#660](https://github.com/lentago/epigaea/pull/660) — context-snapshot: 20261207-145510
+- 🟣 2026-12-07 · [epigaea#659](https://github.com/lentago/epigaea/pull/659) — Sonos swap: Play:5 becomes the Desk, the Move becomes the Kitchen
+- 🟣 2026-12-07 · [epigaea#658](https://github.com/lentago/epigaea/pull/658) — Portrait dashboard: keep light and opening cards on screen, lit by status
+- 🟢 2026-12-07 · [brasenia#162](https://github.com/lentago/brasenia/issues/162) — Remove the browser preview: brs-engine is not reliable enough to test the app
+- 🟣 2026-12-07 · [brasenia#163](https://github.com/lentago/brasenia/pull/163) — Remove the browser preview: brs-engine is not reliable enough to test the app
+- 🟢 2026-12-07 · [brasenia#160](https://github.com/lentago/brasenia/issues/160) — Preview: sample mode flashes the player's spinner every 3 s over a blank screen
+- 🟣 2026-12-07 · [brasenia#161](https://github.com/lentago/brasenia/pull/161) — Preview: play a still test card in sample mode instead of a missing stream
+- 🟣 2026-12-07 · [epigaea#657](https://github.com/lentago/epigaea/pull/657) — Portrait dashboard v2: tighter layout, gates on the lights themselves
+- 🟣 2026-12-07 · [epigaea#655](https://github.com/lentago/epigaea/pull/655) — Dashboards: kiosk-mode locks only the Kiosk user
+- 🟣 2026-12-07 · [epigaea#654](https://github.com/lentago/epigaea/pull/654) — context-snapshot: 20261207-011655
+- 🟣 2026-12-07 · [epigaea#653](https://github.com/lentago/epigaea/pull/653) — Portrait dashboard for the Fire Max 11 tablet
+- 🟣 2026-12-06 · [epigaea#652](https://github.com/lentago/epigaea/pull/652) — context-snapshot: 20261206-215323
+- 🟣 2026-12-06 · [epigaea#651](https://github.com/lentago/epigaea/pull/651) — context-snapshot: 20261206-195458
+- 🟢 2026-12-06 · [epigaea#647](https://github.com/lentago/epigaea/issues/647) — Firewalla rule switches in HA are unavailable since 2026-12-05; smoke-test the firewalla_local integration
+- 🟣 2026-12-06 · [epigaea#648](https://github.com/lentago/epigaea/pull/648) — Retire the Kids-TVs block switches and Screen Break wiring
+- 🟣 2026-12-06 · [site-pondviewlane-com#115](https://github.com/lentago/site-pondviewlane-com/pull/115) — Bump sharp from 0.35.5 to 0.35.6 in the npm-routine group across 1 directory
+- 🟣 2026-12-06 · [site-pondviewlane-com#114](https://github.com/lentago/site-pondviewlane-com/pull/114) — Bump @astrojs/starlight from 0.43.1 to 0.43.2 in the astro-stack group
+- 🟣 2026-12-06 · [brasenia#159](https://github.com/lentago/brasenia/pull/159) — Preview the Roku app in a browser, keyboard as the remote
+- 🟢 2026-12-06 · [brasenia#157](https://github.com/lentago/brasenia/issues/157) — Docs: list the Upstairs TV as a third Roku screen
+- 🟣 2026-12-06 · [brasenia#158](https://github.com/lentago/brasenia/pull/158) — Docs: list the Upstairs TV as a third Roku screen
+- 🟣 2026-12-05 · [epigaea#646](https://github.com/lentago/epigaea/pull/646) — context-snapshot: 20261205-190745
+- 🟣 2026-12-05 · [epigaea#643](https://github.com/lentago/epigaea/pull/643) — Homework list: nightly clear of finished items
+- 🟣 2026-12-05 · [kalmia#417](https://github.com/lentago/kalmia/pull/417) — pub: turn on brasenia's homework checklist
+- 🟣 2026-12-05 · [brasenia#155](https://github.com/lentago/brasenia/pull/155) — Homework checklist: a kid-facing pane, ticked with the Roku remote
+- 🟣 2026-12-05 · [epigaea#642](https://github.com/lentago/epigaea/pull/642) — context-snapshot: 20261205-161920
+- 🟢 2026-12-05 · [kalmia#415](https://github.com/lentago/kalmia/issues/415) — pve5: give VM 102 xubuntu-ws 24 GiB; retire fedora-ws (VM 104)
+- 🟣 2026-12-05 · [kalmia#413](https://github.com/lentago/kalmia/pull/413) — pve5: VM 102 xubuntu-ws 16 -> 24 GiB; retire fedora-ws (VM 104)
+- 🟢 2026-12-05 · [kalmia#414](https://github.com/lentago/kalmia/issues/414) — standing: a bare `up` starts every EM, and each EM loads every MCP server
+- 🟣 2026-12-05 · [kalmia#412](https://github.com/lentago/kalmia/pull/412) — standing: bare `up` starts only the Director; EMs get a lean MCP set
+- 🟢 2026-12-05 · [brasenia#153](https://github.com/lentago/brasenia/issues/153) — Configurator: hide a produced pane from the rubric settings page
+- 🟣 2026-12-05 · [brasenia#154](https://github.com/lentago/brasenia/pull/154) — Configurator: hide a produced pane from the rubric settings page
+- 🟣 2026-12-05 · [epigaea#641](https://github.com/lentago/epigaea/pull/641) — context-snapshot: 20261205-042206
+- 🟣 2026-12-05 · [epigaea#640](https://github.com/lentago/epigaea/pull/640) — Alexa shopping list doc: lists are pushed, and where the list shows
+- 🟢 2026-12-05 · [brasenia#151](https://github.com/lentago/brasenia/issues/151) — Shopping-list pane from Home Assistant's Alexa list
+- 🟣 2026-12-05 · [brasenia#152](https://github.com/lentago/brasenia/pull/152) — Shopping-list pane from Home Assistant's Alexa list
+- 🟣 2026-12-05 · [epigaea#639](https://github.com/lentago/epigaea/pull/639) — Home dashboard: show the Alexa shopping list
+- 🟣 2026-12-05 · [epigaea#638](https://github.com/lentago/epigaea/pull/638) — context-snapshot: 20261205-012442
+- 🟣 2026-12-05 · [epigaea#633](https://github.com/lentago/epigaea/pull/633) — Alexa shopping list: keep the list in Alexa, read it in HA
+- 🟣 2026-12-05 · [epigaea#635](https://github.com/lentago/epigaea/pull/635) — Bump .ha-version to 2026.12.0
+- 🟣 2026-12-05 · [epigaea#632](https://github.com/lentago/epigaea/pull/632) — Alexa shopping list: move voice adds into the HA shopping list
+- 🟣 2026-12-04 · [epigaea#631](https://github.com/lentago/epigaea/pull/631) — Office lights: first tap starts at Bright during a meeting
+- 🟣 2026-12-03 · [epigaea#630](https://github.com/lentago/epigaea/pull/630) — context-snapshot: 20261203-002744
+- 🟣 2026-12-03 · [kalmia#411](https://github.com/lentago/kalmia/pull/411) — viewer_host: retire the "this machine is a viewer" SessionStart hook
+- 🟣 2026-12-03 · [epigaea#627](https://github.com/lentago/epigaea/pull/627) — Desk monitors: target the laptop by mDNS name, pin its key by alias
+- 🟣 2026-12-02 · [epigaea#626](https://github.com/lentago/epigaea/pull/626) — Office button 2 long press toggles the desk monitors day/night
+- 🟣 2026-12-01 · [claytonia#259](https://github.com/lentago/claytonia/pull/259) — ADR-0002: record the third never-merge layer (gate and verdict)
+- 🟢 2026-12-01 · [.github#346](https://github.com/lentago/.github/issues/346) — Auto-merge green Dependabot patch and minor updates fleet-wide
+- 🟢 2026-12-01 · [.github#276](https://github.com/lentago/.github/issues/276) — Haiku replaces CodeRabbit as the fleet's PR reviewer
+- 🟢 2026-12-01 · [kalmia#409](https://github.com/lentago/kalmia/issues/409) — repos: legacy github-cli.list duplicates the deb822 source, 22 apt warnings on every update
+- 🟣 2026-12-01 · [kalmia#410](https://github.com/lentago/kalmia/pull/410) — repos: retire the legacy github-cli.list that duplicates the deb822 source
+- 🟣 2026-12-01 · [.github#413](https://github.com/lentago/.github/pull/413) — Weekly fleet reports refresh — 2026-12-01
 - 🟢 2026-12-01 · [.github#412](https://github.com/lentago/.github/issues/412) — Hold fork-PR workflow runs for every outside contributor, not only first-timers
 - 🟣 2026-12-01 · [.github#411](https://github.com/lentago/.github/pull/411) — Weekly fleet reports refresh — 2026-12-01
 - 🟢 2026-12-01 · [.github#404](https://github.com/lentago/.github/issues/404) — fleet-reports.yml: the refresh PR's fixed body draws the same two review findings every run
@@ -1075,338 +1137,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,718 lines*
 - 🟣 2026-11-08 · [kalmia#296](https://github.com/lentago/kalmia/pull/296) — minecraft_runner: install make
 - 🟢 2026-11-08 · [kalmia#293](https://github.com/lentago/kalmia/issues/293) — LXC 124 minecraft-runner: self-hosted Actions runner for cpitzi/minecraft-builds
 - 🟣 2026-11-08 · [kalmia#294](https://github.com/lentago/kalmia/pull/294) — LXC 124 minecraft-runner: self-hosted Actions runner for cpitzi/minecraft-builds
-- 🟣 2026-11-05 · [brasenia#148](https://github.com/lentago/brasenia/pull/148) — Family week: wrap instead of cutting text, and fit the type to the band (ADR-0023)
-- 🟣 2026-11-05 · [brasenia#147](https://github.com/lentago/brasenia/pull/147) — Family pane: wrap instead of cutting text, and fit the type to the band (ADR-0023)
-- 🟢 2026-11-05 · [kalmia#291](https://github.com/lentago/kalmia/issues/291) — standing: detect the Director and EMs running outside tmux
-- 🟣 2026-11-05 · [kalmia#292](https://github.com/lentago/kalmia/pull/292) — standing: detect the Director and EMs running outside tmux
-- 🟢 2026-11-05 · [solidago#277](https://github.com/lentago/solidago/issues/277) — cost: app service to one task on ARM64, Fargate Spot for the site tasks, WAF to two rule groups
-- 🟣 2026-11-05 · [solidago#283](https://github.com/lentago/solidago/pull/283) — cost: remove the temporary bridge services; README cost after #277 (#277, Spot 3/3)
-- 🟣 2026-11-05 · [solidago#282](https://github.com/lentago/solidago/pull/282) — cost: lentago and pondview site services on Fargate Spot; ADR-0010 (#277, Spot 2/3)
-- 🟢 2026-11-05 · [drosera#320](https://github.com/lentago/drosera/issues/320) — SLO fast-burn page fires on a short Fargate Spot interruption of lentago.dev / pondviewlane.com
-- 🟣 2026-11-05 · [drosera#321](https://github.com/lentago/drosera/pull/321) — Tolerate a short single-task gap on the Spot-backed sites' SLO fast-burn page
-- 🟣 2026-11-05 · [solidago#281](https://github.com/lentago/solidago/pull/281) — cost: Fargate capacity providers and temporary bridge services for the sites (#277, Spot 1/3)
-- 🟣 2026-11-05 · [solidago#280](https://github.com/lentago/solidago/pull/280) — cost: app service floor to one task (#277)
-- 🟣 2026-11-05 · [solidago#279](https://github.com/lentago/solidago/pull/279) — cost: WAF to two rules — Common Rule Set and the rate limit (#277)
-- 🟢 2026-11-05 · [solidago#271](https://github.com/lentago/solidago/issues/271) — cost: one NAT gateway, Container Insights off, Single-AZ RDS, and a budget that matches the bill
-- 🟣 2026-11-05 · [solidago#275](https://github.com/lentago/solidago/pull/275) — cost: raise the dev budget to $175 and update the README cost section (#271, 4/4)
-- 🟢 2026-11-05 · [kalmia#288](https://github.com/lentago/kalmia/issues/288) — standing: EMs default to Sonnet 5.5 (supersedes judgment #3)
-- 🟣 2026-11-05 · [kalmia#289](https://github.com/lentago/kalmia/pull/289) — standing: make Sonnet 5.5 the default EM model; print the effective model
-- 🟣 2026-11-05 · [solidago#274](https://github.com/lentago/solidago/pull/274) — cost: run the dev database Single-AZ (#271, 3/4)
-- 🟣 2026-11-05 · [solidago#273](https://github.com/lentago/solidago/pull/273) — cost: turn Container Insights off (#271, 2/4)
-- 🟣 2026-11-05 · [solidago#272](https://github.com/lentago/solidago/pull/272) — cost: one NAT gateway for dev (#271, 1/4)
-- 🟢 2026-11-05 · [claytonia#213](https://github.com/lentago/claytonia/issues/213) — docs/adr/README.md says every ADR was reconstructed on 2026-08-13
-- 🟣 2026-11-05 · [claytonia#225](https://github.com/lentago/claytonia/pull/225) — docs(adr): scope reconstruction note in README to ADR-0001 through ADR-0008
-- 🟣 2026-11-05 · [kalmia#287](https://github.com/lentago/kalmia/pull/287) — Resize xubuntu-ws (VM 102) to 16 GiB and 6 vCPU (#286, step 1)
-- 🟢 2026-11-04 · [claytonia#212](https://github.com/lentago/claytonia/issues/212) — provision/README.md step 1 keeps a manual PVE pool step that Terraform now does
-- 🟣 2026-11-04 · [claytonia#223](https://github.com/lentago/claytonia/pull/223) — docs: remove manual PVE pool step from provision/README.md (#212)
-- 🟢 2026-11-04 · [claytonia#210](https://github.com/lentago/claytonia/issues/210) — docs/roadmap.md names the dashboard by its pre-rename title
-- 🟣 2026-11-04 · [claytonia#224](https://github.com/lentago/claytonia/pull/224) — docs(roadmap): retitle fleet dashboard to Claytonia — Runner Fleet (#210)
-- 🟢 2026-11-04 · [claytonia#209](https://github.com/lentago/claytonia/issues/209) — README § Metrics names the dashboard by its pre-rename title
-- 🟣 2026-11-04 · [claytonia#221](https://github.com/lentago/claytonia/pull/221) — docs: retitle fleet dashboard in README § Metrics
-- 🟢 2026-11-04 · [claytonia#227](https://github.com/lentago/claytonia/issues/227) — ADR-0008's status line lost its reconstruction tag when it was retired
-- 🟣 2026-11-04 · [claytonia#232](https://github.com/lentago/claytonia/pull/232) — docs: restore ADR-0008 acceptance and reconstruction dates
-- 🟢 2026-11-04 · [claytonia#218](https://github.com/lentago/claytonia/issues/218) — ADR-0004 says installation tokens inherit the full App grant, which ended with #176
-- 🟣 2026-11-04 · [claytonia#231](https://github.com/lentago/claytonia/pull/231) — docs: correct ADR-0004 token permission scope
-- 🟢 2026-11-04 · [claytonia#217](https://github.com/lentago/claytonia/issues/217) — ADR-0010 states that jobs run with sudo, which ended with #177
-- 🟣 2026-11-04 · [claytonia#230](https://github.com/lentago/claytonia/pull/230) — docs: correct historical sudo access in ADR-0010
-- 🟢 2026-11-04 · [claytonia#216](https://github.com/lentago/claytonia/issues/216) — ADR-0009 gives the pre-#186 .meta format for an armed auto-merge
-- 🟣 2026-11-04 · [claytonia#229](https://github.com/lentago/claytonia/pull/229) — docs: update ADR-0009 armed auto-merge metadata
-- 🟢 2026-11-04 · [claytonia#215](https://github.com/lentago/claytonia/issues/215) — test/fixtures/runtimes/README.md: two capture notes that the adapters have since settled
-- 🟣 2026-11-04 · [claytonia#228](https://github.com/lentago/claytonia/pull/228) — docs: refresh runtime capture notes
-- 🟢 2026-11-04 · [claytonia#211](https://github.com/lentago/claytonia/issues/211) — test/README.md says the queue-tests workflow ships under test/ci/
-- 🟣 2026-11-04 · [claytonia#226](https://github.com/lentago/claytonia/pull/226) — docs(test): update queue-tests workflow location
-- 🟢 2026-11-04 · [.github#334](https://github.com/lentago/.github/issues/334) — ADR-0014: the Director may submit the runner-App approval
-- 🟣 2026-11-04 · [shared-workflows#107](https://github.com/lentago/shared-workflows/pull/107) — PR-workflow: the Director may submit the runner-App approval
-- 🟣 2026-11-04 · [.github#336](https://github.com/lentago/.github/pull/336) — ADR-0014 amendment: the Director may submit the runner-App approval
-- 🟢 2026-11-04 · [claytonia#171](https://github.com/lentago/claytonia/issues/171) — rt-codex: Codex CLI adapter
-- 🟢 2026-11-04 · [claytonia#170](https://github.com/lentago/claytonia/issues/170) — rt-gemini: Gemini CLI adapter
-- 🟢 2026-11-04 · [shared-workflows#105](https://github.com/lentago/shared-workflows/issues/105) — Live-state table: betula now manages the Axiom consumer tokens (betula#119)
-- 🟣 2026-11-04 · [shared-workflows#106](https://github.com/lentago/shared-workflows/pull/106) — Live-state table: betula now manages the Axiom consumer tokens
-- 🟣 2026-11-04 · [claytonia#220](https://github.com/lentago/claytonia/pull/220) — rt-codex: hand the key to Codex as CODEX_API_KEY, the name exec reads
-- 🟣 2026-11-04 · [betula#157](https://github.com/lentago/betula/pull/157) — Describe terraform/'s Axiom tokens and the rotation guard in CLAUDE.md (#119 follow-up)
-- 🟣 2026-11-04 · [claytonia#214](https://github.com/lentago/claytonia/pull/214) — rt-gemini: keep the GitHub credential helper through Gemini's git overrides
-- 🟢 2026-11-04 · [betula#119](https://github.com/lentago/betula/issues/119) — Terraform the Axiom tokens (exact import + rotation handoff)
-- 🟣 2026-11-04 · [claytonia#219](https://github.com/lentago/claytonia/pull/219) — rt-codex: create Codex's home when a worker has none
-- 🟢 2026-11-04 · [mitchella#1](https://github.com/lentago/mitchella/issues/1) — Exercise the real API path end to end
-- 🟣 2026-11-04 · [mitchella#34](https://github.com/lentago/mitchella/pull/34) — Exercise the real API path end to end
-- 🟢 2026-11-04 · [drosera#313](https://github.com/lentago/drosera/issues/313) — Read the Solidago Axiom datasource token from betula's state (betula#119)
-- 🟣 2026-11-04 · [drosera#318](https://github.com/lentago/drosera/pull/318) — Take the Solidago Axiom token from betula's state only; drop the variable and the repo secret (#313)
-- 🟣 2026-11-04 · [betula#156](https://github.com/lentago/betula/pull/156) — Record what the bootstrap Axiom token needs (#119 step 4)
-- 🟣 2026-11-04 · [betula#155](https://github.com/lentago/betula/pull/155) — Narrow cjp-solidago-alb-query to the ALB dataset as a planned rotation (#119 step 3)
-- 🟢 2026-11-04 · [.github#332](https://github.com/lentago/.github/issues/332) — Scoped label for betula's token rotation guard override (betula#119)
-- 🟣 2026-11-04 · [.github#333](https://github.com/lentago/.github/pull/333) — Scoped label for betula's token rotation guard override (betula#119)
-- 🟣 2026-11-04 · [drosera#317](https://github.com/lentago/drosera/pull/317) — Read the Solidago Axiom token from betula's state, falling back to the repo secret (#313, first half)
-- 🟣 2026-11-04 · [drosera#316](https://github.com/lentago/drosera/pull/316) — Lift the #169 hold on runner-transcript.alloy: all five workers sync from /opt/drosera
-- 🟢 2026-11-04 · [solidago#268](https://github.com/lentago/solidago/issues/268) — iam: let drosera's Terraform role read betula's state key (betula#119)
-- 🟣 2026-11-04 · [solidago#270](https://github.com/lentago/solidago/pull/270) — iam: let drosera's Terraform role read betula's state key (betula#119)
-- 🟢 2026-11-04 · [drosera#314](https://github.com/lentago/drosera/issues/314) — Stat and bar-gauge splits of a Loki instant query reduce to one value (Runner Fleet runtime split, uvularia demand loop)
-- 🟣 2026-11-04 · [drosera#315](https://github.com/lentago/drosera/pull/315) — Show stat and bar-gauge splits of Loki instant queries as one value per row (#314)
-- 🟢 2026-11-04 · [drosera#303](https://github.com/lentago/drosera/issues/303) — Claytonia — Runner Fleet: split jobs, failures, duration and cost by runtime, with an unknown cost state
-- 🟣 2026-11-04 · [drosera#312](https://github.com/lentago/drosera/pull/312) — Runner Fleet: name stat values, drop the range zero fill, keep the Unpriced column (#303 follow-up)
-- 🟣 2026-11-04 · [betula#154](https://github.com/lentago/betula/pull/154) — Export the Axiom token values for consumers to read from betula's state (#119 step 2)
-- 🟣 2026-11-04 · [betula#153](https://github.com/lentago/betula/pull/153) — Terraform the Axiom tokens: exact import of the three consumer tokens (#119 step 1)
-- 🟣 2026-11-04 · [drosera#310](https://github.com/lentago/drosera/pull/310) — Claytonia — Runner Fleet: split jobs, failures, duration and cost by runtime, with an unknown cost state
-- 🟢 2026-11-04 · [brasenia#137](https://github.com/lentago/brasenia/issues/137) — PRs pane: checks, auto-merge and review state on open PRs (needs the ADR-0021 token)
-- 🟣 2026-11-04 · [brasenia#146](https://github.com/lentago/brasenia/pull/146) — PRs pane: checks, auto-merge and review state on open PRs (needs the ADR-0021 token)
-- 🟢 2026-11-04 · [uvularia#112](https://github.com/lentago/uvularia/issues/112) — Upgrade path: how a repository created from a template receives later template changes
-- 🟢 2026-11-04 · [uvularia-demo-site#9](https://github.com/lentago/uvularia-demo-site/issues/9) — Template update waiting
-- 🟣 2026-11-04 · [uvularia-demo-site#10](https://github.com/lentago/uvularia-demo-site/pull/10) — Template update: lentago/uvularia-site-template@f72f21f
-- 🟢 2026-11-04 · [uvularia-demo-ask-rules#18](https://github.com/lentago/uvularia-demo-ask-rules/issues/18) — Template update waiting
-- 🟣 2026-11-04 · [uvularia-demo-ask-rules#19](https://github.com/lentago/uvularia-demo-ask-rules/pull/19) — Template update: lentago/uvularia-rules-template@a4ac573
-- 🟢 2026-11-04 · [uvularia-demo-records#24](https://github.com/lentago/uvularia-demo-records/issues/24) — Template update waiting
-- 🟣 2026-11-04 · [uvularia-demo-records#25](https://github.com/lentago/uvularia-demo-records/pull/25) — Template update: lentago/uvularia-records-template@0d38258
-- 🟣 2026-11-04 · [epigaea#577](https://github.com/lentago/epigaea/pull/577) — feat(signage): one shared stylesheet, copied into every piece and checked in CI
-- 🟢 2026-11-04 · [kalmia#280](https://github.com/lentago/kalmia/issues/280) — pub: seed a public-repo read-only GitHub token for brasenia-prs and brasenia-focus (ADR-0021)
-- 🟣 2026-11-04 · [kalmia#285](https://github.com/lentago/kalmia/pull/285) — docs(pub): record the first GitHub token seed in the rotation record
-- 🟣 2026-11-04 · [epigaea#575](https://github.com/lentago/epigaea/pull/575) — feat(signage): add the label type, a label-maker strip and a sheet label, with the Tap Dial's label
-- 🟣 2026-11-04 · [epigaea#571](https://github.com/lentago/epigaea/pull/571) — feat(signage): a QR code on every card and sheet that opens its own live page
-- 🟣 2026-11-04 · [claytonia#208](https://github.com/lentago/claytonia/pull/208) — docs: the worker-runtime interface, as shipped for claude, gemini and codex (#47)
-- 🟢 2026-11-04 · [claytonia#206](https://github.com/lentago/claytonia/issues/206) — shellcheck.yml: lint the runtime adapters (bin/rt-*)
-- 🟣 2026-11-04 · [claytonia#203](https://github.com/lentago/claytonia/pull/203) — rt-codex: Codex CLI adapter (#171)
-- 🟣 2026-11-04 · [epigaea#574](https://github.com/lentago/epigaea/pull/574) — feat(signage): render every piece to PDF in CI and publish it beside the HTML
-- 🟣 2026-11-04 · [kalmia#284](https://github.com/lentago/kalmia/pull/284) — pub: load a shared GitHub token into brasenia-prs and brasenia-focus (ADR-0021)
-- 🟣 2026-11-04 · [epigaea#576](https://github.com/lentago/epigaea/pull/576) — fix(gitops): treat scripts/*.py as a no-op instead of a full Core restart
-- 🟢 2026-11-04 · [brasenia#51](https://github.com/lentago/brasenia/issues/51) — Pane bus: a producer's author check isn't atomic with its write, so a claim made in between gets overwritten
-- 🟣 2026-11-04 · [brasenia#143](https://github.com/lentago/brasenia/pull/143) — Pane bus: make the author check atomic with the write (a new pane is renamed in whole; ADR-0022)
-- 🟢 2026-11-04 · [brasenia#140](https://github.com/lentago/brasenia/issues/140) — Office Roku: nothing brings the brasenia channel back after a reboot or an exit
-- 🟣 2026-11-04 · [epigaea#573](https://github.com/lentago/epigaea/pull/573) — feat(signage): an index page listing every piece by room
-- 🟣 2026-11-04 · [kalmia#283](https://github.com/lentago/kalmia/pull/283) — Downloads, part 2: rpm_key fingerprints, fzf pinned to a tag, and the AWS CLI's PGP signature
-- 🟢 2026-11-04 · [drosera#301](https://github.com/lentago/drosera/issues/301) — uvularia-pipeline: count unsourced Ask turns in the demand panel
-- 🟣 2026-11-04 · [drosera#311](https://github.com/lentago/drosera/pull/311) — uvularia-pipeline: count unsourced Ask turns in the demand panel
-- 🟣 2026-11-04 · [epigaea#572](https://github.com/lentago/epigaea/pull/572) — feat(signage): check signage meta tags against the files they name
-- 🟢 2026-11-04 · [monarda#42](https://github.com/lentago/monarda/issues/42) — Document how a copy takes template updates
-- 🟣 2026-11-04 · [monarda#44](https://github.com/lentago/monarda/pull/44) — Document how a copy takes template updates: adopt uvularia's update door
-- 🟣 2026-11-04 · [epigaea#570](https://github.com/lentago/epigaea/pull/570) — feat(signage): add the sheet type with the hallway meeting-light placard; move cards under signage/
-- 🟢 2026-11-04 · [kalmia#228](https://github.com/lentago/kalmia/issues/228) — forge: the egress check passes on DNS alone
-- 🟣 2026-11-04 · [kalmia#282](https://github.com/lentago/kalmia/pull/282) — forge: the egress check passes on DNS alone
-- 🟢 2026-11-04 · [brasenia#43](https://github.com/lentago/brasenia/issues/43) — README intro still calls the pane bus and compositor "the roadmap"; ADR-0008 says they run
-- 🟣 2026-11-04 · [brasenia#141](https://github.com/lentago/brasenia/pull/141) — README intro: the pane bus and compositor run, they are not the roadmap
-- 🟣 2026-11-04 · [uvularia-records-template#21](https://github.com/lentago/uvularia-records-template/pull/21) — Sync from lentago/uvularia@bf5b5b7
-- 🟢 2026-11-04 · [lupinus#33](https://github.com/lentago/lupinus/issues/33) — Epic: adoption guide — Phase 2 (receipts for the near-Kits, and the template reconciled)
-- 🟢 2026-11-04 · [lupinus#9](https://github.com/lentago/lupinus/issues/9) — Reconcile the single-file ADOPTION.md template with the INTAKE/DRY-RUN split the exemplar uses
-- 🟣 2026-11-04 · [lupinus#43](https://github.com/lentago/lupinus/pull/43) — Reconcile the single-file ADOPTION.md template with the INTAKE/DRY-RUN split the exemplar uses
-- 🟢 2026-11-04 · [shared-workflows#102](https://github.com/lentago/shared-workflows/issues/102) — Rename discipline: record claytonia#65 (on-host bullpen names) as paid
-- 🟣 2026-11-04 · [shared-workflows#103](https://github.com/lentago/shared-workflows/pull/103) — Rename discipline: record claytonia#65 (on-host bullpen names) as paid
-- 🟢 2026-11-04 · [uvularia#98](https://github.com/lentago/uvularia/issues/98) — Intake hint says "under library/" but validate resolves source.file from the repo root; first record fails the PR
-- 🟣 2026-11-04 · [uvularia#138](https://github.com/lentago/uvularia/pull/138) — Intake hint and validator: source.file is a path from the repository root, library/ included
-- 🟢 2026-11-04 · [claytonia#205](https://github.com/lentago/claytonia/issues/205) — rt-gemini: a root-owned Gemini system settings file, so a checkout cannot lift the turn cap or re-enable usage statistics
-- 🟣 2026-11-04 · [claytonia#207](https://github.com/lentago/claytonia/pull/207) — Gemini system settings owned by root, and a checkout cannot lift a job's turn cap (#205)
-- 🟢 2026-11-04 · [shared-workflows#90](https://github.com/lentago/shared-workflows/issues/90) — PR-workflow text: arm the checked head; a runner-App PR needs a human approval (.github ADR-0014)
-- 🟣 2026-11-04 · [shared-workflows#91](https://github.com/lentago/shared-workflows/pull/91) — PR-workflow text: arm the checked head; a runner-App PR needs a human approval (.github ADR-0014)
-- 🟢 2026-11-04 · [brasenia#136](https://github.com/lentago/brasenia/issues/136) — ADR-0021: a public-repo read-only GitHub token on pub for the PRs pane
-- 🟣 2026-11-04 · [brasenia#138](https://github.com/lentago/brasenia/pull/138) — ADR-0021: a public-read-only GitHub token on pub for the PRs and focus producers
-- 🟣 2026-11-04 · [epigaea#569](https://github.com/lentago/epigaea/pull/569) — docs(roku): name the relaunch automation by its live entity id
-- 🟢 2026-11-04 · [lupinus#39](https://github.com/lentago/lupinus/issues/39) — Cite monarda's rung-2 receipt in the tiers.md monarda row
-- 🟣 2026-11-04 · [lupinus#41](https://github.com/lentago/lupinus/pull/41) — Cite monarda's rung-2 receipt in the tiers.md monarda row
-- 🟢 2026-11-04 · [monarda#39](https://github.com/lentago/monarda/issues/39) — Rung-2 drill: switch the rung-1 drill site to rung 2, time it, and record its receipt
-- 🟣 2026-11-04 · [monarda#43](https://github.com/lentago/monarda/pull/43) — Rung-2 drill: switch the rung-1 drill site to rung 2, time it, and record its receipt
-- 🟣 2026-11-04 · [claytonia#204](https://github.com/lentago/claytonia/pull/204) — rt-gemini: Gemini CLI adapter (#170)
-- 🟣 2026-11-04 · [epigaea#568](https://github.com/lentago/epigaea/pull/568) — feat(roku): relaunch the brasenia channel when the office Roku sits on its home screen
-- 🟢 2026-11-04 · [claytonia#65](https://github.com/lentago/claytonia/issues/65) — Complete the bullpen → claytonia rename on-host
-- 🟣 2026-11-04 · [claytonia#202](https://github.com/lentago/claytonia/pull/202) — Finish the on-host rename: prevent_destroy back on, rebuild runbook in the repo (#65 PR C)
-- 🟢 2026-11-04 · [brasenia#99](https://github.com/lentago/brasenia/issues/99) — Roku: on a switch, show the new pane's still image until the stream catches up
-- 🟣 2026-11-04 · [claytonia#201](https://github.com/lentago/claytonia/pull/201) — Source the Claude token in rt-claude only (#170 prerequisite)
-- 🟣 2026-11-04 · [uvularia-demo-site#8](https://github.com/lentago/uvularia-demo-site/pull/8) — Install the template update door (lentago/uvularia ADR-0003)
-- 🟣 2026-11-04 · [uvularia-demo-ask-rules#17](https://github.com/lentago/uvularia-demo-ask-rules/pull/17) — Install the template update door (lentago/uvularia ADR-0003)
-- 🟣 2026-11-04 · [uvularia-demo-records#23](https://github.com/lentago/uvularia-demo-records/pull/23) — Install the template update door (lentago/uvularia ADR-0003)
-- 🟣 2026-11-04 · [uvularia-rules-template#13](https://github.com/lentago/uvularia-rules-template/pull/13) — Sync from lentago/uvularia@5189e45
-- 🟣 2026-11-04 · [uvularia-site-template#20](https://github.com/lentago/uvularia-site-template/pull/20) — Sync from lentago/uvularia@5189e45
-- 🟣 2026-11-04 · [uvularia-records-template#20](https://github.com/lentago/uvularia-records-template/pull/20) — Sync from lentago/uvularia@5189e45
-- 🟣 2026-11-04 · [uvularia#137](https://github.com/lentago/uvularia/pull/137) — Update door: fail closed on a bad base, an uncommitted file in the way, or an unreadable branch list; recover a half-finished run
-- 🟣 2026-11-04 · [claytonia#200](https://github.com/lentago/claytonia/pull/200) — terraform: rebuild claude-runner (110) from runner image v3 (#65 R5)
-- 🟢 2026-11-04 · [.github#234](https://github.com/lentago/.github/issues/234) — Enable Dependabot security updates fleet-wide (codified in terraform)
-- 🟣 2026-11-04 · [.github#330](https://github.com/lentago/.github/pull/330) — Enable Dependabot security updates fleet-wide (codified in terraform)
-- 🟣 2026-11-04 · [uvularia-records-template#19](https://github.com/lentago/uvularia-records-template/pull/19) — Sync from lentago/uvularia@7d6baef
-- 🟣 2026-11-04 · [uvularia-site-template#19](https://github.com/lentago/uvularia-site-template/pull/19) — Sync from lentago/uvularia@7d6baef
-- 🟣 2026-11-04 · [uvularia-rules-template#12](https://github.com/lentago/uvularia-rules-template/pull/12) — Sync from lentago/uvularia@7d6baef
-- 🟣 2026-11-04 · [uvularia#136](https://github.com/lentago/uvularia/pull/136) — Template upgrade path: an update door that opens a pull request in the client's repository (ADR-0003)
-- 🟣 2026-11-04 · [claytonia#199](https://github.com/lentago/claytonia/pull/199) — terraform: rebuild claude-runner-2 (111) from runner image v3 (#65 R4)
-- 🟢 2026-11-04 · [.github#327](https://github.com/lentago/.github/issues/327) — Weekly fleet-reports refresh fails: cloc's per-file timeout writes a notice after its JSON
-- 🟣 2026-11-04 · [.github#328](https://github.com/lentago/.github/pull/328) — Weekly fleet-reports refresh fails: run cloc with --timeout 0 in the census
-- 🟢 2026-11-04 · [.github#237](https://github.com/lentago/.github/issues/237) — Retire DeepWiki across the fleet
-- 🟣 2026-11-03 · [claytonia#198](https://github.com/lentago/claytonia/pull/198) — terraform: rebuild claude-runner-3 (112) from runner image v3 (#65 R3)
-- 🟣 2026-11-03 · [claytonia#197](https://github.com/lentago/claytonia/pull/197) — terraform: rebuild claude-runner-4 (116) from runner image v3 (#65 R2)
-- 🟢 2026-11-02 · [kalmia#278](https://github.com/lentago/kalmia/issues/278) — pub: run brasenia's PRs producer (brasenia-prs.service)
-- 🟣 2026-11-02 · [kalmia#279](https://github.com/lentago/kalmia/pull/279) — pub: run brasenia's PRs producer (brasenia-prs.service)
-- 🟢 2026-11-02 · [brasenia#134](https://github.com/lentago/brasenia/issues/134) — PRs pane: a running list of the fleet's pull requests and their merge status
-- 🟣 2026-11-02 · [brasenia#135](https://github.com/lentago/brasenia/pull/135) — PRs pane: a running list of the fleet's pull requests and their merge status
-- 🟢 2026-11-02 · [kalmia#275](https://github.com/lentago/kalmia/issues/275) — standing and director: start every EM and the Director with Remote Control enabled
-- 🟣 2026-11-02 · [kalmia#276](https://github.com/lentago/kalmia/pull/276) — standing, director: start sessions with Remote Control enabled
-- 🟢 2026-11-02 · [claytonia#178](https://github.com/lentago/claytonia/issues/178) — cr-automerge: pin the reviewed head commit and re-check after later pushes (ADR-0014)
-- 🟣 2026-11-02 · [claytonia#195](https://github.com/lentago/claytonia/pull/195) — terraform: rebuild claude-runner-5 (117) from runner image v3 (#65 R1)
-- 🟣 2026-11-02 · [claytonia#194](https://github.com/lentago/claytonia/pull/194) — terraform: cut new workers from runner image v3 (part of #65)
-- 🟣 2026-11-02 · [.github#326](https://github.com/lentago/.github/pull/326) — Require agent-pr-verdict from the gate App on shared-workflows; each required check's source App is set per check (#319)
-- 🟢 2026-11-02 · [.github#289](https://github.com/lentago/.github/issues/289) — Require the agent-pr-gate context on every operating repo (claytonia#117 option A)
-- 🟣 2026-11-02 · [.github#325](https://github.com/lentago/.github/pull/325) — Require agent-pr-gate on the kits, lupinus and monarda (#289)
-- 🟢 2026-11-02 · [shared-workflows#99](https://github.com/lentago/shared-workflows/issues/99) — Run the ci/ unit tests in CI (nothing runs ci/test_*.py today)
-- 🟣 2026-11-02 · [shared-workflows#100](https://github.com/lentago/shared-workflows/pull/100) — Run the ci/ unit tests in CI (nothing runs ci/test_*.py today)
-- 🟢 2026-11-02 · [monarda#19](https://github.com/lentago/monarda/issues/19) — First run is red: deploy-pages triggers on the template's initial commit before Pages is enabled
-- 🟣 2026-11-02 · [monarda#34](https://github.com/lentago/monarda/pull/34) — docs: explain the expected first deploy-pages run
-- 🟣 2026-11-02 · [.github#324](https://github.com/lentago/.github/pull/324) — agent-pr-gate: set the gate App ID by hand beside the key, not by Terraform (#319)
-- 🟢 2026-11-02 · [shared-workflows#97](https://github.com/lentago/shared-workflows/issues/97) — agent-pr-gate, part 2: a verdict check posted by a dedicated GitHub App and required by its integration ID
-- 🟣 2026-11-02 · [shared-workflows#98](https://github.com/lentago/shared-workflows/pull/98) — agent-pr-gate, part 2: a verdict check posted by a dedicated GitHub App and required by its integration ID
-- 🟢 2026-11-02 · [monarda#37](https://github.com/lentago/monarda/issues/37) — agent-pr-gate: check the script out from the base branch, not base.sha
-- 🟣 2026-11-02 · [monarda#38](https://github.com/lentago/monarda/pull/38) — fix(agent-pr-gate): check the script out from base.ref, not base.sha
-- 🟢 2026-11-02 · [lupinus#37](https://github.com/lentago/lupinus/issues/37) — agent-pr-gate: check the script out from the base branch, not base.sha
-- 🟣 2026-11-02 · [lupinus#38](https://github.com/lentago/lupinus/pull/38) — ci(agent-pr-gate): check the script out from base.ref, not base.sha
-- 🟣 2026-11-02 · [.github#323](https://github.com/lentago/.github/pull/323) — agent-pr-gate environment on shared-workflows: main only, no admin bypass, with the gate App ID (#319)
-- 🟢 2026-11-02 · [monarda#35](https://github.com/lentago/monarda/issues/35) — Vendor the agent-pr-gate: a local workflow plus ci/agent_pr_gate.py, no cross-org caller (lentago/.github#289)
-- 🟣 2026-11-02 · [monarda#36](https://github.com/lentago/monarda/pull/36) — ci: vendor the agent-pr-gate (shared-workflows v1.6.0)
-- 🟢 2026-11-02 · [lupinus#35](https://github.com/lentago/lupinus/issues/35) — Vendor the agent-pr-gate: a local workflow plus ci/agent_pr_gate.py, no cross-org caller (lentago/.github#289)
-- 🟣 2026-11-02 · [lupinus#36](https://github.com/lentago/lupinus/pull/36) — ci: vendor the agent-pr-gate from shared-workflows v1.6.0
-- 🟣 2026-11-02 · [.github#322](https://github.com/lentago/.github/pull/322) — Require agent-pr-gate on the 17 repos whose callers report it (#289)
-- 🟢 2026-11-02 · [kalmia#265](https://github.com/lentago/kalmia/issues/265) — standing: color each session by level and repo for at-a-glance switching
-- 🟣 2026-11-02 · [kalmia#273](https://github.com/lentago/kalmia/pull/273) — standing: color each session by level and repo for at-a-glance switching
-- 🟢 2026-11-02 · [solidago#265](https://github.com/lentago/solidago/issues/265) — ci: shared-workflows callers sit on three different tags, and the README says docs-check runs @main
-- 🟣 2026-11-02 · [solidago#266](https://github.com/lentago/solidago/pull/266) — ci: move the responder, shellcheck and tf-lint callers to shared-workflows v1.6.0; README no longer says @main
-- 🟣 2026-11-02 · [claytonia#193](https://github.com/lentago/claytonia/pull/193) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [site-pondviewlane-com#103](https://github.com/lentago/site-pondviewlane-com/pull/103) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [site-icecreamtofightwith-com#215](https://github.com/lentago/site-icecreamtofightwith-com/pull/215) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [uvularia#135](https://github.com/lentago/uvularia/pull/135) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [solidago#264](https://github.com/lentago/solidago/pull/264) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [site-lentago-dev#123](https://github.com/lentago/site-lentago-dev/pull/123) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [repo-template#33](https://github.com/lentago/repo-template/pull/33) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [osmunda#24](https://github.com/lentago/osmunda/pull/24) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [mitchella#33](https://github.com/lentago/mitchella/pull/33) — Add the agent-pr-gate caller (lentago/.github#289)
-- 🟣 2026-11-02 · [kalmia#271](https://github.com/lentago/kalmia/pull/271) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [epigaea#566](https://github.com/lentago/epigaea/pull/566) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [drosera#307](https://github.com/lentago/drosera/pull/307) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [brasenia#132](https://github.com/lentago/brasenia/pull/132) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [betula#150](https://github.com/lentago/betula/pull/150) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟣 2026-11-02 · [asclepias#29](https://github.com/lentago/asclepias/pull/29) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟢 2026-11-02 · [site-pondviewlane-com#101](https://github.com/lentago/site-pondviewlane-com/issues/101) — Bump site-deploy caller to shared-workflows@v1.5.1
-- 🟣 2026-11-02 · [site-pondviewlane-com#102](https://github.com/lentago/site-pondviewlane-com/pull/102) — ci: bump site-deploy shared workflow to v1.5.1
-- 🟢 2026-11-02 · [site-icecreamtofightwith-com#214](https://github.com/lentago/site-icecreamtofightwith-com/issues/214) — Bump site-deploy caller to shared-workflows@v1.5.1
-- 🟣 2026-11-02 · [site-icecreamtofightwith-com#216](https://github.com/lentago/site-icecreamtofightwith-com/pull/216) — ci: bump site-deploy reusable workflow pin to v1.5.1
-- 🟢 2026-11-02 · [kalmia#255](https://github.com/lentago/kalmia/issues/255) — forge: the claytonia runner image carries the Gemini and Codex CLIs (claytonia-runner-v3)
-- 🟣 2026-11-02 · [.github#320](https://github.com/lentago/.github/pull/320) — Add the agent-pr-gate caller and move docs-check to v1.6.0 (lentago/.github#289)
-- 🟢 2026-11-02 · [site-lentago-dev#117](https://github.com/lentago/site-lentago-dev/issues/117) — Bump site-deploy caller to shared-workflows@v1.5.1
-- 🟣 2026-11-02 · [site-lentago-dev#120](https://github.com/lentago/site-lentago-dev/pull/120) — Bump site-deploy caller to shared-workflows@v1.5.1
-- 🟢 2026-11-02 · [kalmia#264](https://github.com/lentago/kalmia/issues/264) — forge: replace the runner image's blanket sudoers rule with claytonia#177's narrow entries
-- 🟣 2026-11-02 · [kalmia#270](https://github.com/lentago/kalmia/pull/270) — forge: replace the runner image's blanket sudoers rule with claytonia#177's narrow entries
-- 🟢 2026-11-02 · [claytonia#190](https://github.com/lentago/claytonia/issues/190) — gitops: a run that loses the lock reports success, and install.sh races its own first deploy
-- 🟣 2026-11-02 · [claytonia#192](https://github.com/lentago/claytonia/pull/192) — gitops: a run that loses the lock waits instead of reporting success; install.sh deploys before enabling the timer
-- 🟢 2026-11-02 · [claytonia#177](https://github.com/lentago/claytonia/issues/177) — Keep the App private key out of the agent's reach: root-owned token broker
-- 🟣 2026-11-02 · [claytonia#191](https://github.com/lentago/claytonia/pull/191) — Keep the App private key out of the agent's reach: root-owned token broker
-- 🟢 2026-11-02 · [solidago#260](https://github.com/lentago/solidago/issues/260) — budgets: the account budget ($100) sits below the ~$220 run rate, so it alerts every month; README cost figures are stale
-- 🟣 2026-11-02 · [solidago#263](https://github.com/lentago/solidago/pull/263) — docs: correct the stated run rate to the observed $212–222/month; note the $100 budget is below it by choice
-- 🟢 2026-11-02 · [kalmia#268](https://github.com/lentago/kalmia/issues/268) — forge: the claytonia layer races claytonia-gitops' own timer for its lock, so the forced deploy can exit 0 having deployed nothing (v3 attempt 2 failed)
-- 🟣 2026-11-02 · [kalmia#269](https://github.com/lentago/kalmia/pull/269) — forge: the claytonia layer races claytonia-gitops' own timer for its lock, so the forced deploy can exit 0 having deployed nothing (v3 attempt 2 failed)
-- 🟢 2026-11-02 · [solidago#262](https://github.com/lentago/solidago/issues/262) — guardduty: feature sub-settings force a replacement every plan, and RDS data-activity monitoring is on by default (+$6/month)
-- 🟣 2026-11-02 · [solidago#259](https://github.com/lentago/solidago/pull/259) — guardduty: correct the header on the AI plans, stop a perpetual replace-diff, turn off RDS data-activity monitoring
-- 🟢 2026-11-02 · [kalmia#266](https://github.com/lentago/kalmia/issues/266) — forge: build.sh feeds scripts to pct exec on stdin, so a command that reads stdin silently ends the substrate (v3 build failed)
-- 🟣 2026-11-02 · [kalmia#267](https://github.com/lentago/kalmia/pull/267) — forge: build.sh feeds scripts to pct exec on stdin, so a command that reads stdin silently ends the substrate (v3 build failed)
-- 🟣 2026-11-02 · [solidago#258](https://github.com/lentago/solidago/pull/258) — guardduty: enable the detector, email findings of severity 4+ to the alert topic, add a GuardDuty budget alarm (#243)
-- 🟢 2026-11-02 · [solidago#245](https://github.com/lentago/solidago/issues/245) — waf logging and ECS deployment circuit breaker
-- 🟣 2026-11-02 · [solidago#257](https://github.com/lentago/solidago/pull/257) — waf: log every request to a 30-day aws-waf-logs group, authorization and cookie redacted (#245, WAF-logging half)
-- 🟢 2026-11-02 · [solidago#243](https://github.com/lentago/solidago/issues/243) — guardduty: enable the detector in Terraform (decision 2 on the epic)
-- 🟣 2026-11-02 · [solidago#256](https://github.com/lentago/solidago/pull/256) — iam: let the apply role manage the GuardDuty detector and this stack's EventBridge rules (#243, step 1)
-- 🟢 2026-11-02 · [claytonia#188](https://github.com/lentago/claytonia/issues/188) — cr-publish-share stamps every copy 'unknown': git refuses the root-owned gitops checkout
-- 🟣 2026-11-02 · [claytonia#189](https://github.com/lentago/claytonia/pull/189) — cr-publish-share: read the stamp from the root-owned checkout
-- 🟢 2026-11-02 · [claytonia#185](https://github.com/lentago/claytonia/issues/185) — Put the queue's NAS README under version control and publish it to the share from main
-- 🟣 2026-11-02 · [claytonia#187](https://github.com/lentago/claytonia/pull/187) — Put the queue's NAS README under version control and publish it to the share from main
-- 🟢 2026-11-02 · [shared-workflows#95](https://github.com/lentago/shared-workflows/issues/95) — docs-check: github.job_workflow_ref is empty, so callers run main's link resolver instead of the pinned tag's
-- 🟣 2026-11-02 · [shared-workflows#96](https://github.com/lentago/shared-workflows/pull/96) — docs-check: run the resolver at the ref the caller pinned (github.job_workflow_ref is empty)
-- 🟢 2026-11-02 · [shared-workflows#84](https://github.com/lentago/shared-workflows/issues/84) — agent-pr-gate: a required check that fails on runner-App PRs without a human approving review (claytonia#117 option A)
-- 🟣 2026-11-02 · [shared-workflows#94](https://github.com/lentago/shared-workflows/pull/94) — agent-pr-gate: a required check that fails on runner-App PRs without a human approving review (claytonia#117 option A)
-- 🟣 2026-11-02 · [claytonia#186](https://github.com/lentago/claytonia/pull/186) — cr-automerge: pin the reviewed head commit and re-check after later pushes
-- 🟢 2026-11-02 · [claytonia#176](https://github.com/lentago/claytonia/issues/176) — gh-token: scope installation tokens to the job's repository and minimum permissions
-- 🟣 2026-11-02 · [claytonia#184](https://github.com/lentago/claytonia/pull/184) — gh-token: scope installation tokens to the job's repository and minimum permissions
-- 🟢 2026-11-02 · [claytonia#169](https://github.com/lentago/claytonia/issues/169) — Test stubs and bats for the runtime seam
-- 🟣 2026-11-02 · [claytonia#183](https://github.com/lentago/claytonia/pull/183) — Test stubs and bats for the runtime seam
-- 🟢 2026-11-02 · [claytonia#179](https://github.com/lentago/claytonia/issues/179) — run-job: two workers lack uuidgen, so ~45% of jobs record no session id and lose their transcript
-- 🟣 2026-11-02 · [claytonia#182](https://github.com/lentago/claytonia/pull/182) — run-job: a session id is never empty, uuidgen or not
-- 🟢 2026-11-02 · [claytonia#168](https://github.com/lentago/claytonia/issues/168) — Runtime key in the job spec, registry, runner.env and cr-submit, with runtime-scoped model precedence
-- 🟣 2026-11-02 · [claytonia#180](https://github.com/lentago/claytonia/pull/180) — Runtime key in the job spec, registry, runner.env and cr-submit, with runtime-scoped model precedence
-- 🟢 2026-11-02 · [shared-workflows#92](https://github.com/lentago/shared-workflows/issues/92) — site-deploy: fail the job when ECS rolls the deployment back (circuit breaker makes services-stable report green)
-- 🟣 2026-11-02 · [shared-workflows#93](https://github.com/lentago/shared-workflows/pull/93) — site-deploy: fail the job when ECS rolls the deployment back (circuit breaker makes services-stable report green)
-- 🟢 2026-11-02 · [solidago#246](https://github.com/lentago/solidago/issues/246) — logs: decide on a CMK for the CloudWatch log groups (default key today)
-- 🟣 2026-11-02 · [solidago#254](https://github.com/lentago/solidago/pull/254) — logs: decide on a CMK for the CloudWatch log groups (default key, except the Ask log)
-- 🟣 2026-11-02 · [solidago#253](https://github.com/lentago/solidago/pull/253) — ecs: deployment circuit breaker with rollback on every service (#245, circuit-breaker half)
-- 🟢 2026-11-02 · [solidago#242](https://github.com/lentago/solidago/issues/242) — iam: scope the ECS task and execution roles' secret read to the one RDS secret in use
-- 🟣 2026-11-02 · [solidago#249](https://github.com/lentago/solidago/pull/249) — iam: remove the shared ECS roles' database secret grants (no service uses the RDS secret)
-- 🟢 2026-11-02 · [claytonia#167](https://github.com/lentago/claytonia/issues/167) — Extract the Claude invocation into bin/rt-claude with no behavior change
-- 🟣 2026-11-02 · [claytonia#175](https://github.com/lentago/claytonia/pull/175) — Extract the Claude invocation into bin/rt-claude with no behavior change
-- 🟢 2026-11-02 · [solidago#244](https://github.com/lentago/solidago/issues/244) — cloudtrail: metric filters and alarms for root use, no-MFA sign-in, IAM and trail changes, unauthorized calls
-- 🟣 2026-11-02 · [solidago#252](https://github.com/lentago/solidago/pull/252) — cloudtrail: metric filters and alarms for root use, no-MFA sign-in, IAM and trail changes, unauthorized calls
-- 🟢 2026-11-02 · [kalmia#259](https://github.com/lentago/kalmia/issues/259) — Downloads: checksums on every get_url and pinned releases instead of curl\|sh installers
-- 🟣 2026-11-02 · [kalmia#263](https://github.com/lentago/kalmia/pull/263) — Downloads: checksums on every get_url and pinned releases instead of curl\|sh installers
-- 🟢 2026-11-02 · [solidago#250](https://github.com/lentago/solidago/issues/250) — monitoring: alert topics' policies block CloudWatch alarms from publishing, so no alarm notifies
-- 🟣 2026-11-02 · [solidago#251](https://github.com/lentago/solidago/pull/251) — monitoring: let CloudWatch alarms publish to the alert topics
-- 🟢 2026-11-02 · [osmunda#20](https://github.com/lentago/osmunda/issues/20) — n8n: complete the pod securityContext (privilege escalation, capabilities, seccomp)
-- 🟣 2026-11-02 · [osmunda#21](https://github.com/lentago/osmunda/pull/21) — fix(n8n): complete pod and container securityContext
-- 🟢 2026-11-02 · [kalmia#260](https://github.com/lentago/kalmia/issues/260) — forge: the runner substrate installs uuid-runtime, so workers have uuidgen (claytonia#179)
-- 🟣 2026-11-02 · [kalmia#261](https://github.com/lentago/kalmia/pull/261) — forge: the runner substrate installs uuid-runtime, so workers have uuidgen (claytonia#179)
-- 🟣 2026-11-02 · [solidago#248](https://github.com/lentago/solidago/pull/248) — ask-lambda: harden the public Ask endpoint (durable cap, Turnstile, concurrency, timeout, alarms)
-- 🟢 2026-11-02 · [site-lentago-dev#115](https://github.com/lentago/site-lentago-dev/issues/115) — CSP: enforce the policy; report-only with no report endpoint does nothing
-- 🟣 2026-11-02 · [site-lentago-dev#116](https://github.com/lentago/site-lentago-dev/pull/116) — fix(nginx): enforce the Content-Security-Policy
-- 🟢 2026-11-02 · [solidago#241](https://github.com/lentago/solidago/issues/241) — ask-lambda: harden the public Ask endpoint (shared cap, Turnstile, reserved concurrency, timeout, alarm)
-- 🟣 2026-11-02 · [solidago#247](https://github.com/lentago/solidago/pull/247) — iam: let the apply role manage this stack's DynamoDB tables (#241 step 1 of 2)
-- 🟣 2026-11-02 · [kalmia#257](https://github.com/lentago/kalmia/pull/257) — forge: the claytonia runner image carries the Gemini and Codex CLIs (claytonia-runner-v3)
-- 🟢 2026-11-02 · [drosera#300](https://github.com/lentago/drosera/issues/300) — README: replace "humans own every merge" with the ADR-0014 wording
-- 🟣 2026-11-02 · [drosera#302](https://github.com/lentago/drosera/pull/302) — docs(readme): replace merge-ownership sentence with ADR-0014 wording
-- 🟢 2026-11-02 · [asclepias#26](https://github.com/lentago/asclepias/issues/26) — estate-atlas: replace "humans own every merge" with the ADR-0014 wording
-- 🟣 2026-11-02 · [asclepias#27](https://github.com/lentago/asclepias/pull/27) — docs(estate-atlas): adopt ADR-0014 merge-promise wording
-- 🟢 2026-11-02 · [lupinus#8](https://github.com/lentago/lupinus/issues/8) — Kit rows carry no receipt: mark them provisional or demote until a drill is recorded
-- 🟣 2026-11-02 · [lupinus#34](https://github.com/lentago/lupinus/pull/34) — tiers: add Readiness column; mark unreceipted Kit/Platform rows provisional
-- 🟢 2026-11-02 · [shared-workflows#88](https://github.com/lentago/shared-workflows/issues/88) — ADR-0005: 'immutable' is a convention until the tag ruleset lands; say so and reference it
-- 🟣 2026-11-02 · [shared-workflows#89](https://github.com/lentago/shared-workflows/pull/89) — docs(adr): ADR-0005 addendum on tag immutability and SHA pinning
-- 🟢 2026-11-02 · [uvularia#132](https://github.com/lentago/uvularia/issues/132) — README banner alt text still says "grounded Ask"
-- 🟣 2026-11-02 · [uvularia#134](https://github.com/lentago/uvularia/pull/134) — Banner: source-linked Ask, regenerated from the brand output
-- 🟢 2026-11-02 · [.github#310](https://github.com/lentago/.github/issues/310) — uvularia repo description and banner alt still say "grounded Ask"; align with the source-linked wording
-- 🟣 2026-11-02 · [.github#315](https://github.com/lentago/.github/pull/315) — uvularia repo description and banner: source-linked Ask, not grounded
-- 🟢 2026-11-02 · [.github#311](https://github.com/lentago/.github/issues/311) — Codify solidago's GitHub environments: terraform with a main-only branch policy, terraform-plan with no rules
-- 🟣 2026-11-02 · [.github#314](https://github.com/lentago/.github/pull/314) — Codify solidago's GitHub environments: terraform with a main-only branch policy, terraform-plan with no rules
-- 🟢 2026-11-02 · [solidago#156](https://github.com/lentago/solidago/issues/156) — Split plan/apply OIDC environments so the terraform environment can carry a branch policy
-- 🟣 2026-11-02 · [solidago#227](https://github.com/lentago/solidago/pull/227) — ci(terraform): plan in the terraform-plan environment on the read-only role (#225 step 2 of 2)
-- 🟢 2026-11-02 · [solidago#180](https://github.com/lentago/solidago/issues/180) — Hardening backlog from tf-lint's first trivy run (ECR immutability, CI-role least-privilege, SNS encryption)
-- 🟢 2026-11-02 · [solidago#225](https://github.com/lentago/solidago/issues/225) — Split the Terraform CI role: read-only plan credentials on pull requests, write apply credentials on main (tf-lint AVD-AWS-0345)
-- 🟣 2026-11-02 · [solidago#226](https://github.com/lentago/solidago/pull/226) — feat(iam): read-only Terraform plan role on the terraform-plan environment (#225 step 1 of 2)
-- 🟢 2026-11-02 · [.github#306](https://github.com/lentago/.github/issues/306) — ADR: the merge promise, humans approve agent PRs, policy-owned merges for routines and session-armed PRs
-- 🟣 2026-11-02 · [.github#309](https://github.com/lentago/.github/pull/309) — ADR-0014: the merge promise — humans approve agent PRs, policy-owned merges for routines and session-armed PRs
-- 🟣 2026-11-02 · [uvularia#133](https://github.com/lentago/uvularia/pull/133) — README banner alt text: source-linked Ask, not grounded Ask
-- 🟢 2026-11-02 · [solidago#230](https://github.com/lentago/solidago/issues/230) — ask-lambda: read the Anthropic key from SSM at runtime instead of a Terraform variable, then rotate it
-- 🟣 2026-11-02 · [solidago#236](https://github.com/lentago/solidago/pull/236) — ask-lambda: read the Anthropic key from SSM at runtime instead of a Terraform variable
-- 🟣 2026-11-02 · [uvularia-demo-ask-rules#16](https://github.com/lentago/uvularia-demo-ask-rules/pull/16) — Sync the 2026-11-01 review batch from lentago/uvularia@4b2226e
-- 🟣 2026-11-02 · [uvularia-demo-site#7](https://github.com/lentago/uvularia-demo-site/pull/7) — Sync the 2026-11-01 review batch from lentago/uvularia@4b2226e
-- 🟣 2026-11-02 · [uvularia-site-template#17](https://github.com/lentago/uvularia-site-template/pull/17) — Sync from lentago/uvularia@90aac48
-- 🟣 2026-11-02 · [uvularia-site-template#18](https://github.com/lentago/uvularia-site-template/pull/18) — Sync from lentago/uvularia@99973ee
-- 🟢 2026-11-02 · [uvularia#128](https://github.com/lentago/uvularia/issues/128) — Ask: README overstates the source rule; the question-log wiring test matches a commented line
-- 🟣 2026-11-02 · [uvularia#131](https://github.com/lentago/uvularia/pull/131) — Ask: README states the source rule precisely; the question-log wiring test ignores commented lines
-- 🟢 2026-11-02 · [uvularia#127](https://github.com/lentago/uvularia/issues/127) — Site home page counts lapsed standing rows as their colour
-- 🟣 2026-11-02 · [uvularia#130](https://github.com/lentago/uvularia/pull/130) — Site home page: count lapsed standing rows as unknown
-- 🟣 2026-11-02 · [uvularia-demo-records#21](https://github.com/lentago/uvularia-demo-records/pull/21) — Sync the 2026-11-01 review batch from lentago/uvularia@4b2226e
-- 🟣 2026-11-02 · [uvularia-site-template#16](https://github.com/lentago/uvularia-site-template/pull/16) — Sync from lentago/uvularia@4b2226e
-- 🟣 2026-11-02 · [uvularia-records-template#18](https://github.com/lentago/uvularia-records-template/pull/18) — Sync from lentago/uvularia@4b2226e
-- 🟣 2026-11-02 · [uvularia-records-template#17](https://github.com/lentago/uvularia-records-template/pull/17) — Sync from lentago/uvularia@a08509d
-- 🟣 2026-11-02 · [uvularia-rules-template#11](https://github.com/lentago/uvularia-rules-template/pull/11) — Sync from lentago/uvularia@4b2226e
-- 🟢 2026-11-02 · [uvularia#117](https://github.com/lentago/uvularia/issues/117) — Ask function: require a valid source for an answered reply, call it source-linked, disclose question logging
-- 🟣 2026-11-02 · [uvularia#122](https://github.com/lentago/uvularia/pull/122) — Ask: require a valid source for an answered reply; call it source-linked; disclose question logging
-- 🟢 2026-11-02 · [uvularia#116](https://github.com/lentago/uvularia/issues/116) — Massachusetts pack: label proxy rules as operational reminders, add 2027 holidays, fail unknown on a missing holiday year
-- 🟣 2026-11-02 · [uvularia#124](https://github.com/lentago/uvularia/pull/124) — Massachusetts pack: proxy labels, 2027 holidays, no-data on a missing holiday year, and a fixed-date rule kind
-- 🟣 2026-11-02 · [uvularia-site-template#15](https://github.com/lentago/uvularia-site-template/pull/15) — Sync from lentago/uvularia@7ab8ddc
-- 🟣 2026-11-02 · [uvularia-records-template#16](https://github.com/lentago/uvularia-records-template/pull/16) — Sync from lentago/uvularia@7ab8ddc
-- 🟣 2026-11-02 · [uvularia-rules-template#10](https://github.com/lentago/uvularia-rules-template/pull/10) — Sync from lentago/uvularia@7ab8ddc
-- 🟣 2026-11-02 · [uvularia-site-template#14](https://github.com/lentago/uvularia-site-template/pull/14) — Sync from lentago/uvularia@0390524
-- 🟢 2026-11-02 · [uvularia#118](https://github.com/lentago/uvularia/issues/118) — Templates carry no license: add LICENSE to templates/records, templates/site and templates/ask-rules
-- 🟣 2026-11-02 · [uvularia#119](https://github.com/lentago/uvularia/pull/119) — templates: add an MIT LICENSE to the three template subtrees
-- 🟣 2026-11-02 · [uvularia-records-template#15](https://github.com/lentago/uvularia-records-template/pull/15) — Sync from lentago/uvularia@0390524
-- 🟣 2026-11-02 · [uvularia-site-template#13](https://github.com/lentago/uvularia-site-template/pull/13) — Sync from lentago/uvularia@ee9fc33
-- 🟣 2026-11-02 · [uvularia-records-template#14](https://github.com/lentago/uvularia-records-template/pull/14) — Sync from lentago/uvularia@ee9fc33
-- 🟢 2026-11-02 · [uvularia#114](https://github.com/lentago/uvularia/issues/114) — Records template: say that issues, branches and attachments in the public repository are visible at once
-- 🟣 2026-11-02 · [uvularia#120](https://github.com/lentago/uvularia/pull/120) — records template: say that issues, branches and attachments are public at once
-- 🟢 2026-11-02 · [uvularia#115](https://github.com/lentago/uvularia/issues/115) — Board standing goes stale between publishes: re-evaluate on a schedule and show when it was evaluated
-- 🟣 2026-11-02 · [uvularia#121](https://github.com/lentago/uvularia/pull/121) — Board standing: re-evaluate on a schedule and show when it was evaluated
-- 🟢 2026-11-01 · [solidago#232](https://github.com/lentago/solidago/issues/232) — docs: BOOTSTRAP and ADOPTION drift from the code (backend file, state key, required check, role bootstrap order)
-- 🟣 2026-11-01 · [solidago#238](https://github.com/lentago/solidago/pull/238) — docs: BOOTSTRAP and ADOPTION drift from the code (backend file, state key, required check, role bootstrap order)
-- 🟢 2026-11-01 · [solidago#229](https://github.com/lentago/solidago/issues/229) — iam: drop Terraform state and KMS access from the app deploy role
-- 🟣 2026-11-01 · [solidago#234](https://github.com/lentago/solidago/pull/234) — iam: drop Terraform state and KMS access from the app deploy role
-- 🟢 2026-11-01 · [solidago#231](https://github.com/lentago/solidago/issues/231) — rds: module header says deletion protection is enabled; the code sets it off
-- 🟣 2026-11-01 · [solidago#235](https://github.com/lentago/solidago/pull/235) — rds: module header says deletion protection is enabled; the code sets it off
-- 🟢 2026-11-01 · [.github#305](https://github.com/lentago/.github/issues/305) — Tag ruleset for shared-workflows: forbid deleting or moving v* tags
-- 🟣 2026-11-01 · [.github#308](https://github.com/lentago/.github/pull/308) — Tag ruleset for shared-workflows: forbid deleting or moving v* tags
-- 🟢 2026-11-01 · [site-lentago-dev#111](https://github.com/lentago/site-lentago-dev/issues/111) — Copy: response-time and migration promises match the support page; form labels lead with the task
-- 🟣 2026-11-01 · [site-lentago-dev#113](https://github.com/lentago/site-lentago-dev/pull/113) — Copy: response-time and migration promises match the support page; form labels lead with the task
 
 ---
 
@@ -1426,30 +1156,30 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 | # | Language | Code | Files | Share |
 |---|----------|-----:|------:|------:|
-| 1 | JSON | 51,732 | 494 | 29.7% |
-| 2 | Python | 51,070 | 339 | 29.3% |
-| 3 | YAML | 22,948 | 402 | 13.2% |
-| 4 | HCL | 11,377 | 159 | 6.5% |
-| 5 | Shell (Bourne + Bash) | 10,293 | 131 | 5.9% |
+| 1 | JSON | 52,698 | 494 | 29.8% |
+| 2 | Python | 51,956 | 344 | 29.4% |
+| 3 | YAML | 23,163 | 404 | 13.1% |
+| 4 | HCL | 11,309 | 159 | 6.4% |
+| 5 | Shell (Bourne + Bash) | 10,293 | 131 | 5.8% |
 | 6 | JavaScript | 6,101 | 60 | 3.5% |
-| 7 | Text | 4,672 | 230 | 2.7% |
+| 7 | Text | 4,667 | 230 | 2.6% |
 | 8 | Astro | 4,340 | 56 | 2.5% |
-| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,718 | 20 | 1.6% |
+| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,729 | 20 | 1.5% |
 | 10 | HTML | 2,442 | 10 | 1.4% |
 | 11 | CSS | 1,611 | 11 | 0.9% |
-| 12 | Jinja Template | 1,525 | 42 | 0.9% |
+| 12 | Jinja Template | 1,541 | 41 | 0.9% |
 | 13 | JSX | 1,398 | 13 | 0.8% |
-| 14 | TypeScript | 966 | 42 | 0.6% |
-| 15 | XML | 635 | 8 | 0.4% |
+| 14 | XML | 1,160 | 10 | 0.7% |
+| 15 | TypeScript | 966 | 42 | 0.5% |
 | 16 | TOML | 259 | 22 | 0.1% |
 | 17 | Other (TOML / Dockerfile / …) | 30 | 4 | 0.0% |
-| | **CODE TOTAL** | **174,117** | **2043** | 100% |
+| | **CODE TOTAL** | **176,663** | **2051** | 100% |
 | — | _Data / exports — excluded_ | 0 | 0 | — |
 | — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 48,727 | 131 | — |
 
 ### Instruction-markdown as code
 
-- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,718 lines**
+- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,729 lines**
 - **Prompt-programs** (0 files · reference-checker auditors): **0 lines**
 
 #### Hygiene surface — each file is a maintenance obligation
@@ -1464,9 +1194,9 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | kalmia | `CLAUDE.md` | 173 |
 | drosera | `CLAUDE.md` | 108 |
 | site-lentago-dev | `CLAUDE.md` | 108 |
+| brasenia | `CLAUDE.md` | 102 |
 | solidago | `CLAUDE.md` | 99 |
 | site-icecreamtofightwith-com | `CLAUDE.md` | 98 |
-| brasenia | `CLAUDE.md` | 91 |
 | uvularia | `CLAUDE.md` | 79 |
 | lupinus | `CLAUDE.md` | 74 |
 | asclepias | `CLAUDE.md` | 70 |
@@ -1476,24 +1206,24 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | monarda | `CLAUDE.md` | 54 |
 | osmunda | `CLAUDE.md` | 53 |
 | repo-template | `CLAUDE.md` | 22 |
-| **20 files** | | **2,718** |
+| **20 files** | | **2,729** |
 
 ### Per-repo
 
 | Repo | Code | Instr | Doc-md | Content-md | Data |
 |------|-----:|------:|-------:|-----------:|-----:|
-| epigaea | 29,603 | 420 | 2,249 | 0 | 0 |
+| epigaea | 30,778 | 420 | 2,301 | 0 | 0 |
 | drosera | 26,656 | 176 | 2,940 | 0 | 0 |
 | uvularia | 19,157 | 79 | 6,966 | 0 | 0 |
-| brasenia | 12,444 | 91 | 4,190 | 0 | 0 |
-| kalmia | 9,939 | 173 | 3,968 | 0 | 0 |
+| brasenia | 13,866 | 102 | 4,415 | 0 | 0 |
+| kalmia | 9,888 | 173 | 3,946 | 0 | 0 |
 | uvularia-demo-records | 9,011 | 0 | 3,850 | 0 | 0 |
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,207 | 297 | 3,310 | 5,568 | 0 |
+| .github | 6,207 | 297 | 3,310 | 5,570 | 0 |
 | betula | 5,347 | 205 | 2,300 | 0 | 0 |
-| claytonia | 4,406 | 69 | 2,337 | 0 | 0 |
+| claytonia | 4,406 | 69 | 2,372 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
 | monarda | 3,621 | 54 | 1,693 | 0 | 0 |
 | uvularia-demo-ask-rules | 3,589 | 0 | 517 | 0 | 0 |
@@ -1511,15 +1241,15 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **63,232 lines of Markdown across 827 files**; only 4.3% is instruction-code.
+The fleet carries **63,535 lines of Markdown across 830 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
-| **Instructions** | 2,718 | 20 | **counted as code** |
-| Content / data | 11,572 | 95 | payload (vault notes, recipes, test-sets) — excluded |
-| Documentation | 48,466 | 696 | READMEs, docs, ADRs, runbooks — excluded |
+| **Instructions** | 2,729 | 20 | **counted as code** |
+| Content / data | 11,574 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Documentation | 48,756 | 699 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **63,232** | **827** | |
+| **All Markdown** | **63,535** | **830** | |
 
 ---
 
