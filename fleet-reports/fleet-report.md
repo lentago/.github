@@ -3,28 +3,29 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-08 00:57 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-08).
+**Generated:** 2026-12-15 09:07 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-15).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **222** | 309 | 143 | **176,663** | 2,729 (20 files) |
+| **236** | 355 | 170 | **185,730** | 2,731 (20 files) |
 
-The fleet's hand-maintained natural-language instruction surface (**2,729 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
+The fleet's hand-maintained natural-language instruction surface (**2,731 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
 ---
 
-## Open issues — 222 across 18 repos
+## Open issues — 236 across 18 repos
 
-**By type:** 28 Bug · 97 Feature · 35 Risk · 57 Debt · **5 untyped**
+**By type:** 31 Bug · 104 Feature · 38 Risk · 61 Debt · **2 untyped**
 
 *Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **21** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
 
-### .github — 41 open
+### .github — 42 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [416](https://github.com/lentago/.github/issues/416) | Debt | Codify the agent-pr-verdict Actions event policy (pull_request_target) once the GitHub provider supports Actions policies | 2026-12-09 |
 | [414](https://github.com/lentago/.github/issues/414) | Feature | ADR-0013 revisit: a required, model-free review-gate on the six apply-on-merge repos | 2026-12-01 |
 | [384](https://github.com/lentago/.github/issues/384) | Risk | Local agent sessions act under the operator's login, so login-based holds cannot tell them apart | 2026-11-30 |
 | [368](https://github.com/lentago/.github/issues/368) | Debt | voice.md: name the org profile's reader, and drop em-dashes from canonical blocks | 2026-11-23 |
@@ -130,7 +131,7 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 </details>
 
-<details><summary><b>Epic #285</b> · Rename debt: the tier 3–4 renames still open across the fleet · opened 2026-10-30 · 4 of 13 work items closed</summary>
+<details><summary><b>Epic #285</b> · Rename debt: the tier 3–4 renames still open across the fleet · opened 2026-10-30 · 5 of 13 work items closed</summary>
 
 - ⬜ [betula#89](https://github.com/lentago/betula/issues/89) Complete the firewalla-axiom-pipeline → betula rename on-device _(opened 2026-07-21)_
 - ⬜ [drosera#169](https://github.com/lentago/drosera/issues/169) Complete the homelab-observability → drosera rename through CI and hosts — 2/3 sub-issues closed _(opened 2026-07-21)_
@@ -139,12 +140,12 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
   - ✅ [solidago#221](https://github.com/lentago/solidago/issues/221) On or after 2026-11-06: retire the pre-rename drosera Terraform role and state key (drosera#169 Phase 3) _(opened 2026-10-30, closed 2026-11-12)_
 - ⬜ [drosera#282](https://github.com/lentago/drosera/issues/282) Migrate the cluster="lentago-lab" label value to "onprem" across emitters _(opened 2026-10-14)_
 - ⬜ [epigaea#518](https://github.com/lentago/epigaea/issues/518) Complete the epigaea rename through runtime (tiers 3–4) _(opened 2026-08-17)_
-- ⬜ [epigaea#533](https://github.com/lentago/epigaea/issues/533) Rename the lentago-lab-status dashboard and the pitzilabs_homelab_observability sensor _(opened 2026-10-14)_
 - ⬜ [kalmia#158](https://github.com/lentago/kalmia/issues/158) Rename the Proxmox cluster "homelab-cluster" to "onprem" (tier 4) _(opened 2026-10-14)_
 - ⬜ [osmunda#16](https://github.com/lentago/osmunda/issues/16) Move n8n from n8n.lab.lentago.dev to n8n.onprem.lentago.dev _(opened 2026-10-14)_
 - ✅ [claytonia#65](https://github.com/lentago/claytonia/issues/65) Complete the bullpen → claytonia rename on-host — 1/2 sub-issues closed _(opened 2026-07-21, closed 2026-11-04)_
   - ⬜ [claytonia#157](https://github.com/lentago/claytonia/issues/157) gitops: the loop never notices its own installed copy drifting from the checkout _(opened 2026-10-30)_
   - ✅ [kalmia#228](https://github.com/lentago/kalmia/issues/228) forge: the egress check passes on DNS alone _(opened 2026-10-30, closed 2026-11-04)_
+- ✅ [epigaea#533](https://github.com/lentago/epigaea/issues/533) Rename the lentago-lab-status dashboard and the pitzilabs_homelab_observability sensor _(opened 2026-10-14, closed 2026-12-09)_
 
 </details>
 
@@ -235,11 +236,19 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 </details>
 
-### kalmia — 30 open
+### kalmia — 38 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
-| [416](https://github.com/lentago/kalmia/issues/416) | — | dev_host: codify the boot-started Home Claude remote-control session (home-standing) | 2026-12-05 |
+| [463](https://github.com/lentago/kalmia/issues/463) | — | claude_transcripts: write /etc/betula/claude-code.env from Bitwarden Secrets Manager | 2026-12-14 |
+| [451](https://github.com/lentago/kalmia/issues/451) | Risk | neptune: server-side read-only NFS export of the backups for the restore bench | 2026-12-10 |
+| [450](https://github.com/lentago/kalmia/issues/450) | Feature | Desk bench: rebuild pve2 as the bare-metal drill target on the desk KVM | 2026-12-10 |
+| [449](https://github.com/lentago/kalmia/issues/449) | Risk | Restore bench: rebuild pve as an isolated host that restores, boots and times one backup a night | 2026-12-10 |
+| [445](https://github.com/lentago/kalmia/issues/445) | Debt | Retire pve and pve2 from homelab-cluster (QDevice on neptune, pve4 endpoint) | 2026-12-09 |
+| [434](https://github.com/lentago/kalmia/issues/434) | Feature | backups.json: per-guest excluded flag and SMART counts | 2026-12-09 |
+| [433](https://github.com/lentago/kalmia/issues/433) | Debt | Install drosera's wifi-mesh-status on pve4 from the pve_host play | 2026-12-09 |
+| [431](https://github.com/lentago/kalmia/issues/431) | Risk | No off-site copy of the backups: every archive lives only on neptune | 2026-12-09 |
+| [416](https://github.com/lentago/kalmia/issues/416) | Debt | dev_host: codify the boot-started Home Claude remote-control session (home-standing) | 2026-12-05 |
 | [406](https://github.com/lentago/kalmia/issues/406) | Feature | **Epic** · Session launchers and the session host: finish the move to xubuntu-ws and close the standing gaps | 2026-11-30 |
 | [393](https://github.com/lentago/kalmia/issues/393) | Debt | android-bench (CT 129) retired: two optional operator leftovers | 2026-11-29 |
 | [367](https://github.com/lentago/kalmia/issues/367) | Feature | **Epic** · Guest target profiles: a target configuration per guest class, derived from its purpose, with every guest codified against it | 2026-11-28 |
@@ -304,10 +313,14 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 </details>
 
-### drosera — 23 open
+### drosera — 27 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [361](https://github.com/lentago/drosera/issues/361) | Feature | Alert when a NUT client stops monitoring the UPS (kalmia#459) | 2026-12-10 |
+| [360](https://github.com/lentago/drosera/issues/360) | Feature | Alert when the restore bench logs no drill for 26 hours | 2026-12-10 |
+| [355](https://github.com/lentago/drosera/issues/355) | — | office-display Network Health: absent hosts drop out of the denominator and render healthy | 2026-12-09 |
+| [345](https://github.com/lentago/drosera/issues/345) | Feature | Alert on Wi-Fi mesh node offline and srm-exporter failure | 2026-12-08 |
 | [338](https://github.com/lentago/drosera/issues/338) | Feature | Two alerts the 2026-11-29 backup failure showed are missing: thin pool past its refusal threshold, and a failed vzdump job | 2026-11-29 |
 | [334](https://github.com/lentago/drosera/issues/334) | Risk | terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) | 2026-11-18 |
 | [330](https://github.com/lentago/drosera/issues/330) | Debt | **Epic** · Get Grafana Cloud billable series back under the 90% cap alert | 2026-11-13 |
@@ -350,17 +363,19 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 </details>
 
-### epigaea — 23 open
+### epigaea — 24 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [725](https://github.com/lentago/epigaea/issues/725) | Feature | Backups lens: show the restore bench's nightly drill (restore_drill in backups.json) | 2026-12-10 |
+| [721](https://github.com/lentago/epigaea/issues/721) | Debt | Proxmox VE: 42 restored storage entities left by retired pve and pve2 | 2026-12-09 |
+| [716](https://github.com/lentago/epigaea/issues/716) | Bug | Lens 2: one dropped GitHub connection blanks the failed-checks number for a poll | 2026-12-09 |
+| [698](https://github.com/lentago/epigaea/issues/698) | Debt | 19 devices fully unavailable; decide expected vs. broken before Lens 4 lists them | 2026-12-09 |
 | [668](https://github.com/lentago/epigaea/issues/668) | Risk | Keep the Kids-TVs rule switch hidden from voice across entity recreation | 2026-12-07 |
-| [664](https://github.com/lentago/epigaea/issues/664) | Debt | Lab status views place grafana-stack (LXC 105) on pve3; it runs on pve5 | 2026-12-07 |
 | [661](https://github.com/lentago/epigaea/issues/661) | Debt | Alexa exposure list: 59 of 156 cloud.alexa entries name entities that no longer exist | 2026-12-07 |
-| [645](https://github.com/lentago/epigaea/issues/645) | — | SMS flags: todo.texts_to_answer is missing from the live instance | 2026-12-05 |
-| [636](https://github.com/lentago/epigaea/issues/636) | — | context snapshot: account email leaks into the repo via device names and entity ids | 2026-12-05 |
-| [634](https://github.com/lentago/epigaea/issues/634) | — | gitops-sync: automation.reload after a deploy did not load a new automation | 2026-12-05 |
-| [628](https://github.com/lentago/epigaea/issues/628) | Risk | Credential files in /config are untracked but not gitignored | 2026-12-03 |
+| [645](https://github.com/lentago/epigaea/issues/645) | Bug | SMS flags: todo.texts_to_answer is missing from the live instance | 2026-12-05 |
+| [636](https://github.com/lentago/epigaea/issues/636) | Risk | context snapshot: account email leaks into the repo via device names and entity ids | 2026-12-05 |
+| [634](https://github.com/lentago/epigaea/issues/634) | Bug | gitops-sync: automation.reload after a deploy did not load a new automation | 2026-12-05 |
 | [625](https://github.com/lentago/epigaea/issues/625) | Feature | **Epic** · SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 |
 | [622](https://github.com/lentago/epigaea/issues/622) | Debt | CLAUDE.md and README describe a review and merge process the repo no longer has | 2026-11-29 |
 | [621](https://github.com/lentago/epigaea/issues/621) | Bug | gitops-sync: the pre-reload config check passes config Home Assistant refuses to load | 2026-11-29 |
@@ -375,7 +390,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 | [548](https://github.com/lentago/epigaea/issues/548) | Feature | **Epic** · Signage: cards, labels and sheets posted at the point of use | 2026-10-31 |
 | [544](https://github.com/lentago/epigaea/issues/544) | Bug | Sonos entity ids inverted: media_player.office is the Basement Arc, media_player.office_office is the Office Playbar | 2026-10-31 |
 | [542](https://github.com/lentago/epigaea/issues/542) | Bug | Proxmox VE integration no longer creates button entities (113 restored orphans; #376 regressed) | 2026-10-31 |
-| [533](https://github.com/lentago/epigaea/issues/533) | Debt | Rename the lentago-lab-status dashboard and the pitzilabs_homelab_observability sensor | 2026-10-14 |
 | [518](https://github.com/lentago/epigaea/issues/518) | Debt | Complete the epigaea rename through runtime (tiers 3–4) | 2026-08-17 |
 
 <details><summary><b>Epic #548</b> · Signage: cards, labels and sheets posted at the point of use · opened 2026-10-31 · 0 of 1 work items closed</summary>
@@ -570,7 +584,7 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
-| [156](https://github.com/lentago/brasenia/issues/156) | — | Design: a touch screen for the homework checklist (standalone Pi kiosk) | 2026-12-05 |
+| [156](https://github.com/lentago/brasenia/issues/156) | Feature | Design: a touch screen for the homework checklist (standalone Pi kiosk) | 2026-12-05 |
 | [145](https://github.com/lentago/brasenia/issues/145) | Debt | Producers: hold the eight copies of the bus helpers to one hash in a test | 2026-11-04 |
 | [142](https://github.com/lentago/brasenia/issues/142) | Debt | README: the Roadmap and the "How it works today (Phase 1)" heading still describe Phase 2 as in progress | 2026-11-04 |
 | [139](https://github.com/lentago/brasenia/issues/139) | Bug | Compositor: a burst of new focus panes flips the wall 8–10 times in under a minute | 2026-11-04 |
@@ -683,8 +697,163 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 
 ## Activity — last 30 days
 
-**452 events**, one stream, newest first — 🟣 309 PRs merged · 🟢 143 issues closed
+**525 events**, one stream, newest first — 🟣 355 PRs merged · 🟢 170 issues closed
 
+- 🟣 2026-12-14 · [site-lentago-dev#137](https://github.com/lentago/site-lentago-dev/pull/137) — chore(deps): Bump the actions-routine group with 7 updates
+- 🟣 2026-12-14 · [site-icecreamtofightwith-com#235](https://github.com/lentago/site-icecreamtofightwith-com/pull/235) — Bump the actions-routine group with 8 updates
+- 🟣 2026-12-14 · [shared-workflows#125](https://github.com/lentago/shared-workflows/pull/125) — chore(deps): Bump the actions-routine group with 5 updates
+- 🟣 2026-12-14 · [osmunda#30](https://github.com/lentago/osmunda/pull/30) — build(deps): Bump the actions-routine group with 5 updates
+- 🟣 2026-12-14 · [monarda#70](https://github.com/lentago/monarda/pull/70) — build(deps): bump the actions-routine group with 2 updates
+- 🟣 2026-12-14 · [epigaea#729](https://github.com/lentago/epigaea/pull/729) — build(deps): bump the actions-routine group with 5 updates
+- 🟣 2026-12-14 · [drosera#362](https://github.com/lentago/drosera/pull/362) — chore(deps): Bump the actions-routine group with 7 updates
+- 🟢 2026-12-14 · [kalmia#464](https://github.com/lentago/kalmia/issues/464) — Prompt: per-host colored hostname badge so the workstations are distinguishable
+- 🟣 2026-12-14 · [kalmia#465](https://github.com/lentago/kalmia/pull/465) — Prompt: per-host colored hostname badge so the workstations are distinguishable
+- 🟢 2026-12-14 · [kalmia#442](https://github.com/lentago/kalmia/issues/442) — claude_transcripts: client directory mode flips every run (never changed=0)
+- 🟣 2026-12-14 · [kalmia#462](https://github.com/lentago/kalmia/pull/462) — claude_transcripts: keep the package directory traversable (0755)
+- 🟣 2026-12-14 · [solidago#293](https://github.com/lentago/solidago/pull/293) — build(deps): bump the actions-routine group with 7 updates
+- 🟣 2026-12-14 · [site-pondviewlane-com#117](https://github.com/lentago/site-pondviewlane-com/pull/117) — Bump the astro-stack group with 2 updates
+- 🟣 2026-12-14 · [site-icecreamtofightwith-com#234](https://github.com/lentago/site-icecreamtofightwith-com/pull/234) — Bump the astro-stack group with 3 updates
+- 🟣 2026-12-14 · [claytonia#262](https://github.com/lentago/claytonia/pull/262) — chore(deps): bump the actions-routine group with 7 updates
+- 🟣 2026-12-14 · [brasenia#170](https://github.com/lentago/brasenia/pull/170) — build(deps): bump the actions-routine group with 5 updates
+- 🟣 2026-12-14 · [betula#173](https://github.com/lentago/betula/pull/173) — chore(deps): bump the actions-routine group with 7 updates
+- 🟣 2026-12-14 · [asclepias#35](https://github.com/lentago/asclepias/pull/35) — build(deps): bump the actions-routine group with 4 updates
+- 🟣 2026-12-13 · [uvularia#156](https://github.com/lentago/uvularia/pull/156) — build(deps): bump the actions-routine group with 6 updates
+- 🟣 2026-12-13 · [site-pondviewlane-com#116](https://github.com/lentago/site-pondviewlane-com/pull/116) — Bump the actions-routine group with 6 updates
+- 🟣 2026-12-13 · [repo-template#37](https://github.com/lentago/repo-template/pull/37) — build(deps): bump the actions-routine group with 4 updates
+- 🟣 2026-12-13 · [kalmia#461](https://github.com/lentago/kalmia/pull/461) — build(deps): bump the actions-routine group with 7 updates
+- 🟣 2026-12-13 · [.github#417](https://github.com/lentago/.github/pull/417) — build(deps): bump the actions-routine group with 6 updates
+- 🟣 2026-12-13 · [uvularia-site-template#28](https://github.com/lentago/uvularia-site-template/pull/28) — Sync from lentago/uvularia@58ddb24
+- 🟣 2026-12-13 · [uvularia#155](https://github.com/lentago/uvularia/pull/155) — build(deps-dev): bump astro from 7.4.13 to 7.4.14 in /templates/site in the site-routine group
+- 🟣 2026-12-11 · [epigaea#728](https://github.com/lentago/epigaea/pull/728) — context-snapshot: 20261211-152955
+- 🟣 2026-12-11 · [mitchella#39](https://github.com/lentago/mitchella/pull/39) — Bump the actions-routine group with 2 updates
+- 🟣 2026-12-11 · [epigaea#727](https://github.com/lentago/epigaea/pull/727) — context-snapshot: 20261211-040732
+- 🟣 2026-12-11 · [epigaea#726](https://github.com/lentago/epigaea/pull/726) — Bump .ha-version to 2026.12.2
+- 🟢 2026-12-10 · [kalmia#459](https://github.com/lentago/kalmia/issues/459) — PVE nodes have not monitored the UPS since 2026-09-03: neptune's upsd moved, renamed the UPS and replaced the NUT user
+- 🟣 2026-12-10 · [kalmia#460](https://github.com/lentago/kalmia/pull/460) — UPS monitoring: kalmia's own NUT secondary user on neptune and a codified NUT client
+- 🟢 2026-12-10 · [uvularia-demo-site#15](https://github.com/lentago/uvularia-demo-site/issues/15) — Take the uvularia-site-template update to 9d570a3
+- 🟣 2026-12-10 · [uvularia-demo-site#14](https://github.com/lentago/uvularia-demo-site/pull/14) — Template update: lentago/uvularia-site-template@9d570a3
+- 🟢 2026-12-10 · [betula#171](https://github.com/lentago/betula/issues/171) — Healthcheck misses a Zeek-only stall: ACL writes hide it, and docker restart keeps stale tail DBs
+- 🟣 2026-12-10 · [betula#172](https://github.com/lentago/betula/pull/172) — Catch a Zeek-only stall in the healthcheck and recreate on it
+- 🟣 2026-12-10 · [kalmia#453](https://github.com/lentago/kalmia/pull/453) — Restore bench: restore_bench role and the nightly isolated restore drill
+- 🟣 2026-12-10 · [kalmia#458](https://github.com/lentago/kalmia/pull/458) — Restore bench: first-boot hook ignores the installer's stage argument
+- 🟢 2026-12-10 · [kalmia#456](https://github.com/lentago/kalmia/issues/456) — Delete the retired viewer_host role: it removes /etc/claude-code/managed-settings.json on any ubuntu_laptop host
+- 🟣 2026-12-10 · [kalmia#457](https://github.com/lentago/kalmia/pull/457) — Delete the retired viewer_host role: it removes /etc/claude-code/managed-settings.json on any ubuntu_laptop host
+- 🟣 2026-12-10 · [kalmia#455](https://github.com/lentago/kalmia/pull/455) — ADOPTION.md: runbook of record for the Ansible workstation layer
+- 🟣 2026-12-10 · [kalmia#454](https://github.com/lentago/kalmia/pull/454) — backups.json: fold in the restore bench's drill fragment as restore_drill
+- 🟣 2026-12-10 · [kalmia#452](https://github.com/lentago/kalmia/pull/452) — Restore bench: automated-install ISO from a committed answer file
+- 🟢 2026-12-09 · [epigaea#724](https://github.com/lentago/epigaea/issues/724) — Drop the #719 pending-rename entries from the dashboard allowlist
+- 🟣 2026-12-09 · [epigaea#723](https://github.com/lentago/epigaea/pull/723) — Drop the #719 pending-rename entries from the dashboard allowlist
+- 🟣 2026-12-09 · [epigaea#722](https://github.com/lentago/epigaea/pull/722) — context-snapshot: 20261209-200444
+- 🟢 2026-12-09 · [epigaea#719](https://github.com/lentago/epigaea/issues/719) — Proxmox VE entity IDs carry earlier guests' names (lunaria, claytonia-forge-build, win-11-ws)
+- 🟣 2026-12-09 · [epigaea#720](https://github.com/lentago/epigaea/pull/720) — Rename Proxmox VE entity IDs that carry earlier guests' names
+- 🟢 2026-12-09 · [epigaea#717](https://github.com/lentago/epigaea/issues/717) — Lens 2: leave agent-pr-gate approval holds out of the failed-checks feed
+- 🟣 2026-12-09 · [epigaea#718](https://github.com/lentago/epigaea/pull/718) — Lens 2: leave agent-pr-gate approval holds out of failed checks
+- 🟢 2026-12-09 · [drosera#358](https://github.com/lentago/drosera/issues/358) — GitHub — Actions: leave agent-pr-gate approval holds out of the failed-checks panels
+- 🟣 2026-12-09 · [drosera#359](https://github.com/lentago/drosera/pull/359) — GitHub — Actions: leave agent-pr-gate approval holds out of the failed-checks panels
+- 🟢 2026-12-09 · [drosera#356](https://github.com/lentago/drosera/issues/356) — Alert when the cluster's QDevice vote goes missing (corosync quorum metrics)
+- 🟣 2026-12-09 · [drosera#357](https://github.com/lentago/drosera/pull/357) — Corosync quorum and QDevice vote metrics + alerts (#356)
+- 🟢 2026-12-09 · [kalmia#447](https://github.com/lentago/kalmia/issues/447) — neptune role: codify the corosync-qnetd QDevice host (UGOS workarounds) and document the QDevice
+- 🟣 2026-12-09 · [kalmia#448](https://github.com/lentago/kalmia/pull/448) — neptune: codify corosync-qnetd QDevice host and document it
+- 🟢 2026-12-09 · [epigaea#711](https://github.com/lentago/epigaea/issues/711) — HA device name for VM 102 still reads xubuntu-ws; confirm it follows kalmia's xws rename
+- 🟢 2026-12-09 · [epigaea#713](https://github.com/lentago/epigaea/issues/713) — Retire pve and pve2 from the Lab Status dashboards and HA's Proxmox VE integration
+- 🟣 2026-12-09 · [epigaea#715](https://github.com/lentago/epigaea/pull/715) — context-snapshot: 20261209-183344
+- 🟢 2026-12-09 · [claytonia#261](https://github.com/lentago/claytonia/issues/261) — Repoint claytonia off pve: API endpoint to pve4, direct SSH
+- 🟣 2026-12-09 · [claytonia#260](https://github.com/lentago/claytonia/pull/260) — Retire pve and pve2: API endpoint to pve4, direct SSH
+- 🟢 2026-12-09 · [brasenia#169](https://github.com/lentago/brasenia/issues/169) — Runbooks: reach pve4 directly (pve retired)
+- 🟢 2026-12-09 · [drosera#354](https://github.com/lentago/drosera/issues/354) — Retire pve and pve2 from monitoring
+- 🟣 2026-12-09 · [drosera#353](https://github.com/lentago/drosera/pull/353) — Retire pve and pve2 from monitoring
+- 🟣 2026-12-09 · [brasenia#168](https://github.com/lentago/brasenia/pull/168) — Docs: reach pve4 directly (pve retired)
+- 🟢 2026-12-09 · [kalmia#446](https://github.com/lentago/kalmia/issues/446) — Repoint kalmia off pve/pve2: API endpoint to pve4, direct SSH, pve_host lists
+- 🟣 2026-12-09 · [kalmia#444](https://github.com/lentago/kalmia/pull/444) — Retire pve and pve2: API endpoint to pve4, no SSH jump host
+- 🟣 2026-12-09 · [epigaea#714](https://github.com/lentago/epigaea/pull/714) — Retire pve and pve2 from the Lab Status dashboards
+- 🟢 2026-12-09 · [kalmia#439](https://github.com/lentago/kalmia/issues/439) — Rename hosts: cpitzi-ThinkPad → driver, xubuntu-ws → xws
+- 🟣 2026-12-09 · [kalmia#443](https://github.com/lentago/kalmia/pull/443) — host_renames: keep the entries rather than prune them
+- 🟢 2026-12-09 · [betula#169](https://github.com/lentago/betula/issues/169) — Rename xubuntu-ws to xws (lentago/kalmia#439)
+- 🟣 2026-12-09 · [betula#170](https://github.com/lentago/betula/pull/170) — Rename xubuntu-ws to xws (lentago/kalmia#439)
+- 🟢 2026-12-09 · [kalmia#441](https://github.com/lentago/kalmia/issues/441) — kalmia code for the driver/xws host rename (#439)
+- 🟣 2026-12-09 · [kalmia#440](https://github.com/lentago/kalmia/pull/440) — Rename hosts: cpitzi-ThinkPad → driver, xubuntu-ws → xws
+- 🟣 2026-12-09 · [epigaea#712](https://github.com/lentago/epigaea/pull/712) — Drop the xws pending-rename entry from the dashboard allowlist
+- 🟣 2026-12-09 · [epigaea#710](https://github.com/lentago/epigaea/pull/710) — context-snapshot: 20261209-164841
+- 🟢 2026-12-09 · [epigaea#708](https://github.com/lentago/epigaea/issues/708) — Rename xubuntu-ws → xws: dashboard labels, comments and HA entity IDs (kalmia#439)
+- 🟣 2026-12-09 · [epigaea#709](https://github.com/lentago/epigaea/pull/709) — Rename xubuntu-ws → xws: dashboard labels, comments and HA entity IDs (kalmia#439)
+- 🟣 2026-12-09 · [kalmia#438](https://github.com/lentago/kalmia/pull/438) — pve_host: XFCE console desktop on pve and pve2
+- 🟣 2026-12-09 · [kalmia#437](https://github.com/lentago/kalmia/pull/437) — pve_host: run BlueZ on pve and pve2 for a console keyboard and mouse
+- 🟣 2026-12-09 · [epigaea#707](https://github.com/lentago/epigaea/pull/707) — context-snapshot: 20261209-153753
+- 🟢 2026-12-09 · [epigaea#705](https://github.com/lentago/epigaea/issues/705) — Lens 2 CI chart: unquoted comma in the header title makes apexcharts-card reject its config
+- 🟣 2026-12-09 · [epigaea#706](https://github.com/lentago/epigaea/pull/706) — Lens 2 CI chart: quote the header title so apexcharts-card accepts its config
+- 🟣 2026-12-09 · [epigaea#704](https://github.com/lentago/epigaea/pull/704) — context-snapshot: 20261209-151747
+- 🟢 2026-12-09 · [epigaea#702](https://github.com/lentago/epigaea/issues/702) — Lens 2 CI checks feed: the full 7-day listing every poll is too heavy and starves the first fill
+- 🟣 2026-12-09 · [epigaea#703](https://github.com/lentago/epigaea/pull/703) — Lens 2 CI checks feed: list the last 6 hours between daily full listings
+- 🟢 2026-12-09 · [epigaea#699](https://github.com/lentago/epigaea/issues/699) — Lens 2 (Repos): failed CI checks histogram, in parallel with drosera's
+- 🟣 2026-12-09 · [epigaea#700](https://github.com/lentago/epigaea/pull/700) — Lens 2 (Repos): failed CI checks histogram and most-failed ranking, in parallel with drosera's
+- 🟣 2026-12-09 · [epigaea#701](https://github.com/lentago/epigaea/pull/701) — context-snapshot: 20261209-145255
+- 🟢 2026-12-09 · [drosera#351](https://github.com/lentago/drosera/issues/351) — GitHub — Actions: per-day failed-checks panel is off by one bucket and omits today
+- 🟣 2026-12-09 · [drosera#352](https://github.com/lentago/drosera/pull/352) — GitHub — Actions: failed-checks panel in 1h buckets, bars aligned to their window
+- 🟢 2026-12-09 · [epigaea#696](https://github.com/lentago/epigaea/issues/696) — switch.bonus_room is unavailable: confirm it is expected or fix the flapping group
+- 🟣 2026-12-09 · [epigaea#697](https://github.com/lentago/epigaea/pull/697) — Lens 4: leave the play room power switch and its bulbs off the offline list
+- 🟢 2026-12-09 · [drosera#349](https://github.com/lentago/drosera/issues/349) — GitHub — Actions: histogram of failed CI checks
+- 🟣 2026-12-09 · [drosera#350](https://github.com/lentago/drosera/pull/350) — GitHub — Actions: histogram of failed CI checks
+- 🟢 2026-12-09 · [kalmia#435](https://github.com/lentago/kalmia/issues/435) — Drop the removed ZHA door sensors from pub_viewport_home_hide
+- 🟣 2026-12-09 · [kalmia#436](https://github.com/lentago/kalmia/pull/436) — Drop the removed ZHA door sensors from pub_viewport_home_hide
+- 🟢 2026-12-09 · [epigaea#687](https://github.com/lentago/epigaea/issues/687) — Two Zigbee room sensors (Jacob's Room, Hannah's Room) have been unreachable for 90+ days; Z-Wave Node 4 never interviewed
+- 🟣 2026-12-09 · [epigaea#695](https://github.com/lentago/epigaea/pull/695) — context-snapshot: 20261209-065249
+- 🟢 2026-12-09 · [epigaea#674](https://github.com/lentago/epigaea/issues/674) — Finish the stub lenses of the Lentago Lab Status dashboard
+- 🟣 2026-12-09 · [epigaea#691](https://github.com/lentago/epigaea/pull/691) — Lens 4 (Networks): Wi-Fi access points and clients from drosera's mesh feed
+- 🟣 2026-12-09 · [epigaea#692](https://github.com/lentago/epigaea/pull/692) — Lens 6 (Backups): show guests outside every backup job as excluded by design
+- 🟢 2026-12-09 · [epigaea#694](https://github.com/lentago/epigaea/issues/694) — alexa_devices logs ERROR every poll when it can't refresh device communications settings, so Lens 5's errors-today count never reads zero
+- 🟣 2026-12-09 · [epigaea#693](https://github.com/lentago/epigaea/pull/693) — context-snapshot: 20261209-061749
+- 🟢 2026-12-09 · [epigaea#688](https://github.com/lentago/epigaea/issues/688) — Office Roku REST sensor logs ERRORs whenever the stick is off the network, so Lens 5's errors-today count is never quiet
+- 🟣 2026-12-09 · [epigaea#690](https://github.com/lentago/epigaea/pull/690) — Office Roku REST sensor logs ERRORs whenever the stick is off the network, so Lens 5's errors-today count is never quiet
+- 🟢 2026-12-09 · [epigaea#681](https://github.com/lentago/epigaea/issues/681) — Lens 7 (Issues): low-batteries list renders on one line, and issues.yaml keeps YAML Lint red on main
+- 🟣 2026-12-09 · [epigaea#689](https://github.com/lentago/epigaea/pull/689) — Lens 7 (Issues): low-batteries list renders on one line, and issues.yaml keeps YAML Lint red on main
+- 🟣 2026-12-09 · [epigaea#685](https://github.com/lentago/epigaea/pull/685) — Lens 6 (Backups): vzdump per guest, HA backups, neptune health, scrub and off-site copy
+- 🟣 2026-12-09 · [epigaea#682](https://github.com/lentago/epigaea/pull/682) — Lens 4 (Networks): internet, segments, LAN inventory, meshes and unreachable devices
+- 🟢 2026-12-09 · [drosera#347](https://github.com/lentago/drosera/issues/347) — Publish Wi-Fi mesh status JSON for the Lab Status Networks lens
+- 🟣 2026-12-09 · [drosera#348](https://github.com/lentago/drosera/pull/348) — Publish Wi-Fi mesh status JSON for the Lab Status Networks lens
+- 🟢 2026-12-09 · [betula#167](https://github.com/lentago/betula/issues/167) — Publish LAN inventory counts JSON for the Lab Status Networks lens
+- 🟣 2026-12-09 · [betula#168](https://github.com/lentago/betula/pull/168) — Publish LAN inventory counts for the Lab Status Networks lens
+- 🟢 2026-12-09 · [epigaea#683](https://github.com/lentago/epigaea/issues/683) — Context dump: the 05:00Z run on 2026-12-09 exited 1 within a second of starting
+- 🟣 2026-12-09 · [epigaea#686](https://github.com/lentago/epigaea/pull/686) — Context dump: hold the gitops-sync lock so the two never fetch at once
+- 🟣 2026-12-09 · [epigaea#684](https://github.com/lentago/epigaea/pull/684) — context-snapshot: 20261209-052823
+- 🟣 2026-12-09 · [epigaea#680](https://github.com/lentago/epigaea/pull/680) — Lens 5 (Automations): silent-failure view with pipeline, CI and error-log health
+- 🟢 2026-12-09 · [kalmia#430](https://github.com/lentago/kalmia/issues/430) — Schedule a monthly btrfs scrub on neptune's /volume1
+- 🟣 2026-12-09 · [kalmia#432](https://github.com/lentago/kalmia/pull/432) — neptune: monthly btrfs scrub of /volume1
+- 🟣 2026-12-09 · [epigaea#679](https://github.com/lentago/epigaea/pull/679) — Lens 3 (Smart Home): alarm, needs-attention list, rooms, and comfort trends
+- 🟢 2026-12-09 · [kalmia#428](https://github.com/lentago/kalmia/issues/428) — Publish backup status (per-guest vzdump, NAS scrub) for the Lab Status Backups lens
+- 🟣 2026-12-09 · [kalmia#429](https://github.com/lentago/kalmia/pull/429) — Publish backup status (per-guest vzdump, NAS scrub) for the Lab Status Backups lens
+- 🟣 2026-12-09 · [epigaea#678](https://github.com/lentago/epigaea/pull/678) — context-snapshot: 20261209-045256
+- 🟢 2026-12-09 · [shared-workflows#124](https://github.com/lentago/shared-workflows/issues/124) — agent-pr-verdict hits startup_failure on Dependabot PR #123
+- 🟣 2026-12-09 · [shared-workflows#123](https://github.com/lentago/shared-workflows/pull/123) — chore(deps): Bump the actions-routine group with 3 updates
+- 🟢 2026-12-09 · [kalmia#426](https://github.com/lentago/kalmia/issues/426) — Pull brasenia onto pub every 15 minutes, not daily
+- 🟣 2026-12-09 · [kalmia#427](https://github.com/lentago/kalmia/pull/427) — pub: run brasenia-update every 15 minutes
+- 🟣 2026-12-09 · [epigaea#677](https://github.com/lentago/epigaea/pull/677) — Lens 7 (Issues): alarm, low batteries and the GitHub issue queue
+- 🟣 2026-12-09 · [epigaea#676](https://github.com/lentago/epigaea/pull/676) — Lens 2 (Repos): GitHub activity counts on the Lab Status dashboard
+- 🟢 2026-12-09 · [epigaea#664](https://github.com/lentago/epigaea/issues/664) — Lab status views place grafana-stack (LXC 105) on pve3; it runs on pve5
+- 🟣 2026-12-09 · [epigaea#675](https://github.com/lentago/epigaea/pull/675) — Lab status views place grafana-stack (LXC 105) on pve5, where it runs
+- 🟢 2026-12-09 · [epigaea#533](https://github.com/lentago/epigaea/issues/533) — Rename the lentago-lab-status dashboard and the pitzilabs_homelab_observability sensor
+- 🟢 2026-12-09 · [kalmia#424](https://github.com/lentago/kalmia/issues/424) — pub: brasenia units stay dead after a NAS mount blip (ConditionPathIsMountPoint is never retried)
+- 🟣 2026-12-09 · [kalmia#425](https://github.com/lentago/kalmia/pull/425) — pub: brasenia and pub-signals units retry after a NAS mount blip
+- 🟢 2026-12-09 · [brasenia#166](https://github.com/lentago/brasenia/issues/166) — Polish the home pane, modeled on epigaea's Portrait dashboard
+- 🟣 2026-12-09 · [brasenia#167](https://github.com/lentago/brasenia/pull/167) — Home pane: carry the Portrait dashboard's information
+- 🟢 2026-12-09 · [drosera#346](https://github.com/lentago/drosera/issues/346) — Visualize the Synology Wi-Fi mesh metrics
+- 🟢 2026-12-09 · [brasenia#164](https://github.com/lentago/brasenia/issues/164) — compositor: exits on a transient OSError from the NAS webroot instead of retrying the tick
+- 🟣 2026-12-09 · [brasenia#165](https://github.com/lentago/brasenia/pull/165) — compositor: keep looping on a transient OSError from the NAS webroot
+- 🟣 2026-12-08 · [site-lentago-dev#135](https://github.com/lentago/site-lentago-dev/pull/135) — chore(deps): Bump nginx from `84f7876` to `6a3df73`
+- 🟣 2026-12-08 · [epigaea#637](https://github.com/lentago/epigaea/pull/637) — Alexa shopping list doc: rename the Alexa device and ids to keep the email out
+- 🟣 2026-12-08 · [epigaea#671](https://github.com/lentago/epigaea/pull/671) — Retire the unanswered-texts flags; keep received texts as data
+- 🟢 2026-12-08 · [epigaea#628](https://github.com/lentago/epigaea/issues/628) — Credential files in /config are untracked but not gitignored
+- 🟣 2026-12-08 · [epigaea#629](https://github.com/lentago/epigaea/pull/629) — Gitignore live-box credentials and backup copies
+- 🟢 2026-12-08 · [kalmia#422](https://github.com/lentago/kalmia/issues/422) — Claude Code footer: three-row status line with Remote Control and client, plus GitHub link badges
+- 🟣 2026-12-08 · [kalmia#423](https://github.com/lentago/kalmia/pull/423) — Claude Code footer: three-row status line with Remote Control and client, plus GitHub link badges
+- 🟢 2026-12-08 · [kalmia#420](https://github.com/lentago/kalmia/issues/420) — Claude Code: Remote Control by default and host/client in every session title
+- 🟣 2026-12-08 · [kalmia#421](https://github.com/lentago/kalmia/pull/421) — Claude Code: Remote Control by default and host/client in every session title
+- 🟣 2026-12-08 · [epigaea#673](https://github.com/lentago/epigaea/pull/673) — Add synology_srm device tracker for the Synology Wi-Fi mesh
+- 🟢 2026-12-08 · [drosera#343](https://github.com/lentago/drosera/issues/343) — Collect metrics and logs from the Synology Wi-Fi mesh (RT6600ax + WRX560)
+- 🟣 2026-12-08 · [drosera#344](https://github.com/lentago/drosera/pull/344) — Collect metrics and logs from the Synology Wi-Fi mesh (RT6600ax + WRX560)
+- 🟣 2026-12-08 · [epigaea#672](https://github.com/lentago/epigaea/pull/672) — context-snapshot: 20261208-173533
+- 🟣 2026-12-08 · [site-lentago-dev#136](https://github.com/lentago/site-lentago-dev/pull/136) — chore(deps-dev): Bump @types/react from 19.3.0 to 19.3.3 in the npm-routine group
+- 🟣 2026-12-08 · [drosera#342](https://github.com/lentago/drosera/pull/342) — chore(deps): Bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1 in the actions-routine group
+- 🟣 2026-12-08 · [.github#415](https://github.com/lentago/.github/pull/415) — Weekly fleet reports refresh — 2026-12-08
 - 🟣 2026-12-07 · [epigaea#670](https://github.com/lentago/epigaea/pull/670) — Portrait dashboard: drop the section headings
 - 🟣 2026-12-07 · [epigaea#669](https://github.com/lentago/epigaea/pull/669) — context-snapshot: 20261207-173139
 - 🟢 2026-12-07 · [kalmia#418](https://github.com/lentago/kalmia/issues/418) — standing: add a `home` subcommand to attach to the standing Home Claude
@@ -1055,88 +1224,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,729 lines*
 - 🟣 2026-11-15 · [claytonia#244](https://github.com/lentago/claytonia/pull/244) — terraform: new workers are cut from runner image v4 (#242)
 - 🟣 2026-11-15 · [claytonia#243](https://github.com/lentago/claytonia/pull/243) — provision: add python3-venv and make to the base package set (#242)
 - 🟣 2026-11-15 · [kalmia#322](https://github.com/lentago/kalmia/pull/322) — forge: the runner substrate installs make and python3-venv (claytonia#242)
-- 🟢 2026-11-14 · [kalmia#320](https://github.com/lentago/kalmia/issues/320) — minecraft-runner: a third runner on pve3, so runner capacity is not all on one node
-- 🟣 2026-11-14 · [kalmia#321](https://github.com/lentago/kalmia/pull/321) — minecraft-runner: a third runner (LXC 127) on pve3, so runner capacity is not all on one node
-- 🟢 2026-11-14 · [kalmia#318](https://github.com/lentago/kalmia/issues/318) — minecraft-runner: a second runner (LXC 126) so a release doesn't hold every PR's canary
-- 🟣 2026-11-14 · [kalmia#319](https://github.com/lentago/kalmia/pull/319) — minecraft-runner: a second runner (LXC 126) so a release doesn't hold every PR's canary
-- 🟢 2026-11-13 · [drosera#332](https://github.com/lentago/drosera/issues/332) — ha_trim: drop the UGREEN NAS sensors, keeping the three the Neptune NAS dashboard reads
-- 🟣 2026-11-13 · [drosera#331](https://github.com/lentago/drosera/pull/331) — ha_trim: drop the UGREEN NAS sensors no panel reads
-- 🟣 2026-11-13 · [site-icecreamtofightwith-com#227](https://github.com/lentago/site-icecreamtofightwith-com/pull/227) — Correct nginx version comment to match pinned digest
-- 🟣 2026-11-13 · [uvularia-site-template#22](https://github.com/lentago/uvularia-site-template/pull/22) — Sync from lentago/uvularia@d7e0c37
-- 🟣 2026-11-13 · [monarda#52](https://github.com/lentago/monarda/pull/52) — Move kit workflows to Node 22 and declare @types/node
-- 🟣 2026-11-13 · [uvularia#144](https://github.com/lentago/uvularia/pull/144) — Fix stale version comment and the Astro 7 Node floor
-- 🟢 2026-11-13 · [claytonia#239](https://github.com/lentago/claytonia/issues/239) — Live-transcript links for Gemini and Codex jobs (claytonia half of drosera#305)
-- 🟣 2026-11-13 · [claytonia#240](https://github.com/lentago/claytonia/pull/240) — Live-transcript links for Gemini and Codex jobs (claytonia half of drosera#305)
-- 🟢 2026-11-13 · [claytonia#172](https://github.com/lentago/claytonia/issues/172) — cr-update: a per-runtime CLI update path
-- 🟣 2026-11-13 · [claytonia#238](https://github.com/lentago/claytonia/pull/238) — cr-update: a per-runtime CLI update path
-- 🟢 2026-11-13 · [.github#317](https://github.com/lentago/.github/issues/317) — Peer worker runtimes, fleet half: an ADR, disclosure wording for non-Claude agents, and the runtime-label question (claytonia#166)
-- 🟣 2026-11-13 · [.github#344](https://github.com/lentago/.github/pull/344) — ADR-0015: peer worker runtimes behind the queue contract; runner-PR disclosure wording
-- 🟢 2026-11-13 · [claytonia#173](https://github.com/lentago/claytonia/issues/173) — Runtime and token fields in .meta and cr-emit; unknown cost as null
-- 🟣 2026-11-13 · [claytonia#235](https://github.com/lentago/claytonia/pull/235) — Runtime and token fields in .meta and cr-emit; unknown cost as null
-- 🟢 2026-11-13 · [.github#341](https://github.com/lentago/.github/issues/341) — Require drosera's transcript-test, logql-test and cost-export-test on main
-- 🟣 2026-11-13 · [.github#342](https://github.com/lentago/.github/pull/342) — Require drosera's transcript-test, logql-test and cost-export-test on main
-- 🟣 2026-11-13 · [drosera#328](https://github.com/lentago/drosera/pull/328) — Give each test workflow's job a distinct check name
-- 🟢 2026-11-13 · [drosera#325](https://github.com/lentago/drosera/issues/325) — Claude transcript secret scrub never redacts the value (stage.replace swaps capture groups)
-- 🟣 2026-11-13 · [drosera#327](https://github.com/lentago/drosera/pull/327) — Redact the value in the transcript secret scrub: capture only the value
-- 🟣 2026-11-12 · [drosera#326](https://github.com/lentago/drosera/pull/326) — Ship Gemini and Codex runner transcripts through claytonia's labelled links
-- 🟢 2026-11-12 · [drosera#304](https://github.com/lentago/drosera/issues/304) — pricing.json: Gemini and Codex price rows, so non-Claude runner jobs get a cost
-- 🟣 2026-11-12 · [drosera#324](https://github.com/lentago/drosera/pull/324) — Price Gemini and Codex runner jobs from pricing.json on the runner-fleet dashboard
-- 🟢 2026-11-12 · [solidago#221](https://github.com/lentago/solidago/issues/221) — On or after 2026-11-06: retire the pre-rename drosera Terraform role and state key (drosera#169 Phase 3)
-- 🟢 2026-11-12 · [.github#271](https://github.com/lentago/.github/issues/271) — [renewal] FLEET_REPORTS_TOKEN — fine-grained PAT expiry — due 2026-10-30
-- 🟣 2026-11-12 · [.github#340](https://github.com/lentago/.github/pull/340) — renewals: move FLEET_REPORTS_TOKEN's due date to its listed expiry, 2027-07-14
-- 🟢 2026-11-12 · [kalmia#316](https://github.com/lentago/kalmia/issues/316) — Manage the global git ignore so local agent files never dirty a clone
-- 🟣 2026-11-12 · [kalmia#317](https://github.com/lentago/kalmia/pull/317) — common: manage the global git ignore file
-- 🟢 2026-11-12 · [drosera#299](https://github.com/lentago/drosera/issues/299) — On or after 2026-11-06: remove LXC 105's pre-move Alloy volume and unit copies (#169)
-- 🟢 2026-11-12 · [kalmia#315](https://github.com/lentago/kalmia/issues/315) — Ignore a local AGENTS.md at the repo root
-- 🟣 2026-11-12 · [kalmia#314](https://github.com/lentago/kalmia/pull/314) — Ignore a local AGENTS.md
-- 🟢 2026-11-12 · [kalmia#312](https://github.com/lentago/kalmia/issues/312) — pub: allow a dismiss-company action on the signal sink
-- 🟣 2026-11-12 · [kalmia#313](https://github.com/lentago/kalmia/pull/313) — pub: allow a dismiss-company action on the signal sink
-- 🟢 2026-11-12 · [kalmia#310](https://github.com/lentago/kalmia/issues/310) — pub: allow a pursue action on the signal sink
-- 🟣 2026-11-12 · [kalmia#311](https://github.com/lentago/kalmia/pull/311) — pub: allow a pursue action on the signal sink
-- 🟣 2026-11-12 · [uvularia-site-template#21](https://github.com/lentago/uvularia-site-template/pull/21) — Sync from lentago/uvularia@59619c4
-- 🟣 2026-11-12 · [drosera#323](https://github.com/lentago/drosera/pull/323) — Drop per-guest virtual interface series in the host Alloy node trim
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#224](https://github.com/lentago/site-icecreamtofightwith-com/pull/224) — Bump nginx from `4c41e2d` to `165ddde`
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#222](https://github.com/lentago/site-icecreamtofightwith-com/pull/222) — Bump follow-redirects from 1.16.1 to 1.16.2
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#221](https://github.com/lentago/site-icecreamtofightwith-com/pull/221) — Bump sharp from 0.35.4 to 0.35.5
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#220](https://github.com/lentago/site-icecreamtofightwith-com/pull/220) — Bump undici from 7.30.0 to 7.30.1
-- 🟣 2026-11-12 · [site-lentago-dev#125](https://github.com/lentago/site-lentago-dev/pull/125) — chore(deps): Bump nginx from `4c41e2d` to `165ddde`
-- 🟣 2026-11-12 · [monarda#41](https://github.com/lentago/monarda/pull/41) — build(deps): bump vite from 6.4.3 to 6.4.5
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#213](https://github.com/lentago/site-icecreamtofightwith-com/pull/213) — Bump the astro-stack group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [site-lentago-dev#119](https://github.com/lentago/site-lentago-dev/pull/119) — chore(deps): Bump the astro-stack group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [uvularia#113](https://github.com/lentago/uvularia/pull/113) — build(deps-dev): bump the site-routine group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [site-pondviewlane-com#98](https://github.com/lentago/site-pondviewlane-com/pull/98) — Bump the astro-stack group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [monarda#40](https://github.com/lentago/monarda/pull/40) — build(deps): bump undici
-- 🟣 2026-11-12 · [site-icecreamtofightwith-com#225](https://github.com/lentago/site-icecreamtofightwith-com/pull/225) — Bump the actions-routine group across 1 directory with 5 updates
-- 🟣 2026-11-12 · [site-lentago-dev#126](https://github.com/lentago/site-lentago-dev/pull/126) — chore(deps): Bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [uvularia#143](https://github.com/lentago/uvularia/pull/143) — build(deps): bump the actions-routine group with 3 updates
-- 🟣 2026-11-12 · [site-pondviewlane-com#107](https://github.com/lentago/site-pondviewlane-com/pull/107) — Bump the actions-routine group across 1 directory with 3 updates
-- 🟣 2026-11-12 · [mitchella#35](https://github.com/lentago/mitchella/pull/35) — Bump the actions-routine group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [repo-template#35](https://github.com/lentago/repo-template/pull/35) — build(deps): bump the actions-routine group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [kalmia#295](https://github.com/lentago/kalmia/pull/295) — build(deps): bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [claytonia#234](https://github.com/lentago/claytonia/pull/234) — chore(deps): bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [solidago#284](https://github.com/lentago/solidago/pull/284) — build(deps): bump lentago/shared-workflows/.github/workflows/claude-review.yml from 1.5.0 to 1.6.0 in the actions-routine group
-- 🟣 2026-11-12 · [betula#158](https://github.com/lentago/betula/pull/158) — chore(deps): bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [asclepias#32](https://github.com/lentago/asclepias/pull/32) — build(deps): bump the actions-routine group across 1 directory with 2 updates
-- 🟣 2026-11-12 · [brasenia#149](https://github.com/lentago/brasenia/pull/149) — build(deps): bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [osmunda#28](https://github.com/lentago/osmunda/pull/28) — build(deps): Bump the actions-routine group across 1 directory with 3 updates
-- 🟣 2026-11-12 · [drosera#322](https://github.com/lentago/drosera/pull/322) — chore(deps): Bump the actions-routine group across 1 directory with 4 updates
-- 🟣 2026-11-12 · [epigaea#578](https://github.com/lentago/epigaea/pull/578) — build(deps): bump the actions-routine group across 1 directory with 3 updates
-- 🟣 2026-11-09 · [.github#339](https://github.com/lentago/.github/pull/339) — Weekly fleet reports refresh — 2026-11-09
-- 🟢 2026-11-09 · [.github#338](https://github.com/lentago/.github/issues/338) — Claude OAuth token revoked 2026-11-09: PR reviewer and bullpen Claude runtime down
-- 🟢 2026-11-09 · [kalmia#307](https://github.com/lentago/kalmia/issues/307) — ubuntu_laptop: codify GNOME Shell extensions (Dash to Panel)
-- 🟣 2026-11-09 · [kalmia#308](https://github.com/lentago/kalmia/pull/308) — ubuntu_laptop: codify GNOME Shell extensions (Dash to Panel)
-- 🟢 2026-11-08 · [kalmia#305](https://github.com/lentago/kalmia/issues/305) — minecraft-lan: builds far from a player are invisible (client-side chunk generation)
-- 🟣 2026-11-08 · [kalmia#306](https://github.com/lentago/kalmia/pull/306) — minecraft-lan: send real chunks to the clients' render distance
-- 🟢 2026-11-08 · [kalmia#299](https://github.com/lentago/kalmia/issues/299) — minecraft-lan: joining fails (InitialConnection-145) on NetherNet
-- 🟣 2026-11-08 · [kalmia#303](https://github.com/lentago/kalmia/pull/303) — minecraft-lan docs: clients join it as an added server
-- 🟢 2026-11-08 · [kalmia#302](https://github.com/lentago/kalmia/issues/302) — minecraft-lan: #300's RakNet transport is unsupported by 1.26 clients
-- 🟣 2026-11-08 · [kalmia#301](https://github.com/lentago/kalmia/pull/301) — minecraft-lan: back to NetherNet (1.26 clients don't use RakNet)
-- 🟣 2026-11-08 · [kalmia#300](https://github.com/lentago/kalmia/pull/300) — minecraft-lan: switch the transport to RakNet
-- 🟢 2026-11-08 · [kalmia#297](https://github.com/lentago/kalmia/issues/297) — LXC 125 minecraft-lan: Bedrock Dedicated Server for the LAN
-- 🟣 2026-11-08 · [kalmia#298](https://github.com/lentago/kalmia/pull/298) — LXC 125 minecraft-lan: Bedrock Dedicated Server for the LAN
-- 🟣 2026-11-08 · [kalmia#296](https://github.com/lentago/kalmia/pull/296) — minecraft_runner: install make
-- 🟢 2026-11-08 · [kalmia#293](https://github.com/lentago/kalmia/issues/293) — LXC 124 minecraft-runner: self-hosted Actions runner for cpitzi/minecraft-builds
-- 🟣 2026-11-08 · [kalmia#294](https://github.com/lentago/kalmia/pull/294) — LXC 124 minecraft-runner: self-hosted Actions runner for cpitzi/minecraft-builds
 
 ---
 
@@ -1156,30 +1243,30 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 | # | Language | Code | Files | Share |
 |---|----------|-----:|------:|------:|
-| 1 | JSON | 52,698 | 494 | 29.8% |
-| 2 | Python | 51,956 | 344 | 29.4% |
-| 3 | YAML | 23,163 | 404 | 13.1% |
-| 4 | HCL | 11,309 | 159 | 6.4% |
-| 5 | Shell (Bourne + Bash) | 10,293 | 131 | 5.8% |
-| 6 | JavaScript | 6,101 | 60 | 3.5% |
-| 7 | Text | 4,667 | 230 | 2.6% |
-| 8 | Astro | 4,340 | 56 | 2.5% |
-| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,729 | 20 | 1.5% |
-| 10 | HTML | 2,442 | 10 | 1.4% |
-| 11 | CSS | 1,611 | 11 | 0.9% |
-| 12 | Jinja Template | 1,541 | 41 | 0.9% |
+| 1 | JSON | 55,186 | 498 | 29.7% |
+| 2 | Python | 54,653 | 362 | 29.4% |
+| 3 | YAML | 26,117 | 421 | 14.1% |
+| 4 | HCL | 11,364 | 159 | 6.1% |
+| 5 | Shell (Bourne + Bash) | 10,939 | 139 | 5.9% |
+| 6 | JavaScript | 6,101 | 60 | 3.3% |
+| 7 | Text | 4,692 | 230 | 2.5% |
+| 8 | Astro | 4,340 | 56 | 2.3% |
+| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,731 | 20 | 1.5% |
+| 10 | HTML | 2,442 | 10 | 1.3% |
+| 11 | Jinja Template | 1,714 | 54 | 0.9% |
+| 12 | CSS | 1,611 | 11 | 0.9% |
 | 13 | JSX | 1,398 | 13 | 0.8% |
-| 14 | XML | 1,160 | 10 | 0.7% |
+| 14 | XML | 1,160 | 10 | 0.6% |
 | 15 | TypeScript | 966 | 42 | 0.5% |
-| 16 | TOML | 259 | 22 | 0.1% |
+| 16 | TOML | 286 | 23 | 0.2% |
 | 17 | Other (TOML / Dockerfile / …) | 30 | 4 | 0.0% |
-| | **CODE TOTAL** | **176,663** | **2051** | 100% |
+| | **CODE TOTAL** | **185,730** | **2112** | 100% |
 | — | _Data / exports — excluded_ | 0 | 0 | — |
-| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 48,727 | 131 | — |
+| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 47,482 | 131 | — |
 
 ### Instruction-markdown as code
 
-- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,729 lines**
+- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,731 lines**
 - **Prompt-programs** (0 files · reference-checker auditors): **0 lines**
 
 #### Hygiene surface — each file is a maintenance obligation
@@ -1192,7 +1279,7 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | site-pondviewlane-com | `CLAUDE.md` | 227 |
 | betula | `CLAUDE.md` | 205 |
 | kalmia | `CLAUDE.md` | 173 |
-| drosera | `CLAUDE.md` | 108 |
+| drosera | `CLAUDE.md` | 110 |
 | site-lentago-dev | `CLAUDE.md` | 108 |
 | brasenia | `CLAUDE.md` | 102 |
 | solidago | `CLAUDE.md` | 99 |
@@ -1206,24 +1293,24 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | monarda | `CLAUDE.md` | 54 |
 | osmunda | `CLAUDE.md` | 53 |
 | repo-template | `CLAUDE.md` | 22 |
-| **20 files** | | **2,729** |
+| **20 files** | | **2,731** |
 
 ### Per-repo
 
 | Repo | Code | Instr | Doc-md | Content-md | Data |
 |------|-----:|------:|-------:|-----------:|-----:|
-| epigaea | 30,778 | 420 | 2,301 | 0 | 0 |
-| drosera | 26,656 | 176 | 2,940 | 0 | 0 |
+| epigaea | 34,233 | 420 | 2,285 | 0 | 0 |
+| drosera | 28,912 | 178 | 3,102 | 0 | 0 |
 | uvularia | 19,157 | 79 | 6,966 | 0 | 0 |
-| brasenia | 13,866 | 102 | 4,415 | 0 | 0 |
-| kalmia | 9,888 | 173 | 3,946 | 0 | 0 |
+| brasenia | 14,181 | 102 | 4,432 | 0 | 0 |
+| kalmia | 12,820 | 173 | 4,748 | 0 | 0 |
 | uvularia-demo-records | 9,011 | 0 | 3,850 | 0 | 0 |
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,207 | 297 | 3,310 | 5,570 | 0 |
-| betula | 5,347 | 205 | 2,300 | 0 | 0 |
-| claytonia | 4,406 | 69 | 2,372 | 0 | 0 |
+| .github | 6,207 | 297 | 3,310 | 5,073 | 0 |
+| betula | 5,456 | 205 | 2,364 | 0 | 0 |
+| claytonia | 4,406 | 69 | 2,374 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
 | monarda | 3,621 | 54 | 1,693 | 0 | 0 |
 | uvularia-demo-ask-rules | 3,589 | 0 | 517 | 0 | 0 |
@@ -1241,15 +1328,15 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **63,535 lines of Markdown across 830 files**; only 4.3% is instruction-code.
+The fleet carries **64,071 lines of Markdown across 839 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
-| **Instructions** | 2,729 | 20 | **counted as code** |
-| Content / data | 11,574 | 95 | payload (vault notes, recipes, test-sets) — excluded |
-| Documentation | 48,756 | 699 | READMEs, docs, ADRs, runbooks — excluded |
+| **Instructions** | 2,731 | 20 | **counted as code** |
+| Content / data | 11,077 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Documentation | 49,787 | 708 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **63,535** | **830** | |
+| **All Markdown** | **64,071** | **839** | |
 
 ---
 
