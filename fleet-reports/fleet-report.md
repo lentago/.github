@@ -3,28 +3,29 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-15 09:07 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-15).
+**Generated:** 2026-12-21 20:35 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-21).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **236** | 355 | 170 | **185,730** | 2,731 (20 files) |
+| **247** | 356 | 179 | **187,034** | 2,748 (20 files) |
 
-The fleet's hand-maintained natural-language instruction surface (**2,731 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
+The fleet's hand-maintained natural-language instruction surface (**2,748 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
 ---
 
-## Open issues — 236 across 18 repos
+## Open issues — 247 across 18 repos
 
-**By type:** 31 Bug · 104 Feature · 38 Risk · 61 Debt · **2 untyped**
+**By type:** 32 Bug · 104 Feature · 39 Risk · 66 Debt · **6 untyped**
 
 *Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **21** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
 
-### .github — 42 open
+### .github — 43 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [420](https://github.com/lentago/.github/issues/420) | Risk | [renewal] Fastmail — annual subscription — due 2027-01-20 | 2026-12-21 |
 | [416](https://github.com/lentago/.github/issues/416) | Debt | Codify the agent-pr-verdict Actions event policy (pull_request_target) once the GitHub provider supports Actions policies | 2026-12-09 |
 | [414](https://github.com/lentago/.github/issues/414) | Feature | ADR-0013 revisit: a required, model-free review-gate on the six apply-on-merge repos | 2026-12-01 |
 | [384](https://github.com/lentago/.github/issues/384) | Risk | Local agent sessions act under the operator's login, so login-based holds cannot tell them apart | 2026-11-30 |
@@ -236,10 +237,12 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 
 </details>
 
-### kalmia — 38 open
+### kalmia — 40 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [475](https://github.com/lentago/kalmia/issues/475) | Debt | docs/pub.md: the photo inbox seed recipe fails under pct exec | 2026-12-19 |
+| [466](https://github.com/lentago/kalmia/issues/466) | Debt | Runner image: write the two-command sudoers rule (claytonia ADR-0011) | 2026-12-17 |
 | [463](https://github.com/lentago/kalmia/issues/463) | — | claude_transcripts: write /etc/betula/claude-code.env from Bitwarden Secrets Manager | 2026-12-14 |
 | [451](https://github.com/lentago/kalmia/issues/451) | Risk | neptune: server-side read-only NFS export of the backups for the restore bench | 2026-12-10 |
 | [450](https://github.com/lentago/kalmia/issues/450) | Feature | Desk bench: rebuild pve2 as the bare-metal drill target on the desk KVM | 2026-12-10 |
@@ -313,6 +316,56 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 
 </details>
 
+### epigaea — 30 open
+
+| # | Type | Title | Opened |
+|---|------|-------|--------|
+| [760](https://github.com/lentago/epigaea/issues/760) | — | sensor.lights_on_office_count omits light.table_lamp and counts light.meeting_light | 2026-12-21 |
+| [757](https://github.com/lentago/epigaea/issues/757) | Debt | Move the Main dashboard's URL from /dashboard-portrait/ to /dashboard-main/ | 2026-12-18 |
+| [753](https://github.com/lentago/epigaea/issues/753) | Bug | force-sync.sh: Core API calls via the Supervisor proxy get 401 | 2026-12-18 |
+| [740](https://github.com/lentago/epigaea/issues/740) | — | Route spoken Alexa commands to the Claude conversation agent via a private custom skill | 2026-12-17 |
+| [739](https://github.com/lentago/epigaea/issues/739) | — | Alexa Devices: both Echo Pops unavailable in HA since at least 2026-12-10 | 2026-12-17 |
+| [732](https://github.com/lentago/epigaea/issues/732) | Debt | gitops-sync and force-sync call the Supervisor API with SUPERVISOR_TOKEN, which stops working in HA 2027.6 | 2026-12-16 |
+| [725](https://github.com/lentago/epigaea/issues/725) | Feature | Backups lens: show the restore bench's nightly drill (restore_drill in backups.json) | 2026-12-10 |
+| [721](https://github.com/lentago/epigaea/issues/721) | Debt | Proxmox VE: 42 restored storage entities left by retired pve and pve2 | 2026-12-09 |
+| [716](https://github.com/lentago/epigaea/issues/716) | Bug | Lens 2: one dropped GitHub connection blanks the failed-checks number for a poll | 2026-12-09 |
+| [698](https://github.com/lentago/epigaea/issues/698) | Debt | 19 devices fully unavailable; decide expected vs. broken before Lens 4 lists them | 2026-12-09 |
+| [668](https://github.com/lentago/epigaea/issues/668) | Risk | Keep the Kids-TVs rule switch hidden from voice across entity recreation | 2026-12-07 |
+| [661](https://github.com/lentago/epigaea/issues/661) | Debt | Alexa exposure list: 59 of 156 cloud.alexa entries name entities that no longer exist | 2026-12-07 |
+| [645](https://github.com/lentago/epigaea/issues/645) | Bug | SMS flags: todo.texts_to_answer is missing from the live instance | 2026-12-05 |
+| [636](https://github.com/lentago/epigaea/issues/636) | Risk | context snapshot: account email leaks into the repo via device names and entity ids | 2026-12-05 |
+| [634](https://github.com/lentago/epigaea/issues/634) | Bug | gitops-sync: automation.reload after a deploy did not load a new automation | 2026-12-05 |
+| [625](https://github.com/lentago/epigaea/issues/625) | Feature | **Epic** · SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 |
+| [622](https://github.com/lentago/epigaea/issues/622) | Debt | CLAUDE.md and README describe a review and merge process the repo no longer has | 2026-11-29 |
+| [621](https://github.com/lentago/epigaea/issues/621) | Bug | gitops-sync: the pre-reload config check passes config Home Assistant refuses to load | 2026-11-29 |
+| [619](https://github.com/lentago/epigaea/issues/619) | Feature | gitops-sync saved copies: notify, prune, and decide whether the context dump should capture UI-made scripts | 2026-11-29 |
+| [608](https://github.com/lentago/epigaea/issues/608) | Feature | SMS awareness: spike a two-way SMS/MMS copy with RCS turned off | 2026-11-28 |
+| [607](https://github.com/lentago/epigaea/issues/607) | Feature | SMS awareness: spike Android's official RCS archival interface with a non-partner app | 2026-11-28 |
+| [601](https://github.com/lentago/epigaea/issues/601) | Feature | SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy | 2026-11-24 |
+| [598](https://github.com/lentago/epigaea/issues/598) | Bug | sms_answered is stale: replies are not being recorded | 2026-11-23 |
+| [596](https://github.com/lentago/epigaea/issues/596) | Feature | Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books | 2026-11-20 |
+| [552](https://github.com/lentago/epigaea/issues/552) | Debt | Retired RDM001 office remote still registered in ZHA | 2026-10-31 |
+| [551](https://github.com/lentago/epigaea/issues/551) | Debt | Meeting button ESPHome config is not in git | 2026-10-31 |
+| [548](https://github.com/lentago/epigaea/issues/548) | Feature | **Epic** · Signage: cards, labels and sheets posted at the point of use | 2026-10-31 |
+| [544](https://github.com/lentago/epigaea/issues/544) | Bug | Sonos entity ids inverted: media_player.office is the Basement Arc, media_player.office_office is the Office Playbar | 2026-10-31 |
+| [542](https://github.com/lentago/epigaea/issues/542) | Bug | Proxmox VE integration no longer creates button entities (113 restored orphans; #376 regressed) | 2026-10-31 |
+| [518](https://github.com/lentago/epigaea/issues/518) | Debt | Complete the epigaea rename through runtime (tiers 3–4) | 2026-08-17 |
+
+<details><summary><b>Epic #548</b> · Signage: cards, labels and sheets posted at the point of use · opened 2026-10-31 · 0 of 1 work items closed</summary>
+
+- ⬜ [epigaea#596](https://github.com/lentago/epigaea/issues/596) Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books _(opened 2026-11-20)_
+
+</details>
+
+<details><summary><b>Epic #625</b> · SMS awareness: a near-real-time two-way copy of the phone's messages · opened 2026-11-30 · 0 of 4 work items closed</summary>
+
+- ⬜ [epigaea#598](https://github.com/lentago/epigaea/issues/598) sms_answered is stale: replies are not being recorded _(opened 2026-11-23)_
+- ⬜ [epigaea#601](https://github.com/lentago/epigaea/issues/601) SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy _(opened 2026-11-24)_
+- ⬜ [epigaea#607](https://github.com/lentago/epigaea/issues/607) SMS awareness: spike Android's official RCS archival interface with a non-partner app _(opened 2026-11-28)_
+- ⬜ [epigaea#608](https://github.com/lentago/epigaea/issues/608) SMS awareness: spike a two-way SMS/MMS copy with RCS turned off _(opened 2026-11-28)_
+
+</details>
+
 ### drosera — 27 open
 
 | # | Type | Title | Opened |
@@ -360,50 +413,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 <details><summary><b>Epic #330</b> · Get Grafana Cloud billable series back under the 90% cap alert · opened 2026-11-13 · 1 of 1 work items closed</summary>
 
 - ✅ [drosera#332](https://github.com/lentago/drosera/issues/332) ha_trim: drop the UGREEN NAS sensors, keeping the three the Neptune NAS dashboard reads _(opened 2026-11-13, closed 2026-11-13)_
-
-</details>
-
-### epigaea — 24 open
-
-| # | Type | Title | Opened |
-|---|------|-------|--------|
-| [725](https://github.com/lentago/epigaea/issues/725) | Feature | Backups lens: show the restore bench's nightly drill (restore_drill in backups.json) | 2026-12-10 |
-| [721](https://github.com/lentago/epigaea/issues/721) | Debt | Proxmox VE: 42 restored storage entities left by retired pve and pve2 | 2026-12-09 |
-| [716](https://github.com/lentago/epigaea/issues/716) | Bug | Lens 2: one dropped GitHub connection blanks the failed-checks number for a poll | 2026-12-09 |
-| [698](https://github.com/lentago/epigaea/issues/698) | Debt | 19 devices fully unavailable; decide expected vs. broken before Lens 4 lists them | 2026-12-09 |
-| [668](https://github.com/lentago/epigaea/issues/668) | Risk | Keep the Kids-TVs rule switch hidden from voice across entity recreation | 2026-12-07 |
-| [661](https://github.com/lentago/epigaea/issues/661) | Debt | Alexa exposure list: 59 of 156 cloud.alexa entries name entities that no longer exist | 2026-12-07 |
-| [645](https://github.com/lentago/epigaea/issues/645) | Bug | SMS flags: todo.texts_to_answer is missing from the live instance | 2026-12-05 |
-| [636](https://github.com/lentago/epigaea/issues/636) | Risk | context snapshot: account email leaks into the repo via device names and entity ids | 2026-12-05 |
-| [634](https://github.com/lentago/epigaea/issues/634) | Bug | gitops-sync: automation.reload after a deploy did not load a new automation | 2026-12-05 |
-| [625](https://github.com/lentago/epigaea/issues/625) | Feature | **Epic** · SMS awareness: a near-real-time two-way copy of the phone's messages | 2026-11-30 |
-| [622](https://github.com/lentago/epigaea/issues/622) | Debt | CLAUDE.md and README describe a review and merge process the repo no longer has | 2026-11-29 |
-| [621](https://github.com/lentago/epigaea/issues/621) | Bug | gitops-sync: the pre-reload config check passes config Home Assistant refuses to load | 2026-11-29 |
-| [619](https://github.com/lentago/epigaea/issues/619) | Feature | gitops-sync saved copies: notify, prune, and decide whether the context dump should capture UI-made scripts | 2026-11-29 |
-| [608](https://github.com/lentago/epigaea/issues/608) | Feature | SMS awareness: spike a two-way SMS/MMS copy with RCS turned off | 2026-11-28 |
-| [607](https://github.com/lentago/epigaea/issues/607) | Feature | SMS awareness: spike Android's official RCS archival interface with a non-partner app | 2026-11-28 |
-| [601](https://github.com/lentago/epigaea/issues/601) | Feature | SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy | 2026-11-24 |
-| [598](https://github.com/lentago/epigaea/issues/598) | Bug | sms_answered is stale: replies are not being recorded | 2026-11-23 |
-| [596](https://github.com/lentago/epigaea/issues/596) | Feature | Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books | 2026-11-20 |
-| [552](https://github.com/lentago/epigaea/issues/552) | Debt | Retired RDM001 office remote still registered in ZHA | 2026-10-31 |
-| [551](https://github.com/lentago/epigaea/issues/551) | Debt | Meeting button ESPHome config is not in git | 2026-10-31 |
-| [548](https://github.com/lentago/epigaea/issues/548) | Feature | **Epic** · Signage: cards, labels and sheets posted at the point of use | 2026-10-31 |
-| [544](https://github.com/lentago/epigaea/issues/544) | Bug | Sonos entity ids inverted: media_player.office is the Basement Arc, media_player.office_office is the Office Playbar | 2026-10-31 |
-| [542](https://github.com/lentago/epigaea/issues/542) | Bug | Proxmox VE integration no longer creates button entities (113 restored orphans; #376 regressed) | 2026-10-31 |
-| [518](https://github.com/lentago/epigaea/issues/518) | Debt | Complete the epigaea rename through runtime (tiers 3–4) | 2026-08-17 |
-
-<details><summary><b>Epic #548</b> · Signage: cards, labels and sheets posted at the point of use · opened 2026-10-31 · 0 of 1 work items closed</summary>
-
-- ⬜ [epigaea#596](https://github.com/lentago/epigaea/issues/596) Signage: a 3 by 5 card form, or keep 3 by 5 prints off the books _(opened 2026-11-20)_
-
-</details>
-
-<details><summary><b>Epic #625</b> · SMS awareness: a near-real-time two-way copy of the phone's messages · opened 2026-11-30 · 0 of 4 work items closed</summary>
-
-- ⬜ [epigaea#598](https://github.com/lentago/epigaea/issues/598) sms_answered is stale: replies are not being recorded _(opened 2026-11-23)_
-- ⬜ [epigaea#601](https://github.com/lentago/epigaea/issues/601) SMS awareness: spike a Google Messages linked-device bridge for a near-real-time two-way copy _(opened 2026-11-24)_
-- ⬜ [epigaea#607](https://github.com/lentago/epigaea/issues/607) SMS awareness: spike Android's official RCS archival interface with a non-partner app _(opened 2026-11-28)_
-- ⬜ [epigaea#608](https://github.com/lentago/epigaea/issues/608) SMS awareness: spike a two-way SMS/MMS copy with RCS turned off _(opened 2026-11-28)_
 
 </details>
 
@@ -551,10 +560,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 
 </details>
 
-### betula — 10 open
+### betula — 11 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [176](https://github.com/lentago/betula/issues/176) | Debt | gitops-sync classifier: list every collector that runs from the clone | 2026-12-20 |
 | [164](https://github.com/lentago/betula/issues/164) | Bug | start_log_shipping.sh: two starts can overlap when the Zeek wait outlasts a healthcheck tick | 2026-11-29 |
 | [159](https://github.com/lentago/betula/issues/159) | Risk | terraform plan: run only when the triggering actor is the maintainer (.github#352 guard) | 2026-11-18 |
 | [148](https://github.com/lentago/betula/issues/148) | Risk | GitHub collector README: dry-run example puts secrets in argv | 2026-10-30 |
@@ -611,10 +621,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 
 </details>
 
-### shared-workflows — 8 open
+### shared-workflows — 9 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [126](https://github.com/lentago/shared-workflows/issues/126) | — | agent-pr-gate: an approval doesn't unblock auto-merge, because the failed pull_request-event run on the same head stays required until it is re-run | 2026-12-21 |
 | [117](https://github.com/lentago/shared-workflows/issues/117) | Debt | **Epic** · Site callers: deploy.yml header comments name a stale site-deploy version | 2026-11-30 |
 | [115](https://github.com/lentago/shared-workflows/issues/115) | Debt | PR-workflow rule 1: say what a fleet-wide change under one tracking issue does about Closes | 2026-11-30 |
 | [109](https://github.com/lentago/shared-workflows/issues/109) | Bug | claude-review soft-fail notice drops the reported error text | 2026-11-09 |
@@ -697,8 +708,91 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 
 ## Activity — last 30 days
 
-**525 events**, one stream, newest first — 🟣 355 PRs merged · 🟢 170 issues closed
+**535 events**, one stream, newest first — 🟣 356 PRs merged · 🟢 179 issues closed
 
+- 🟣 2026-12-21 · [site-lentago-dev#139](https://github.com/lentago/site-lentago-dev/pull/139) — chore(deps): Bump the astro-stack group with 3 updates
+- 🟣 2026-12-21 · [monarda#73](https://github.com/lentago/monarda/pull/73) — build(deps-dev): bump @types/node from 22.20.7 to 22.20.8 in the npm-routine group
+- 🟣 2026-12-21 · [epigaea#769](https://github.com/lentago/epigaea/pull/769) — context-snapshot: 20261221-062301
+- 🟢 2026-12-21 · [epigaea#767](https://github.com/lentago/epigaea/issues/767) — Office Twinkly wall: follow the office scenes; hand it to the music dongle from the Twinkly app (replaces #763's handoff)
+- 🟣 2026-12-21 · [epigaea#768](https://github.com/lentago/epigaea/pull/768) — Make the office Twinkly wall an ordinary member of the office scenes
+- 🟢 2026-12-21 · [claytonia#267](https://github.com/lentago/claytonia/issues/267) — run-job: the heartbeat's sleep outlives the job and holds the caller's pipe, so queue-tests takes 19 minutes
+- 🟣 2026-12-21 · [claytonia#268](https://github.com/lentago/claytonia/pull/268) — run-job: end the heartbeat and live-link sleeps when the job returns
+- 🟢 2026-12-21 · [epigaea#764](https://github.com/lentago/epigaea/issues/764) — CI: Bats is the critical path (135 s); run files in parallel, add job timeouts, PR concurrency and token permissions
+- 🟣 2026-12-21 · [epigaea#765](https://github.com/lentago/epigaea/pull/765) — ci: run bats files in parallel; add job timeouts, PR concurrency, token permissions
+- 🟣 2026-12-21 · [epigaea#766](https://github.com/lentago/epigaea/pull/766) — context-snapshot: 20261221-053422
+- 🟣 2026-12-21 · [epigaea#763](https://github.com/lentago/epigaea/pull/763) — Put the office Twinkly wall in the office scene system for on/off, handed to the music dongle
+- 🟢 2026-12-21 · [uvularia-demo-site#17](https://github.com/lentago/uvularia-demo-site/issues/17) — Take the uvularia-site-template update to 5f3d7b5
+- 🟣 2026-12-21 · [uvularia-demo-site#16](https://github.com/lentago/uvularia-demo-site/pull/16) — Template update: lentago/uvularia-site-template@5f3d7b5
+- 🟣 2026-12-21 · [site-icecreamtofightwith-com#237](https://github.com/lentago/site-icecreamtofightwith-com/pull/237) — Bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 in the actions-major group
+- 🟣 2026-12-21 · [epigaea#759](https://github.com/lentago/epigaea/pull/759) — Add the Govee string lights (light.h7039) to the office scene system as the seventh lamp
+- 🟣 2026-12-21 · [epigaea#762](https://github.com/lentago/epigaea/pull/762) — context-snapshot: 20261221-044759
+- 🟣 2026-12-21 · [epigaea#761](https://github.com/lentago/epigaea/pull/761) — context-snapshot: 20261221-042203
+- 🟣 2026-12-20 · [site-icecreamtofightwith-com#236](https://github.com/lentago/site-icecreamtofightwith-com/pull/236) — Bump the astro-stack group with 3 updates
+- 🟣 2026-12-20 · [.github#419](https://github.com/lentago/.github/pull/419) — build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 in the actions-routine group
+- 🟢 2026-12-20 · [drosera#373](https://github.com/lentago/drosera/issues/373) — Network map: show traffic on the Firewalla's own ports
+- 🟣 2026-12-20 · [drosera#374](https://github.com/lentago/drosera/pull/374) — Network map: show traffic on the Firewalla's own ports
+- 🟢 2026-12-20 · [betula#174](https://github.com/lentago/betula/issues/174) — Ship the Firewalla's port counters, link state and speed to Loki
+- 🟣 2026-12-20 · [betula#175](https://github.com/lentago/betula/pull/175) — Ship the Firewalla's port counters, link state and speed to Loki
+- 🟣 2026-12-20 · [site-pondviewlane-com#118](https://github.com/lentago/site-pondviewlane-com/pull/118) — Bump the astro-stack group with 3 updates
+- 🟢 2026-12-20 · [drosera#371](https://github.com/lentago/drosera/issues/371) — Network map: three node icons are broken images on Grafana Cloud
+- 🟣 2026-12-20 · [drosera#372](https://github.com/lentago/drosera/pull/372) — Network map: use icons Grafana Cloud serves
+- 🟢 2026-12-20 · [drosera#369](https://github.com/lentago/drosera/issues/369) — On-prem — Network map (weathermap panel)
+- 🟣 2026-12-20 · [drosera#370](https://github.com/lentago/drosera/pull/370) — On-prem — Network map on the Network Weathermap NG panel
+- 🟢 2026-12-19 · [drosera#367](https://github.com/lentago/drosera/issues/367) — On-prem — Switches: link-state bars render grey instead of green or red
+- 🟣 2026-12-19 · [drosera#368](https://github.com/lentago/drosera/pull/368) — On-prem — Switches: link-state bars render grey instead of green or red
+- 🟢 2026-12-19 · [drosera#365](https://github.com/lentago/drosera/issues/365) — On-prem — Switches dashboard
+- 🟣 2026-12-19 · [drosera#366](https://github.com/lentago/drosera/pull/366) — On-prem — Switches dashboard
+- 🟢 2026-12-19 · [drosera#363](https://github.com/lentago/drosera/issues/363) — Collect metrics and logs from the SG2008 switches (sw1–sw3)
+- 🟣 2026-12-19 · [drosera#364](https://github.com/lentago/drosera/pull/364) — Collect metrics and logs from the SG2008 switches (sw1–sw3)
+- 🟣 2026-12-19 · [uvularia-site-template#29](https://github.com/lentago/uvularia-site-template/pull/29) — Sync from lentago/uvularia@f24041d
+- 🟣 2026-12-19 · [uvularia#157](https://github.com/lentago/uvularia/pull/157) — build(deps-dev): bump astro from 7.4.14 to 7.5.1 in /templates/site in the site-routine group
+- 🟢 2026-12-19 · [kalmia#473](https://github.com/lentago/kalmia/issues/473) — pub: mirror new photos from the Drive photo inbox to the bullpen share
+- 🟣 2026-12-19 · [kalmia#474](https://github.com/lentago/kalmia/pull/474) — pub: mirror new photos from the Drive photo inbox to the bullpen share
+- 🟢 2026-12-19 · [claytonia#265](https://github.com/lentago/claytonia/issues/265) — cr-schedule: fire a schedule only when files are waiting on the share
+- 🟣 2026-12-19 · [claytonia#266](https://github.com/lentago/claytonia/pull/266) — cr-schedule: fire a schedule only when files are waiting on the share
+- 🟢 2026-12-18 · [kalmia#471](https://github.com/lentago/kalmia/issues/471) — pub: read the Family Brief document from the bullpen share
+- 🟣 2026-12-18 · [kalmia#472](https://github.com/lentago/kalmia/pull/472) — pub: read the Family Brief document from the bullpen share
+- 🟢 2026-12-18 · [brasenia#177](https://github.com/lentago/brasenia/issues/177) — family-brief producer: docs name a source and a deployment that have changed
+- 🟣 2026-12-18 · [brasenia#178](https://github.com/lentago/brasenia/pull/178) — family-brief producer: docs name a source and a deployment that have changed
+- 🟢 2026-12-18 · [claytonia#263](https://github.com/lentago/claytonia/issues/263) — Household write broker: send the daily household brief and add calendar events from the fleet
+- 🟣 2026-12-18 · [claytonia#264](https://github.com/lentago/claytonia/pull/264) — Household write broker: send the daily household brief and add calendar events from the fleet
+- 🟢 2026-12-18 · [epigaea#756](https://github.com/lentago/epigaea/issues/756) — Rename the Portrait dashboard to Main and remove the Home dashboard
+- 🟣 2026-12-18 · [epigaea#758](https://github.com/lentago/epigaea/pull/758) — Rename the Portrait dashboard to Main and remove the Home dashboard
+- 🟣 2026-12-18 · [epigaea#755](https://github.com/lentago/epigaea/pull/755) — context-snapshot: 20261218-023828
+- 🟢 2026-12-18 · [epigaea#752](https://github.com/lentago/epigaea/issues/752) — gitops-sync: Core API calls via the Supervisor proxy get 401, so reloads, pushes and the deploy event silently never happen
+- 🟣 2026-12-18 · [epigaea#754](https://github.com/lentago/epigaea/pull/754) — gitops-sync: call HA's REST API with ha_token, not the Supervisor proxy
+- 🟢 2026-12-18 · [epigaea#750](https://github.com/lentago/epigaea/issues/750) — gitops-sync finalize uses flock -w, which HA's BusyBox flock lacks
+- 🟣 2026-12-18 · [epigaea#751](https://github.com/lentago/epigaea/pull/751) — gitops-sync: take the finalize lock without flock -w (BusyBox)
+- 🟢 2026-12-18 · [epigaea#746](https://github.com/lentago/epigaea/issues/746) — gitops-sync: report when a merge is loaded into the HA runtime
+- 🟣 2026-12-18 · [epigaea#749](https://github.com/lentago/epigaea/pull/749) — gitops-sync: report when a merge is loaded into the HA runtime
+- 🟢 2026-12-18 · [kalmia#469](https://github.com/lentago/kalmia/issues/469) — pub: hide Blink's camera arming panel from the Home pane
+- 🟣 2026-12-18 · [kalmia#470](https://github.com/lentago/kalmia/pull/470) — pub: hide Blink's camera arming panel from the Home pane
+- 🟢 2026-12-18 · [epigaea#747](https://github.com/lentago/epigaea/issues/747) — Home and Portrait: add the basement heater, group off TVs and off speakers
+- 🟣 2026-12-18 · [epigaea#748](https://github.com/lentago/epigaea/pull/748) — Home and Portrait: add the basement heater, group off TVs and off speakers
+- 🟢 2026-12-18 · [brasenia#175](https://github.com/lentago/brasenia/issues/175) — Home pane: fit what can — one row for off TVs, spend a column's leftover space
+- 🟣 2026-12-18 · [brasenia#176](https://github.com/lentago/brasenia/pull/176) — Home pane: fit what can — one row for off TVs, spend a column's leftover space
+- 🟢 2026-12-18 · [brasenia#173](https://github.com/lentago/brasenia/issues/173) — Home pane: always list the TVs, whatever their state
+- 🟢 2026-12-18 · [epigaea#744](https://github.com/lentago/epigaea/issues/744) — Always show the Upstairs and Basement Roku TVs on Portrait and the brasenia Home pane
+- 🟣 2026-12-18 · [brasenia#174](https://github.com/lentago/brasenia/pull/174) — Home pane: always list the TVs, whatever their state
+- 🟣 2026-12-18 · [epigaea#745](https://github.com/lentago/epigaea/pull/745) — Portrait: always show the Upstairs and Basement Roku TVs
+- 🟢 2026-12-18 · [epigaea#743](https://github.com/lentago/epigaea/issues/743) — Kids TVs Firewalla tiles go grey (unavailable) for ~2 min after a tap
+- 🟣 2026-12-18 · [epigaea#742](https://github.com/lentago/epigaea/pull/742) — Kids TVs: stop the toggle scripts greying out the Firewalla tiles
+- 🟢 2026-12-18 · [kalmia#467](https://github.com/lentago/kalmia/issues/467) — pub: pass the Home pane's named switches (--light, --block) to brasenia-home
+- 🟣 2026-12-18 · [kalmia#468](https://github.com/lentago/kalmia/pull/468) — pub: pass the Home pane's named switches (--light, --block) to brasenia-home
+- 🟢 2026-12-18 · [brasenia#171](https://github.com/lentago/brasenia/issues/171) — Home pane: carry the rest of the Portrait dashboard (TVs, Kids TVs blocks, Back Porch, date)
+- 🟣 2026-12-18 · [brasenia#172](https://github.com/lentago/brasenia/pull/172) — Home pane: carry the rest of the Portrait dashboard (TVs, Kids TVs blocks, Back Porch, date)
+- 🟣 2026-12-17 · [epigaea#741](https://github.com/lentago/epigaea/pull/741) — office_roku_brasenia: record the office stick's new Wi-Fi MAC
+- 🟣 2026-12-17 · [epigaea#738](https://github.com/lentago/epigaea/pull/738) — Portrait: point the alarm card at the Konnected panel, not Blink
+- 🟣 2026-12-16 · [epigaea#737](https://github.com/lentago/epigaea/pull/737) — context-snapshot: 20261216-214251
+- 🟣 2026-12-16 · [epigaea#736](https://github.com/lentago/epigaea/pull/736) — Add the Roku TVs and Kids TVs blocks to Home and Portrait; lock Rachel to Portrait
+- 🟣 2026-12-16 · [epigaea#734](https://github.com/lentago/epigaea/pull/734) — Retire the Home co-design and UI-edit dashboards
+- 🟣 2026-12-16 · [epigaea#735](https://github.com/lentago/epigaea/pull/735) — context-snapshot: 20261216-211331
+- 🟣 2026-12-16 · [epigaea#733](https://github.com/lentago/epigaea/pull/733) — context-snapshot: 20261216-020701
+- 🟣 2026-12-16 · [epigaea#731](https://github.com/lentago/epigaea/pull/731) — docs: drop Better Thermostat from the integrations table
+- 🟣 2026-12-16 · [epigaea#730](https://github.com/lentago/epigaea/pull/730) — context-snapshot: 20261216-001031
+- 🟣 2026-12-15 · [site-lentago-dev#138](https://github.com/lentago/site-lentago-dev/pull/138) — chore(deps): Bump the astro-stack group with 2 updates
+- 🟣 2026-12-15 · [monarda#71](https://github.com/lentago/monarda/pull/71) — build(deps): bump astro from 7.4.13 to 7.4.14 in the astro-stack group
+- 🟣 2026-12-15 · [.github#418](https://github.com/lentago/.github/pull/418) — Weekly fleet reports refresh — 2026-12-15
 - 🟣 2026-12-14 · [site-lentago-dev#137](https://github.com/lentago/site-lentago-dev/pull/137) — chore(deps): Bump the actions-routine group with 7 updates
 - 🟣 2026-12-14 · [site-icecreamtofightwith-com#235](https://github.com/lentago/site-icecreamtofightwith-com/pull/235) — Bump the actions-routine group with 8 updates
 - 🟣 2026-12-14 · [shared-workflows#125](https://github.com/lentago/shared-workflows/pull/125) — chore(deps): Bump the actions-routine group with 5 updates
@@ -1151,79 +1245,6 @@ The fleet's hand-maintained natural-language instruction surface (**2,731 lines*
 - 🟣 2026-11-22 · [epigaea#597](https://github.com/lentago/epigaea/pull/597) — context-snapshot: 20261122-042557
 - 🟣 2026-11-22 · [kalmia#351](https://github.com/lentago/kalmia/pull/351) — terraform: record the kiosk-sim Firewalla reservation
 - 🟣 2026-11-22 · [kalmia#349](https://github.com/lentago/kalmia/pull/349) — terraform: add LXC 128 kiosk-sim
-- 🟢 2026-11-19 · [kalmia#346](https://github.com/lentago/kalmia/issues/346) — dev_host: NAS mount-point task reports changed on every run (CIFS ignores chmod)
-- 🟣 2026-11-19 · [kalmia#347](https://github.com/lentago/kalmia/pull/347) — dev_host: make the NAS mount point task idempotent
-- 🟢 2026-11-19 · [kalmia#343](https://github.com/lentago/kalmia/issues/343) — dev_host: Bitwarden Secrets Manager CLI (bws) and per-task bw unlock for sessions
-- 🟣 2026-11-19 · [kalmia#345](https://github.com/lentago/kalmia/pull/345) — dev_host: Bitwarden Secrets Manager CLI (bws) and per-task bw unlock
-- 🟢 2026-11-19 · [kalmia#337](https://github.com/lentago/kalmia/issues/337) — dev_host admin parity: rclone, op, kubeconfig, guest SSH keys for xubuntu-ws
-- 🟣 2026-11-19 · [kalmia#344](https://github.com/lentago/kalmia/pull/344) — terraform: seed the xubuntu-ws SSH public key into guest definitions
-- 🟣 2026-11-19 · [epigaea#595](https://github.com/lentago/epigaea/pull/595) — Bump .ha-version to 2026.11.2
-- 🟢 2026-11-19 · [kalmia#341](https://github.com/lentago/kalmia/issues/341) — dev_host: Bitwarden CLI instead of the 1Password CLI
-- 🟣 2026-11-19 · [kalmia#342](https://github.com/lentago/kalmia/pull/342) — dev_host: the Bitwarden CLI instead of the 1Password CLI
-- 🟣 2026-11-19 · [kalmia#339](https://github.com/lentago/kalmia/pull/339) — dev_host: rclone, the 1Password CLI and the k3s kubeconfig
-- 🟢 2026-11-19 · [kalmia#251](https://github.com/lentago/kalmia/issues/251) — site.yml: tagged runs skip the profile/family pre_tasks, so --tags shell renders .bashrc with role defaults
-- 🟣 2026-11-19 · [kalmia#340](https://github.com/lentago/kalmia/pull/340) — site.yml: tag the pre_tasks always so tagged runs detect the profile
-- 🟢 2026-11-19 · [kalmia#335](https://github.com/lentago/kalmia/issues/335) — director launcher: default the Director to Opus 5.5
-- 🟣 2026-11-19 · [kalmia#338](https://github.com/lentago/kalmia/pull/338) — director: default the Director to Opus 5.5
-- 🟣 2026-11-19 · [drosera#337](https://github.com/lentago/drosera/pull/337) — Keep the push-alloy-config test off real hosts (#330)
-- 🟣 2026-11-19 · [kalmia#336](https://github.com/lentago/kalmia/pull/336) — common: retire legacy one-line Docker and VS Code apt sources
-- 🟣 2026-11-19 · [drosera#336](https://github.com/lentago/drosera/pull/336) — Add push-alloy-config.sh to roll the host Alloy config without touching credentials (#330)
-- 🟣 2026-11-19 · [kalmia#334](https://github.com/lentago/kalmia/pull/334) — dev_host and viewer_host roles: codify the xubuntu-ws extras, guard the ThinkPad
-- 🟣 2026-11-19 · [drosera#335](https://github.com/lentago/drosera/pull/335) — Trim 704 more unread node series in the host Alloy (#330)
-- 🟣 2026-11-19 · [.github#364](https://github.com/lentago/.github/pull/364) — language census: refresh to 25 active repos (2026-11-19)
-- 🟣 2026-11-19 · [.github#363](https://github.com/lentago/.github/pull/363) — renewals: epigaea sync PAT expires 2027-11-20
-- 🟣 2026-11-19 · [kalmia#333](https://github.com/lentago/kalmia/pull/333) — terraform: grow xubuntu-ws (VM 102) disk 64 -> 96 GiB
-- 🟢 2026-11-19 · [.github#361](https://github.com/lentago/.github/issues/361) — Refresh hand-maintained fleet reports (renewals, language census, lock-in ledger)
-- 🟣 2026-11-19 · [.github#365](https://github.com/lentago/.github/pull/365) — lock-in ledger: review the 2026-08-17 self-audit against the current estate
-- 🟢 2026-11-19 · [kalmia#330](https://github.com/lentago/kalmia/issues/330) — Host-qualified session names for standing EMs and the Director
-- 🟣 2026-11-19 · [kalmia#331](https://github.com/lentago/kalmia/pull/331) — standing, director: host-qualified session names
-- 🟣 2026-11-19 · [.github#362](https://github.com/lentago/.github/pull/362) — Weekly fleet reports refresh — 2026-11-19
-- 🟣 2026-11-19 · [epigaea#594](https://github.com/lentago/epigaea/pull/594) — Bump .ha-version to 2026.11.1
-- 🟢 2026-11-19 · [epigaea#546](https://github.com/lentago/epigaea/issues/546) — HA-side GitHub PAT returns 403 since the org transfer: version sync and context snapshot pipelines silent since 2026-06-24
-- 🟣 2026-11-19 · [epigaea#593](https://github.com/lentago/epigaea/pull/593) — context-snapshot: 20261119-181317
-- 🟣 2026-11-19 · [epigaea#592](https://github.com/lentago/epigaea/pull/592) — Docs: record the tested MacroDroid reply recipe and its results
-- 🟣 2026-11-19 · [epigaea#591](https://github.com/lentago/epigaea/pull/591) — Fix the flags sync: an empty normalized name never matches a reply
-- 🟣 2026-11-19 · [epigaea#590](https://github.com/lentago/epigaea/pull/590) — Fix the flags sync's run lock on BusyBox: no flock -w
-- 🟢 2026-11-19 · [claytonia#253](https://github.com/lentago/claytonia/issues/253) — Schedule the Claude pass for unanswered-text flagging (sms-flags)
-- 🟣 2026-11-19 · [epigaea#589](https://github.com/lentago/epigaea/pull/589) — Fix the SMS scripts' Core API read: use a long-lived token, not SUPERVISOR_TOKEN
-- 🟣 2026-11-19 · [epigaea#588](https://github.com/lentago/epigaea/pull/588) — Flag unanswered texts, clear them on reply, nudge three times a day
-- 🟣 2026-11-19 · [epigaea#587](https://github.com/lentago/epigaea/pull/587) — Mirror the SMS inbox to the NAS job share for the agent fleet
-- 🟣 2026-11-18 · [epigaea#586](https://github.com/lentago/epigaea/pull/586) — Filter Messages' own notices out of the SMS inbox
-- 🟢 2026-11-18 · [claytonia#174](https://github.com/lentago/claytonia/issues/174) — Runtime disclosure on agent PRs: footer and preamble attribution written by run-job
-- 🟣 2026-11-18 · [claytonia#241](https://github.com/lentago/claytonia/pull/241) — Runtime disclosure on agent PRs: footer and preamble attribution written by run-job
-- 🟢 2026-11-18 · [.github#355](https://github.com/lentago/.github/issues/355) — Record DEPENDABOT_MERGE_TOKEN's expiry in the renewal calendar
-- 🟣 2026-11-18 · [.github#356](https://github.com/lentago/.github/pull/356) — Record DEPENDABOT_MERGE_TOKEN's expiry in the renewal calendar
-- 🟢 2026-11-18 · [.github#357](https://github.com/lentago/.github/issues/357) — Dependabot sweeper: measure the token and probe auth before sweeping
-- 🟣 2026-11-18 · [.github#358](https://github.com/lentago/.github/pull/358) — Dependabot sweeper: measure the token and probe auth before sweeping
-- 🟢 2026-11-18 · [.github#353](https://github.com/lentago/.github/issues/353) — Dependabot sweeper: workflow and gate, dispatch-only dry run first (ADR-0016)
-- 🟣 2026-11-18 · [.github#354](https://github.com/lentago/.github/pull/354) — Dependabot sweeper: workflow and gate, dispatch-only dry run first (ADR-0016)
-- 🟢 2026-11-18 · [.github#349](https://github.com/lentago/.github/issues/349) — Create the main-only dependabot-merge environment for the Dependabot sweeper's token
-- 🟣 2026-11-18 · [.github#350](https://github.com/lentago/.github/pull/350) — Create the main-only dependabot-merge environment for the Dependabot sweeper's token
-- 🟢 2026-11-18 · [.github#348](https://github.com/lentago/.github/issues/348) — ADR-0016: record Dependabot patch and minor updates as a routine with a deterministic gate
-- 🟣 2026-11-18 · [.github#347](https://github.com/lentago/.github/pull/347) — ADR-0016: Dependabot patch and minor updates merge on a deterministic gate
-- 🟣 2026-11-18 · [.github#290](https://github.com/lentago/.github/pull/290) — feat(fleet-report): per-site error budgets from drosera's SLO queries
-- 🟢 2026-11-18 · [kalmia#323](https://github.com/lentago/kalmia/issues/323) — minecraft-lan: a new release of the world being played waits until nobody is on
-- 🟣 2026-11-18 · [kalmia#324](https://github.com/lentago/kalmia/pull/324) — minecraft_lan: a new copy of the world being played waits until nobody is on
-- 🟣 2026-11-18 · [epigaea#585](https://github.com/lentago/epigaea/pull/585) — Add an SMS inbox package that keeps message text out of history and Grafana
-- 🟣 2026-11-18 · [drosera#333](https://github.com/lentago/drosera/pull/333) — ha_trim: drop the notification and SMS inbox entities
-- 🟢 2026-11-17 · [kalmia#326](https://github.com/lentago/kalmia/issues/326) — standing status: show tmux pane and working directory for sessions outside its tmux
-- 🟣 2026-11-17 · [kalmia#327](https://github.com/lentago/kalmia/pull/327) — standing: show each outside session's tmux pane and working directory
-- 🟣 2026-11-16 · [.github#345](https://github.com/lentago/.github/pull/345) — Weekly fleet reports refresh — 2026-11-16
-- 🟣 2026-11-16 · [epigaea#584](https://github.com/lentago/epigaea/pull/584) — fix(context-dump): read the v3 device registry and refuse an unjoined snapshot
-- 🟣 2026-11-16 · [epigaea#583](https://github.com/lentago/epigaea/pull/583) — fix(ha-sync): fail fast with a named error when HA_SYNC_PAT is empty
-- 🟢 2026-11-15 · [claytonia#242](https://github.com/lentago/claytonia/issues/242) — Runner image: make and python3-venv are missing, so a project's setup hook and make targets can't run
-- 🟣 2026-11-15 · [claytonia#250](https://github.com/lentago/claytonia/pull/250) — terraform: restore prevent_destroy on the workers (#242 guard)
-- 🟣 2026-11-15 · [epigaea#582](https://github.com/lentago/epigaea/pull/582) — fix(context-dump): survive null config_entries and log why a run failed
-- 🟣 2026-11-15 · [claytonia#249](https://github.com/lentago/claytonia/pull/249) — terraform: rebuild claude-runner (110) from runner image v4 (#242 R5)
-- 🟣 2026-11-15 · [claytonia#248](https://github.com/lentago/claytonia/pull/248) — terraform: rebuild claude-runner-2 (111) from runner image v4 (#242 R4)
-- 🟣 2026-11-15 · [epigaea#580](https://github.com/lentago/epigaea/pull/580) — feat(dashboard): Kids TVs block tiles on the Home dashboard
-- 🟣 2026-11-15 · [claytonia#247](https://github.com/lentago/claytonia/pull/247) — terraform: rebuild claude-runner-3 (112) from runner image v4 (#242 R3)
-- 🟣 2026-11-15 · [epigaea#579](https://github.com/lentago/epigaea/pull/579) — feat(firewalla): stable block switches for the kids' TVs
-- 🟣 2026-11-15 · [claytonia#246](https://github.com/lentago/claytonia/pull/246) — terraform: rebuild claude-runner-4 (116) from runner image v4 (#242 R2)
-- 🟣 2026-11-15 · [claytonia#245](https://github.com/lentago/claytonia/pull/245) — terraform: rebuild claude-runner-5 (117) from runner image v4 (#242 R1)
-- 🟣 2026-11-15 · [claytonia#244](https://github.com/lentago/claytonia/pull/244) — terraform: new workers are cut from runner image v4 (#242)
-- 🟣 2026-11-15 · [claytonia#243](https://github.com/lentago/claytonia/pull/243) — provision: add python3-venv and make to the base package set (#242)
-- 🟣 2026-11-15 · [kalmia#322](https://github.com/lentago/kalmia/pull/322) — forge: the runner substrate installs make and python3-venv (claytonia#242)
 
 ---
 
@@ -1243,43 +1264,43 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 | # | Language | Code | Files | Share |
 |---|----------|-----:|------:|------:|
-| 1 | JSON | 55,186 | 498 | 29.7% |
-| 2 | Python | 54,653 | 362 | 29.4% |
-| 3 | YAML | 26,117 | 421 | 14.1% |
-| 4 | HCL | 11,364 | 159 | 6.1% |
-| 5 | Shell (Bourne + Bash) | 10,939 | 139 | 5.9% |
+| 1 | JSON | 56,660 | 500 | 30.3% |
+| 2 | Python | 55,570 | 364 | 29.7% |
+| 3 | YAML | 24,509 | 418 | 13.1% |
+| 4 | Shell (Bourne + Bash) | 11,394 | 139 | 6.1% |
+| 5 | HCL | 11,382 | 159 | 6.1% |
 | 6 | JavaScript | 6,101 | 60 | 3.3% |
 | 7 | Text | 4,692 | 230 | 2.5% |
 | 8 | Astro | 4,340 | 56 | 2.3% |
-| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,731 | 20 | 1.5% |
-| 10 | HTML | 2,442 | 10 | 1.3% |
-| 11 | Jinja Template | 1,714 | 54 | 0.9% |
+| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,748 | 20 | 1.5% |
+| 10 | HTML | 2,444 | 10 | 1.3% |
+| 11 | Jinja Template | 1,743 | 56 | 0.9% |
 | 12 | CSS | 1,611 | 11 | 0.9% |
-| 13 | JSX | 1,398 | 13 | 0.8% |
+| 13 | JSX | 1,398 | 13 | 0.7% |
 | 14 | XML | 1,160 | 10 | 0.6% |
 | 15 | TypeScript | 966 | 42 | 0.5% |
 | 16 | TOML | 286 | 23 | 0.2% |
 | 17 | Other (TOML / Dockerfile / …) | 30 | 4 | 0.0% |
-| | **CODE TOTAL** | **185,730** | **2112** | 100% |
+| | **CODE TOTAL** | **187,034** | **2115** | 100% |
 | — | _Data / exports — excluded_ | 0 | 0 | — |
-| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 47,482 | 131 | — |
+| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 46,525 | 131 | — |
 
 ### Instruction-markdown as code
 
-- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,731 lines**
+- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,748 lines**
 - **Prompt-programs** (0 files · reference-checker auditors): **0 lines**
 
 #### Hygiene surface — each file is a maintenance obligation
 
 | Repo | File | Lines |
 |------|------|------:|
-| epigaea | `CLAUDE.md` | 420 |
+| epigaea | `CLAUDE.md` | 424 |
 | shared-workflows | `CLAUDE.md` | 341 |
 | .github | `CLAUDE.md` | 297 |
 | site-pondviewlane-com | `CLAUDE.md` | 227 |
-| betula | `CLAUDE.md` | 205 |
+| betula | `CLAUDE.md` | 213 |
 | kalmia | `CLAUDE.md` | 173 |
-| drosera | `CLAUDE.md` | 110 |
+| drosera | `CLAUDE.md` | 115 |
 | site-lentago-dev | `CLAUDE.md` | 108 |
 | brasenia | `CLAUDE.md` | 102 |
 | solidago | `CLAUDE.md` | 99 |
@@ -1293,24 +1314,24 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | monarda | `CLAUDE.md` | 54 |
 | osmunda | `CLAUDE.md` | 53 |
 | repo-template | `CLAUDE.md` | 22 |
-| **20 files** | | **2,731** |
+| **20 files** | | **2,748** |
 
 ### Per-repo
 
 | Repo | Code | Instr | Doc-md | Content-md | Data |
 |------|-----:|------:|-------:|-----------:|-----:|
-| epigaea | 34,233 | 420 | 2,285 | 0 | 0 |
-| drosera | 28,912 | 178 | 3,102 | 0 | 0 |
+| drosera | 34,170 | 183 | 3,121 | 0 | 0 |
+| epigaea | 28,742 | 424 | 2,136 | 0 | 0 |
 | uvularia | 19,157 | 79 | 6,966 | 0 | 0 |
-| brasenia | 14,181 | 102 | 4,432 | 0 | 0 |
-| kalmia | 12,820 | 173 | 4,748 | 0 | 0 |
+| brasenia | 14,401 | 102 | 4,467 | 0 | 0 |
+| kalmia | 13,716 | 173 | 4,871 | 0 | 0 |
 | uvularia-demo-records | 9,011 | 0 | 3,850 | 0 | 0 |
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,207 | 297 | 3,310 | 5,073 | 0 |
-| betula | 5,456 | 205 | 2,364 | 0 | 0 |
-| claytonia | 4,406 | 69 | 2,374 | 0 | 0 |
+| .github | 6,207 | 297 | 3,310 | 5,181 | 0 |
+| betula | 5,564 | 213 | 2,375 | 0 | 0 |
+| claytonia | 4,719 | 69 | 2,490 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
 | monarda | 3,621 | 54 | 1,693 | 0 | 0 |
 | uvularia-demo-ask-rules | 3,589 | 0 | 517 | 0 | 0 |
@@ -1328,15 +1349,15 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **64,071 lines of Markdown across 839 files**; only 4.3% is instruction-code.
+The fleet carries **64,351 lines of Markdown across 840 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
-| **Instructions** | 2,731 | 20 | **counted as code** |
-| Content / data | 11,077 | 95 | payload (vault notes, recipes, test-sets) — excluded |
-| Documentation | 49,787 | 708 | READMEs, docs, ADRs, runbooks — excluded |
+| **Instructions** | 2,748 | 20 | **counted as code** |
+| Content / data | 11,185 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Documentation | 49,942 | 709 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **64,071** | **839** | |
+| **All Markdown** | **64,351** | **840** | |
 
 ---
 
