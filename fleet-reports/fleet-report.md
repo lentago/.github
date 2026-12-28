@@ -3,21 +3,21 @@
 > [!NOTE]
 > **Co-authored with [Claude](https://claude.ai)** (Repo Claude, the Lentago Labs fleet steward). Auto-generated weekly from the fleet's public GitHub state (issues, pull requests and `cloc` over public repo contents) and from availability probes of the public sites. Issue and pull-request titles are printed as written, so they can name hosts, guests and other on-prem detail (on-prem: the machines in our own building) that is already public on the issue itself. A prettier, editorialised copy renders on the on-prem LAN.
 
-**Generated:** 2026-12-21 20:35 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-21).
+**Generated:** 2026-12-28 21:48 UTC · Scope: the **26 active** `lentago` repos (archived repos frozen &amp; excluded) · Activity window: last 30 days (since 2026-11-28).
 
 ## Snapshot
 
 | Open issues | PRs merged (30d) | Issues closed (30d) | Code (incl. instructions) | Instruction-markdown |
 |---:|---:|---:|---:|---:|
-| **247** | 356 | 179 | **187,034** | 2,748 (20 files) |
+| **249** | 375 | 175 | **189,388** | 2,754 (20 files) |
 
-The fleet's hand-maintained natural-language instruction surface (**2,748 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
+The fleet's hand-maintained natural-language instruction surface (**2,754 lines** across 20 files) is among the largest "languages" in the code base — `reference-checker` alone is almost entirely prompt-program source.
 
 ---
 
-## Open issues — 247 across 18 repos
+## Open issues — 249 across 18 repos
 
-**By type:** 32 Bug · 104 Feature · 39 Risk · 66 Debt · **6 untyped**
+**By type:** 32 Bug · 106 Feature · 39 Risk · 66 Debt · **6 untyped**
 
 *Type* is the kind of work. A **Bug** behaves differently from what was intended, a **Feature** adds something that does not exist yet, a **Risk** reduces an exposure, and **Debt** is upkeep owed on something that works. A dash means the issue has no type yet, which is to say nobody has triaged it. *Opened* is the day the issue was filed. The **21** rows marked **Epic** are tracking issues. An epic's work items (its sub-issues, which can sit in other repos) are in a collapsible list under its repo's table, with the date each was opened and closed. An epic with no list tracks its work in a checklist; the [epics report](epics.md) shows that, along with progress and the merged work.
 
@@ -237,10 +237,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 
 </details>
 
-### kalmia — 40 open
+### kalmia — 41 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [476](https://github.com/lentago/kalmia/issues/476) | Feature | Forge: an SD-card flasher and a generic Raspberry Pi kiosk base | 2026-12-26 |
 | [475](https://github.com/lentago/kalmia/issues/475) | Debt | docs/pub.md: the photo inbox seed recipe fails under pct exec | 2026-12-19 |
 | [466](https://github.com/lentago/kalmia/issues/466) | Debt | Runner image: write the two-command sudoers rule (claytonia ADR-0011) | 2026-12-17 |
 | [463](https://github.com/lentago/kalmia/issues/463) | — | claude_transcripts: write /etc/betula/claude-code.env from Bitwarden Secrets Manager | 2026-12-14 |
@@ -282,7 +283,7 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 | [20](https://github.com/lentago/kalmia/issues/20) | Feature | **Epic** · Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets | 2026-07-04 |
 | [14](https://github.com/lentago/kalmia/issues/14) | Debt | Live-test the ubuntu_laptop profile on real ThinkPad hardware | 2026-07-01 |
 
-<details><summary><b>Epic #20</b> · Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets · opened 2026-07-04 · 0 of 7 work items closed</summary>
+<details><summary><b>Epic #20</b> · Roadmap: provisioning clients beyond Ansible-on-workstations — VMs and containers as peer targets · opened 2026-07-04 · 0 of 8 work items closed</summary>
 
 - ⬜ [drosera#194](https://github.com/lentago/drosera/issues/194) Adopt grafana-stack (LXC 105) guest capacity from kalmia _(opened 2026-08-14)_
 - ⬜ [kalmia#51](https://github.com/lentago/kalmia/issues/51) Guarantee vzdump coverage for every Terraform-enforced guest (CT 113 had none) _(opened 2026-07-13)_
@@ -291,6 +292,7 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 - ⬜ [kalmia#230](https://github.com/lentago/kalmia/issues/230) containers: remove or refuse the docker snap, which takes over apt docker-ce's socket _(opened 2026-10-30)_
 - ⬜ [kalmia#231](https://github.com/lentago/kalmia/issues/231) k3s install as a kalmia role: take the k3s guests (119, 122) to a joined cluster, with the unprivileged-LXC accommodations — 0/1 sub-issues closed _(opened 2026-10-30)_
   - ⬜ [osmunda#4](https://github.com/lentago/osmunda/issues/4) osmunda's node-provisioning disclaimer points at kalmia's k3s role by name (the install lives in kalmia#231) _(opened 2026-08-21)_
+- ⬜ [kalmia#476](https://github.com/lentago/kalmia/issues/476) Forge: an SD-card flasher and a generic Raspberry Pi kiosk base _(opened 2026-12-26)_
 
 </details>
 
@@ -590,10 +592,11 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 
 </details>
 
-### brasenia — 9 open
+### brasenia — 10 open
 
 | # | Type | Title | Opened |
 |---|------|-------|--------|
+| [181](https://github.com/lentago/brasenia/issues/181) | Feature | Move the family screen in the house onto family-screen/ | 2026-12-26 |
 | [156](https://github.com/lentago/brasenia/issues/156) | Feature | Design: a touch screen for the homework checklist (standalone Pi kiosk) | 2026-12-05 |
 | [145](https://github.com/lentago/brasenia/issues/145) | Debt | Producers: hold the eight copies of the bus helpers to one hash in a test | 2026-11-04 |
 | [142](https://github.com/lentago/brasenia/issues/142) | Debt | README: the Roadmap and the "How it works today (Phase 1)" heading still describe Phase 2 as in progress | 2026-11-04 |
@@ -708,8 +711,43 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 
 ## Activity — last 30 days
 
-**535 events**, one stream, newest first — 🟣 356 PRs merged · 🟢 179 issues closed
+**550 events**, one stream, newest first — 🟣 375 PRs merged · 🟢 175 issues closed
 
+- 🟣 2026-12-28 · [monarda#74](https://github.com/lentago/monarda/pull/74) — build(deps): bump the actions-routine group with 2 updates
+- 🟣 2026-12-28 · [betula#177](https://github.com/lentago/betula/pull/177) — chore(deps): bump aws-actions/configure-aws-credentials from 6.3.2 to 6.3.3 in the actions-routine group
+- 🟣 2026-12-28 · [epigaea#778](https://github.com/lentago/epigaea/pull/778) — context-snapshot: 20261228-044256
+- 🟣 2026-12-28 · [epigaea#777](https://github.com/lentago/epigaea/pull/777) — Dim the Govee string lights to 30% of the other office lamps in every scene
+- 🟣 2026-12-27 · [solidago#294](https://github.com/lentago/solidago/pull/294) — build(deps): bump aws-actions/configure-aws-credentials from 6.3.2 to 6.3.3 in the actions-routine group
+- 🟣 2026-12-27 · [site-icecreamtofightwith-com#241](https://github.com/lentago/site-icecreamtofightwith-com/pull/241) — Bump marocchino/sticky-pull-request-comment from 4.0.0 to 4.0.2 in the actions-routine group
+- 🟣 2026-12-27 · [claytonia#269](https://github.com/lentago/claytonia/pull/269) — chore(deps): bump aws-actions/configure-aws-credentials from 6.3.2 to 6.3.3 in the actions-routine group
+- 🟢 2026-12-27 · [kalmia#485](https://github.com/lentago/kalmia/issues/485) — start-workflows: --check can hide the token's expiry, and the guide lags the setup
+- 🟣 2026-12-27 · [kalmia#486](https://github.com/lentago/kalmia/pull/486) — start-workflows: show the token's expiry from any answer, and bring the guide up to date
+- 🟢 2026-12-27 · [kalmia#483](https://github.com/lentago/kalmia/issues/483) — pub: start GitHub workflows from a local timer, not GitHub's schedule
+- 🟣 2026-12-27 · [kalmia#484](https://github.com/lentago/kalmia/pull/484) — pub: start GitHub workflows from a local timer, not GitHub's schedule
+- 🟣 2026-12-27 · [site-icecreamtofightwith-com#240](https://github.com/lentago/site-icecreamtofightwith-com/pull/240) — Bump astro from 7.5.1 to 7.5.2 in the astro-stack group
+- 🟣 2026-12-27 · [kalmia#482](https://github.com/lentago/kalmia/pull/482) — build(deps): bump aws-actions/configure-aws-credentials from 6.3.2 to 6.3.3 in the actions-routine group
+- 🟣 2026-12-27 · [site-pondviewlane-com#120](https://github.com/lentago/site-pondviewlane-com/pull/120) — Bump astro from 7.5.1 to 7.5.2 in the astro-stack group
+- 🟣 2026-12-27 · [.github#422](https://github.com/lentago/.github/pull/422) — build(deps): bump the actions-routine group with 2 updates
+- 🟣 2026-12-26 · [epigaea#776](https://github.com/lentago/epigaea/pull/776) — context-snapshot: 20261226-223154
+- 🟢 2026-12-26 · [kalmia#480](https://github.com/lentago/kalmia/issues/480) — pi_kiosk: a good /data image can be reformatted after a check that only half failed
+- 🟣 2026-12-26 · [kalmia#481](https://github.com/lentago/kalmia/pull/481) — pi_kiosk: never reformat a /data image that mounts
+- 🟣 2026-12-26 · [epigaea#775](https://github.com/lentago/epigaea/pull/775) — Bump .ha-version to 2026.12.3
+- 🟢 2026-12-26 · [brasenia#179](https://github.com/lentago/brasenia/issues/179) — Family screen: a Pi that shows the family panes, on kalmia's kiosk base
+- 🟣 2026-12-26 · [brasenia#180](https://github.com/lentago/brasenia/pull/180) — Family screen: the page, server and play for the household's Pi
+- 🟢 2026-12-26 · [kalmia#478](https://github.com/lentago/kalmia/issues/478) — pi_kiosk role: a Raspberry Pi that boots to one web page
+- 🟢 2026-12-26 · [kalmia#477](https://github.com/lentago/kalmia/issues/477) — Forge: write, capture and build Raspberry Pi SD cards
+- 🟣 2026-12-26 · [kalmia#479](https://github.com/lentago/kalmia/pull/479) — Raspberry Pi: card scripts in forge/pi and a kiosk role
+- 🟣 2026-12-26 · [uvularia#159](https://github.com/lentago/uvularia/pull/159) — build(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 in the actions-routine group
+- 🟣 2026-12-26 · [uvularia-site-template#30](https://github.com/lentago/uvularia-site-template/pull/30) — Sync from lentago/uvularia@37ffd36
+- 🟣 2026-12-26 · [uvularia#158](https://github.com/lentago/uvularia/pull/158) — build(deps-dev): bump astro from 7.5.1 to 7.5.2 in /templates/site in the site-routine group
+- 🟣 2026-12-23 · [epigaea#774](https://github.com/lentago/epigaea/pull/774) — Run the office Twinkly wall at 10% in the candle scenes
+- 🟣 2026-12-22 · [epigaea#773](https://github.com/lentago/epigaea/pull/773) — context-snapshot: 20261222-160251
+- 🟣 2026-12-22 · [epigaea#772](https://github.com/lentago/epigaea/pull/772) — Flicker the office Twinkly wall in the candle scenes
+- 🟣 2026-12-22 · [epigaea#771](https://github.com/lentago/epigaea/pull/771) — Add an office button for the Twinkly wall: music, scene, off
+- 🟣 2026-12-22 · [epigaea#770](https://github.com/lentago/epigaea/pull/770) — Leave the office Twinkly wall to the music dongle on scene presses
+- 🟣 2026-12-22 · [site-lentago-dev#140](https://github.com/lentago/site-lentago-dev/pull/140) — chore(deps-dev): Bump @types/react from 19.3.3 to 19.3.4 in the npm-routine group
+- 🟣 2026-12-22 · [shared-workflows#127](https://github.com/lentago/shared-workflows/pull/127) — chore(deps): Bump the actions-routine group with 3 updates
+- 🟣 2026-12-21 · [.github#421](https://github.com/lentago/.github/pull/421) — Weekly fleet reports refresh — 2026-12-21
 - 🟣 2026-12-21 · [site-lentago-dev#139](https://github.com/lentago/site-lentago-dev/pull/139) — chore(deps): Bump the astro-stack group with 3 updates
 - 🟣 2026-12-21 · [monarda#73](https://github.com/lentago/monarda/pull/73) — build(deps-dev): bump @types/node from 22.20.7 to 22.20.8 in the npm-routine group
 - 🟣 2026-12-21 · [epigaea#769](https://github.com/lentago/epigaea/pull/769) — context-snapshot: 20261221-062301
@@ -1216,35 +1254,15 @@ The fleet's hand-maintained natural-language instruction surface (**2,748 lines*
 - 🟣 2026-11-29 · [kalmia#369](https://github.com/lentago/kalmia/pull/369) — docs: per-class guest profiles (ADR-0007), profiles reference and gap table
 - 🟢 2026-11-29 · [kalmia#365](https://github.com/lentago/kalmia/issues/365) — VMs 100, 102, 104, 120, 121: CPU models omit md-clear and ssbd, so guests report MDS and Spectre v4 unmitigated
 - 🟣 2026-11-29 · [kalmia#368](https://github.com/lentago/kalmia/pull/368) — terraform: VMs 100/102/104 cpu flags +md-clear +ssbd (#365)
-- 🟢 2026-11-28 · [kalmia#363](https://github.com/lentago/kalmia/issues/363) — HAOS (VM 100): rename haos-17.1 → haos, through HA entity IDs and dashboards
 - 🟣 2026-11-28 · [epigaea#606](https://github.com/lentago/epigaea/pull/606) — dashboards: drop the kalmia#363 pending-rename allowlist entries
-- 🟢 2026-11-28 · [epigaea#604](https://github.com/lentago/epigaea/issues/604) — gitops-sync: dashboards/entity-allowlist.txt (CI-only) forces a full Core restart
 - 🟣 2026-11-28 · [epigaea#605](https://github.com/lentago/epigaea/pull/605) — gitops-sync: treat dashboards/entity-allowlist.txt as a no-op (#604)
 - 🟣 2026-11-28 · [epigaea#603](https://github.com/lentago/epigaea/pull/603) — context-snapshot: 20261128-160135
 - 🟣 2026-11-28 · [epigaea#602](https://github.com/lentago/epigaea/pull/602) — dashboards: follow VM 100 rename haos-17.1 → haos (kalmia#363)
 - 🟣 2026-11-28 · [kalmia#364](https://github.com/lentago/kalmia/pull/364) — terraform: rename VM 100 haos-17.1 → haos (#363)
-- 🟢 2026-11-28 · [kalmia#361](https://github.com/lentago/kalmia/issues/361) — VMs 100, 102, 104: PVE's x86-64-v3 model omits PCLMULQDQ, so AES-GCM runs 8× slower than the host; switch to Broadwell-noTSX-IBRS
 - 🟣 2026-11-28 · [kalmia#362](https://github.com/lentago/kalmia/pull/362) — terraform: VMs 100/102/104 cpu Broadwell-noTSX-IBRS (#361)
-- 🟢 2026-11-28 · [kalmia#357](https://github.com/lentago/kalmia/issues/357) — HAOS (VM 100): runs on the default kvm64 CPU model — no SSE4.2, POPCNT, AES-NI or AVX
 - 🟣 2026-11-28 · [kalmia#360](https://github.com/lentago/kalmia/pull/360) — terraform: haos cpu x86-64-v3, virtio-scsi-single + iothread (#357)
-- 🟢 2026-11-28 · [kalmia#356](https://github.com/lentago/kalmia/issues/356) — fedora-ws (VM 104): parked but on_boot = true — a pve5 reboot autostarts it into ~3 GiB of headroom
 - 🟣 2026-11-28 · [kalmia#359](https://github.com/lentago/kalmia/pull/359) — terraform: fedora-ws (104) on_boot off, v3 single-socket cpu, ssd (#356)
-- 🟢 2026-11-28 · [kalmia#354](https://github.com/lentago/kalmia/issues/354) — xubuntu-ws (VM 102): expose AVX2 with cpu type x86-64-v3, mark scsi0 as ssd
 - 🟣 2026-11-28 · [kalmia#355](https://github.com/lentago/kalmia/pull/355) — terraform: xubuntu-ws cpu x86-64-v3 + ssd scsi0
-- 🟣 2026-11-23 · [epigaea#600](https://github.com/lentago/epigaea/pull/600) — context-snapshot: 20261123-233939
-- 🟣 2026-11-23 · [epigaea#599](https://github.com/lentago/epigaea/pull/599) — SMS flags: staleness guard for the reply signal
-- 🟣 2026-11-23 · [.github#370](https://github.com/lentago/.github/pull/370) — Weekly fleet reports refresh — 2026-11-23
-- 🟢 2026-11-23 · [.github#369](https://github.com/lentago/.github/issues/369) — Simplify the org profile for a nonprofit director
-- 🟣 2026-11-23 · [.github#367](https://github.com/lentago/.github/pull/367) — Simplify the org profile for a nonprofit director
-- 🟢 2026-11-23 · [kalmia#353](https://github.com/lentago/kalmia/issues/353) — Roll out the Claude Code transcript client (betula#161)
-- 🟣 2026-11-23 · [kalmia#352](https://github.com/lentago/kalmia/pull/352) — claude_transcripts: roll out the Claude Code transcript client
-- 🟢 2026-11-23 · [betula#163](https://github.com/lentago/betula/issues/163) — claude-code client: project-thread Remote Control sessions labelled surface=desktop
-- 🟣 2026-11-23 · [betula#162](https://github.com/lentago/betula/pull/162) — fix(clients/claude-code): document surface for project-thread Remote Control; record host session id
-- 🟢 2026-11-23 · [betula#161](https://github.com/lentago/betula/issues/161) — Centralize Claude Code transcripts from every host (NAS archive + Loki narration)
-- 🟣 2026-11-23 · [betula#160](https://github.com/lentago/betula/pull/160) — feat(clients/claude-code): central Claude Code transcripts (NAS archive + Loki narration)
-- 🟣 2026-11-22 · [epigaea#597](https://github.com/lentago/epigaea/pull/597) — context-snapshot: 20261122-042557
-- 🟣 2026-11-22 · [kalmia#351](https://github.com/lentago/kalmia/pull/351) — terraform: record the kiosk-sim Firewalla reservation
-- 🟣 2026-11-22 · [kalmia#349](https://github.com/lentago/kalmia/pull/349) — terraform: add LXC 128 kiosk-sim
 
 ---
 
@@ -1264,30 +1282,30 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 | # | Language | Code | Files | Share |
 |---|----------|-----:|------:|------:|
-| 1 | JSON | 56,660 | 500 | 30.3% |
-| 2 | Python | 55,570 | 364 | 29.7% |
-| 3 | YAML | 24,509 | 418 | 13.1% |
-| 4 | Shell (Bourne + Bash) | 11,394 | 139 | 6.1% |
-| 5 | HCL | 11,382 | 159 | 6.1% |
-| 6 | JavaScript | 6,101 | 60 | 3.3% |
+| 1 | JSON | 56,726 | 500 | 30.0% |
+| 2 | Python | 56,027 | 368 | 29.6% |
+| 3 | YAML | 25,137 | 430 | 13.3% |
+| 4 | Shell (Bourne + Bash) | 12,017 | 149 | 6.3% |
+| 5 | HCL | 11,382 | 159 | 6.0% |
+| 6 | JavaScript | 6,234 | 61 | 3.3% |
 | 7 | Text | 4,692 | 230 | 2.5% |
 | 8 | Astro | 4,340 | 56 | 2.3% |
-| 9 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,748 | 20 | 1.5% |
-| 10 | HTML | 2,444 | 10 | 1.3% |
-| 11 | Jinja Template | 1,743 | 56 | 0.9% |
-| 12 | CSS | 1,611 | 11 | 0.9% |
+| 9 | HTML | 2,760 | 12 | 1.5% |
+| 10 | **Instructions (CLAUDE.md family + prompt-programs)** | 2,754 | 20 | 1.5% |
+| 11 | Jinja Template | 1,798 | 59 | 0.9% |
+| 12 | CSS | 1,681 | 12 | 0.9% |
 | 13 | JSX | 1,398 | 13 | 0.7% |
 | 14 | XML | 1,160 | 10 | 0.6% |
 | 15 | TypeScript | 966 | 42 | 0.5% |
 | 16 | TOML | 286 | 23 | 0.2% |
 | 17 | Other (TOML / Dockerfile / …) | 30 | 4 | 0.0% |
-| | **CODE TOTAL** | **187,034** | **2115** | 100% |
+| | **CODE TOTAL** | **189,388** | **2148** | 100% |
 | — | _Data / exports — excluded_ | 0 | 0 | — |
-| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 46,525 | 131 | — |
+| — | _Generated (lockfiles, SVG, brand artefacts) — excluded_ | 47,799 | 131 | — |
 
 ### Instruction-markdown as code
 
-- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,748 lines**
+- **Hygiene family** (20 files · `CLAUDE.md`, `AGENTS.md`, `SKILL.md`): **2,754 lines**
 - **Prompt-programs** (0 files · reference-checker auditors): **0 lines**
 
 #### Hygiene surface — each file is a maintenance obligation
@@ -1301,8 +1319,8 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | betula | `CLAUDE.md` | 213 |
 | kalmia | `CLAUDE.md` | 173 |
 | drosera | `CLAUDE.md` | 115 |
+| brasenia | `CLAUDE.md` | 108 |
 | site-lentago-dev | `CLAUDE.md` | 108 |
-| brasenia | `CLAUDE.md` | 102 |
 | solidago | `CLAUDE.md` | 99 |
 | site-icecreamtofightwith-com | `CLAUDE.md` | 98 |
 | uvularia | `CLAUDE.md` | 79 |
@@ -1314,22 +1332,22 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 | monarda | `CLAUDE.md` | 54 |
 | osmunda | `CLAUDE.md` | 53 |
 | repo-template | `CLAUDE.md` | 22 |
-| **20 files** | | **2,748** |
+| **20 files** | | **2,754** |
 
 ### Per-repo
 
 | Repo | Code | Instr | Doc-md | Content-md | Data |
 |------|-----:|------:|-------:|-----------:|-----:|
 | drosera | 34,170 | 183 | 3,121 | 0 | 0 |
-| epigaea | 28,742 | 424 | 2,136 | 0 | 0 |
+| epigaea | 29,534 | 424 | 2,185 | 0 | 0 |
 | uvularia | 19,157 | 79 | 6,966 | 0 | 0 |
-| brasenia | 14,401 | 102 | 4,467 | 0 | 0 |
-| kalmia | 13,716 | 173 | 4,871 | 0 | 0 |
+| kalmia | 14,940 | 173 | 5,117 | 0 | 0 |
+| brasenia | 14,739 | 108 | 4,572 | 0 | 0 |
 | uvularia-demo-records | 9,011 | 0 | 3,850 | 0 | 0 |
 | solidago | 8,428 | 99 | 2,842 | 0 | 0 |
 | site-pondviewlane-com | 7,655 | 227 | 2,898 | 0 | 0 |
 | uvularia-records-template | 6,313 | 0 | 1,042 | 0 | 0 |
-| .github | 6,207 | 297 | 3,310 | 5,181 | 0 |
+| .github | 6,207 | 297 | 3,310 | 5,193 | 0 |
 | betula | 5,564 | 213 | 2,375 | 0 | 0 |
 | claytonia | 4,719 | 69 | 2,490 | 0 | 0 |
 | mitchella | 3,902 | 62 | 775 | 0 | 0 |
@@ -1349,15 +1367,15 @@ cloc *code* lines (blank + comment excluded). Shell folds Bourne + Bash. Instruc
 
 ### Markdown taxonomy
 
-The fleet carries **64,351 lines of Markdown across 840 files**; only 4.3% is instruction-code.
+The fleet carries **64,769 lines of Markdown across 845 files**; only 4.3% is instruction-code.
 
 | Class | Lines | Files | Disposition |
 |-------|------:|------:|-------------|
-| **Instructions** | 2,748 | 20 | **counted as code** |
-| Content / data | 11,185 | 95 | payload (vault notes, recipes, test-sets) — excluded |
-| Documentation | 49,942 | 709 | READMEs, docs, ADRs, runbooks — excluded |
+| **Instructions** | 2,754 | 20 | **counted as code** |
+| Content / data | 11,197 | 95 | payload (vault notes, recipes, test-sets) — excluded |
+| Documentation | 50,342 | 714 | READMEs, docs, ADRs, runbooks — excluded |
 | Community-health | 476 | 16 | CONTRIBUTING/SECURITY/templates — excluded |
-| **All Markdown** | **64,351** | **840** | |
+| **All Markdown** | **64,769** | **845** | |
 
 ---
 
